@@ -90,6 +90,7 @@
     <string name="action_refer_case_from_poe">Viz případ z místa vstupu</string>
     <string name="action_report">Nahlásit problém</string>
     <string name="action_repull_data">Znovu synchronizovat data</string>
+    <string name="action_reinitialize_app">Erase Data and Restore App</string>
     <string name="action_reset_filters">Obnovit filtry</string>
     <string name="action_save">Uložit</string>
     <string name="action_save_case">Uložit případ</string>

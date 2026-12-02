@@ -373,6 +373,7 @@ public class PopulationDataFacadeEjb implements PopulationDataFacade {
 	    cq.orderBy(cb.asc(root.get(PopulationData.CAMPAIGN)), 
 	    		cb.asc(root.get(PopulationData.REGION)), 
 	    		cb.asc(root.get(PopulationData.DISTRICT)),
+	    		cb.asc(root.get(PopulationData.COMMUNITY)),
 	    		cb.asc(root.get(PopulationData.CREATION_DATE))
 	    		);
 

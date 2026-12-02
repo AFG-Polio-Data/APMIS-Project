@@ -12,6 +12,8 @@ import com.vaadin.flow.router.RouteAlias;
 //import com.vaadin.highcharts.HighCharts;
 
 import java.awt.*;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 //@Route( layout = AdminView.class)
 public class TestView3 extends VerticalLayout {
@@ -28,8 +30,8 @@ public class TestView3 extends VerticalLayout {
 //        Window mainWindow = new Window("HighCharts Sample Application");
 //        Panel highChartsPanel = new Panel("HighCharts");
 //
-//        drawChartButton = new Button("Draw chart");
-//        drawChartButton.addClickListener(new Button("Draw chart")) {
+//        drawChartButton = new Button(I18nProperties.getCaption(Captions.drawChart));
+//        drawChartButton.addClickListener(new Button(I18nProperties.getCaption(Captions.drawChart))) {
 //            private static final long serialVersionUID = 1L;
 //
 ////            @Override

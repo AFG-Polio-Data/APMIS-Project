@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 //package com.cinoteck.application;
 //
 //import java.awt.MenuComponent;
@@ -36,7 +38,7 @@
 //
 //		Div aboutText = new Div();
 //		
-//		Paragraph text = new Paragraph("You are attempting to log out of APMIS");
+//		Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.youAreAttemptingToLogOutOfApmis));
 //		Paragraph confirmationText = new Paragraph("Are you sure you want to logout?");
 //		
 //		
@@ -56,11 +58,11 @@
 //		logoutButtons.getStyle().set("justify-content", "space-evenly");
 //		logoutButtons.getStyle().set("width", "100%");
 //	   
-//		confirmButton = new Button("Confirm", event -> {
+//		confirmButton = new Button(I18nProperties.getCaption(Captions.actionConfirm), event -> {
 ////			confirmButton.getUI().ifPresent(ui -> ui.navigate(""));
 //		});
 //		confirmButton.getStyle().set("width", "35%");
-//		cancelButton = new Button("Cancel", event -> {
+//		cancelButton = new Button(I18nProperties.getCaption(Captions.actionCancel), event -> {
 //			dialog.close();
 ////			cancelButton.getUI().ifPresent(ui -> ui.navigate("dashboard"));
 //		});

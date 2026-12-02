@@ -94,24 +94,24 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 		imageDiv.add(imgApmis);
 		
 //		imageDiv.add(imgApmis);		
-		H2 title = new H2("Reset Your Password");
+		H2 title = new H2(I18nProperties.getCaption(Captions.resetYourPassword));
 		title.getStyle().set("color", "#0D6938");
 
 		// --- Fields ---
 		TextField userEmail = new TextField("Email Address");
 		userEmail.setWidthFull();
-		userEmail.setPlaceholder("Enter your registered email");
+		userEmail.setPlaceholder(I18nProperties.getCaption(Captions.enterYourRegisteredEmail));
 
 		TextField userName = new TextField("Username");
 		userName.setWidthFull();
-		userName.setPlaceholder("Enter your username");
+		userName.setPlaceholder(I18nProperties.getCaption(Captions.enterYourUsername));
 
 		// --- Button ---
-		Button generateTokenAndSendMail = new Button("Generate Token");
+		Button generateTokenAndSendMail = new Button(I18nProperties.getCaption(Captions.generateToken));
 		generateTokenAndSendMail.setWidthFull();
 		generateTokenAndSendMail.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
-//        Button useToken = new Button("Reset Password Using Token");
+//        Button useToken = new Button(I18nProperties.getCaption(Captions.resetPasswordUsingToken));
 //        useToken.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 //        useToken.getStyle().set("color", "#0D6938"); // Optional styling
 //        useToken.addClickListener(e -> EnterTokenDialog(null));
@@ -166,8 +166,8 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 
 	public void updatePasswordDialog(UserDto userDetails) {
 		if (!passwordDialogInitialized) {
-			passwordConfirmDialog.setHeader("Update Password");
-			passwordConfirmDialog.setText("Are you sure you want to update your password?");
+			passwordConfirmDialog.setHeader(I18nProperties.getCaption(Captions.updatePassword));
+			passwordConfirmDialog.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToUpdateYourPassword));
 			passwordConfirmDialog.setCloseOnEsc(false);
 			passwordConfirmDialog.setCancelable(true);
 			passwordConfirmDialog.setRejectable(true);
@@ -234,7 +234,7 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
         if (!tokenDialogInitialized) {
         	
         	tokenEntryDialog.setWidth("25%");
-            tokenEntryDialog.setHeader("Enter Reset Token");
+            tokenEntryDialog.setHeader(I18nProperties.getCaption(Captions.enterResetToken));
             tokenEntryDialog.setCloseOnEsc(false);
             tokenEntryDialog.setCancelable(true);
             tokenEntryDialog.setRejectable(true);
@@ -253,7 +253,7 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
                 validateAndProcessToken(prefillToken);
             }
 
-            Button updatePassword = new Button("Update Password");
+            Button updatePassword = new Button(I18nProperties.getCaption(Captions.updatePassword));
             updatePassword.setWidth("400px");
 
             updatePassword.addClickListener(e -> {
@@ -342,12 +342,12 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 		VerticalLayout infoLayout = new VerticalLayout();
 
 		newUserPop.setHeaderTitle("Password Updated");
-		Paragraph infoText = new Paragraph("Please copy this password, it is shown only once.");
+		Paragraph infoText = new Paragraph(I18nProperties.getCaption(Captions.pleaseCopyThisPasswordItIsShownOnlyOnce3));
 
-		H3 username = new H3("Username: " + userName);
+		H3 username = new H3(I18nProperties.getCaption(Captions.username) + userName);
 		username.getStyle().set("color", "#0D6938");
 
-		H3 password = new H3("Password: " + newPassword);
+		H3 password = new H3(I18nProperties.getCaption(Captions.password) + newPassword);
 		password.getStyle().set("color", "#0D6938");
 
 		infoLayout.add(infoText, username, password);
@@ -362,7 +362,7 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 		if (!newPasswordDialogInitialized) {
 
 			passwordEntryDialog.setWidth("25%");
-			passwordEntryDialog.setHeader("Reset Password");
+			passwordEntryDialog.setHeader(I18nProperties.getCaption(Captions.resetPassword));
 			passwordEntryDialog.setCloseOnEsc(false);
 			passwordEntryDialog.setCancelable(true);
 			passwordEntryDialog.setRejectable(true);
@@ -372,7 +372,7 @@ public class ResetPasswordView extends VerticalLayout implements BeforeEnterObse
 			customPasswordField = new TextField("New Password");
 			confirmPasswordField = new TextField("Confirm New Password");
 
-			Button updateNewPassword = new Button("Update Password");
+			Button updateNewPassword = new Button(I18nProperties.getCaption(Captions.updatePassword));
 			updateNewPassword.setWidth("400px");
 
 			updateNewPassword.addClickListener(ex -> {

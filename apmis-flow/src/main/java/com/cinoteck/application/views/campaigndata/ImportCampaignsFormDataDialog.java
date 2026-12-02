@@ -83,7 +83,7 @@ public class ImportCampaignsFormDataDialog extends Dialog {
 ;
 	IdleNotification idleNotification;
 	
-	Button doneButton = new Button("Done"); 
+	Button doneButton = new Button(I18nProperties.getCaption(Captions.done)); 
 	
 	private ImportProgressLayout currentProgressLayout;
 
@@ -210,7 +210,7 @@ public class ImportCampaignsFormDataDialog extends Dialog {
 		H3 step2 = new H3();
 		step2.add("Step 2: Import CSV File");
 		Label lblImportCsvFile = new Label(I18nProperties.getString(Strings.infoImportCsvFile));
-		Label sd = new Label("Upload");
+		Label sd = new Label(I18nProperties.getCaption(Captions.upload));
 
 //		MemoryBuffer memoryBuffer = new MemoryBuffer();
 		FileUploader buffer = new FileUploader();

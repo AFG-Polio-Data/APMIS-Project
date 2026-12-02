@@ -5,6 +5,8 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class BackDropSuccessNotification {
 
@@ -31,7 +33,7 @@ public class BackDropSuccessNotification {
             dialog.getElement().getStyle().set("z-index", "100001"); // above backdrop
 
             // Success message
-            Span message = new Span("Profile updated successfully");
+            Span message = new Span(I18nProperties.getCaption(Captions.profileUpdatedSuccessfully));
             message.getStyle()
                     .set("font-size", "16px")
                     .set("font-weight", "500")

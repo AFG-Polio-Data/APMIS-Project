@@ -110,7 +110,7 @@ public class MainLayout extends AppLayout implements HasUserProvider, HasViewMod
 	private Button cancelButton;
 	Dialog dialog = new Dialog();
 	Div aboutText = new Div();
-	Button notification = new Button("Notification");
+	Button notification = new Button(I18nProperties.getCaption(Captions.notification));
 	IdleNotification idleNotification = new IdleNotification();
 	private MessageCriteria messageCriteria = new MessageCriteria();
 	Date usersPreviousLoginDate;
@@ -251,11 +251,6 @@ public class MainLayout extends AppLayout implements HasUserProvider, HasViewMod
 		AppNavItem newDashboardNavItem = new AppNavItem(I18nProperties.getCaption(Captions.mainMenuDashboard),
 				VaadinIcon.GRID_BIG_O, "https://dashboard.afghanistan-apmis.com/", "navitem");
 
-		if (userProvider.getUser().getLanguage().toString().equals("Pashto")
-				|| userProvider.getUser().getLanguage().toString().equals("Dari")) {
-			newDashboardNavItem.getElement().getStyle().set("display", "math");
-		}
-
 		// Handle the middle-click and modify the context menu behavior
 //		newDashboardNavItem.getElement().executeJs("const link = $0;" + "link.addEventListener('mousedown', (e) => {"
 //				+ "  if (e.button === 1 || e.button === 2) {" + // Middle click or right click
@@ -324,24 +319,24 @@ public class MainLayout extends AppLayout implements HasUserProvider, HasViewMod
 
 		if ((userProvider.getUser().getUsertype() == UserType.WHO_USER)
 				&& userProvider.hasUserRight(UserRight.FORM_BUILDER_ACCESS)) {
-			nav.addItem(new AppNavItem("Form Manager", FormBuilderView.class, VaadinIcon.BUILDING, "navitem"));
+			nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.formManager), FormBuilderView.class, VaadinIcon.BUILDING, "navitem"));
 		}
 
 		if (userProvider.getUser().getUsertype() == UserType.WHO_USER || userProvider.getUser().getUsertype() == UserType.EOC_USER) {
 			if (userProvider.hasUserRight(UserRight.USER_ACTIVITY_SUMMARYVIEW)) {
-				nav.addItem(new AppNavItem(I18nProperties.getCaption("User Activity Summary"),
+				nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.userActivitySummary),
 						UserActivitySummary.class, VaadinIcon.CHART_LINE, "navitem"));
 			}
 		}
 
 		if ((userProvider.getUser().getUsertype() == UserType.WHO_USER || userProvider.getUser().getUsertype() == UserType.EOC_USER)
 				&& userProvider.hasUserRight(UserRight.PUSH_NOTIFICATION_ACCESS)) {
-			nav.addItem(new AppNavItem("Notification", MessagingView.class, VaadinIcon.SERVER, "navitem"));
+			nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.notification), MessagingView.class, VaadinIcon.SERVER, "navitem"));
 		}
 		
  
 		if ((userProvider.getUser().getUserRoles().contains(UserRole.ADMIN))) {
-		nav.addItem(new AppNavItem("Device List", DeviceInformationView.class, VaadinIcon.CLUSTER,
+		nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.deviceList), DeviceInformationView.class, VaadinIcon.CLUSTER,
 				"navitem"));
 		}
 		
@@ -377,12 +372,12 @@ public class MainLayout extends AppLayout implements HasUserProvider, HasViewMod
 
 		if (mainMessagesList.size() > 0) {
 			if (userProvider.hasUserRight(UserRight.NON_ADMIN_ACCESS)) {
-				nav.addItem(new AppNavItem("Notification", VaadinIcon.SERVER, "notification", notification,
+				nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.notification), VaadinIcon.SERVER, "notification", notification,
 						UserMessageView.class));
 			}
 		} else {
 			if (userProvider.hasUserRight(UserRight.NON_ADMIN_ACCESS)) {
-				nav.addItem(new AppNavItem("Notification", VaadinIcon.SERVER, "navitem", notification,
+				nav.addItem(new AppNavItem(I18nProperties.getCaption(Captions.notification), VaadinIcon.SERVER, "navitem", notification,
 						UserMessageView.class));
 			}
 		}
@@ -395,29 +390,20 @@ public class MainLayout extends AppLayout implements HasUserProvider, HasViewMod
 	}
 
 	private void rtlswitcher() {
-		if (userProvider.getUser().getLanguage() != null) {
-			I18nProperties.setUserLanguage(userProvider.getUser().getLanguage());
-			I18nProperties.getUserLanguage();
-
-			String userLanguage = userProvider.getUser().getLanguage().toString();
-			if (userLanguage.equals("Pashto")) {
-				UI.getCurrent().setDirection(Direction.RIGHT_TO_LEFT);
-				nav.getStyle().set("width", "auto");
-				nav.getStyle().set("text-align", "justify");
-			} else if (userLanguage.equals("Dari")) {
-				UI.getCurrent().setDirection(Direction.RIGHT_TO_LEFT);
-				nav.getStyle().set("width", "auto");
-				nav.getStyle().set("text-align", "justify");
-			} else {
-
-				UI.getCurrent().setDirection(Direction.LEFT_TO_RIGHT);
-			}
-
-		} else {
-			I18nProperties.setUserLanguage(Language.EN);
-			I18nProperties.getUserLanguage();
-
+		Language userLanguage = userProvider.getUser().getLanguage();
+		if (userLanguage == null) {
+			userLanguage = Language.EN;
 			userProvider.getUser().setLanguage(Language.EN);
+		}
+
+		I18nProperties.setUserLanguage(userLanguage);
+		I18nProperties.getUserLanguage();
+
+		if (userLanguage == Language.PS || userLanguage == Language.FA) {
+			UI.getCurrent().setDirection(Direction.RIGHT_TO_LEFT);
+			nav.getStyle().set("width", "auto");
+			nav.getStyle().set("text-align", "justify");
+		} else {
 			UI.getCurrent().setDirection(Direction.LEFT_TO_RIGHT);
 		}
 	}

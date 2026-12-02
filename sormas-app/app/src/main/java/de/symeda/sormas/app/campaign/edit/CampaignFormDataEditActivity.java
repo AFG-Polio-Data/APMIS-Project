@@ -79,6 +79,8 @@ public class CampaignFormDataEditActivity extends BaseEditActivity<CampaignFormD
     private CampaignFormDataCriteria criteria = new CampaignFormDataCriteria();
     private final ExpressionParser expressionParser = new SpelExpressionParser();
 
+
+    List<String> reportCategories = List.of("DISTRICT_READINESS", "TF_REPORT", "EVENING_REVIEW", "MICROPLAN");
     List<String> preCampaignsCategories = List.of("FLW", "MODALITY_PRE", "TRAINING", "MONITORING");
     List<String> intraCampaignsCategories = List.of("ICM", "ADMIN", "EAG-ICM", "EAG-ADMIN");
     List<String> postCampaignsCategories = List.of("PCA", "FMS", "LQAS", "EAG-PCA", "EAG-FMS", "EAG-LQAS", "MODALITY_POST", "VALIDATION");
@@ -252,7 +254,8 @@ public class CampaignFormDataEditActivity extends BaseEditActivity<CampaignFormD
 
 
         if (preCampaignsCategories.contains(campaignFormDataToSave.getCampaignFormMeta().getFormCategory()) ||
-                intraCampaignsCategories.contains(campaignFormDataToSave.getCampaignFormMeta().getFormCategory())) {
+                intraCampaignsCategories.contains(campaignFormDataToSave.getCampaignFormMeta().getFormCategory())||
+                reportCategories.contains(campaignFormDataToSave.getCampaignFormMeta().getFormCategory())) {
             campaignFormDataToSave.setIsverified(true);
             campaignFormDataToSave.setIspublished(true);
         } else if (postCampaignsCategories.contains(campaignFormDataToSave.getCampaignFormMeta().getFormCategory())) {

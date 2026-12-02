@@ -18,6 +18,8 @@ import com.vaadin.flow.component.tabs.Tabs;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.dom.ElementFactory;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 @Route(layout = MyAccountView.class)
 
@@ -32,24 +34,24 @@ public class UserReadView extends VerticalLayout {
 
 
         Div personalInfoo = new Div();
-        Paragraph infoo =new Paragraph("Personal Information");
+        Paragraph infoo =new Paragraph(I18nProperties.getCaption(Captions.personalInformation));
 
         TextField firstnamee  = new TextField("");
-        firstnamee.setLabel("First Name");
+        firstnamee.setLabel(I18nProperties.getCaption(Captions.firstName));
 
         TextField lastnamee  = new TextField("");
-        lastnamee.setLabel("Last Name");
+        lastnamee.setLabel(I18nProperties.getCaption(Captions.lastName));
 
 
         EmailField emailAddresss  = new EmailField();
-        emailAddresss.setLabel("Email address");
+        emailAddresss.setLabel(I18nProperties.getCaption(Captions.emailAddress));
 
         TextField phoneNumberr = new TextField();
-        phoneNumberr.setLabel("Phone number");
+        phoneNumberr.setLabel(I18nProperties.getCaption(Captions.phoneNumber));
 
 
         Select<String> positionn = new Select<>();
-        positionn.setLabel("Position");
+        positionn.setLabel(I18nProperties.getCaption(Captions.Person_healthcare_occupationDetails));
         positionn.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
@@ -57,7 +59,7 @@ public class UserReadView extends VerticalLayout {
 
 
         TextField addresss = new TextField();
-        addresss.setLabel("Address");
+        addresss.setLabel(I18nProperties.getCaption(Captions.address));
 
 
 
@@ -69,12 +71,12 @@ public class UserReadView extends VerticalLayout {
 
 
         Div fieldInfoo = new Div();
-        Paragraph infodataa =new Paragraph("Field Information");
+        Paragraph infodataa =new Paragraph(I18nProperties.getCaption(Captions.fieldInformation));
 
 
 
         Select<String> provincee = new Select<>();
-        provincee.setLabel("Province");
+        provincee.setLabel(I18nProperties.getCaption(Captions.region));
         provincee.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
@@ -83,7 +85,7 @@ public class UserReadView extends VerticalLayout {
 
 
         Select<String> regionn = new Select<>();
-        regionn.setLabel("Region");
+        regionn.setLabel(I18nProperties.getCaption(Captions.area));
         regionn.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
@@ -93,40 +95,40 @@ public class UserReadView extends VerticalLayout {
 
 
         Select<String> districtt = new Select<>();
-        districtt.setLabel("District");
+        districtt.setLabel(I18nProperties.getCaption(Captions.district));
         districtt.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
         districtt.setValue("");
 
         TextField clusterr = new TextField();
-        clusterr.setLabel("Cluster");
+        clusterr.setLabel(I18nProperties.getCaption(Captions.community));
 
 
         TextField streett = new TextField();
-        streett.setLabel("Street");
+        streett.setLabel(I18nProperties.getCaption(Captions.Facility_street));
 
 
         TextField houseNumm = new TextField();
-        houseNumm.setLabel("House Number");
+        houseNumm.setLabel(I18nProperties.getCaption(Captions.Facility_houseNumber));
 
 
         TextField addInfoo = new TextField();
-        addInfoo.setLabel("Additional information");
+        addInfoo.setLabel(I18nProperties.getCaption(Captions.Facility_additionalInformation));
 
 
         TextField postalCodee = new TextField();
-        postalCodee.setLabel("Postal code");
+        postalCodee.setLabel(I18nProperties.getCaption(Captions.Facility_postalCode));
 
 
 
 
         TextField cityy = new TextField();
-        cityy.setLabel("City");
+        cityy.setLabel(I18nProperties.getCaption(Captions.city));
 
 
         Select<String> areaTypee = new Select<>();
-        areaTypee.setLabel("Area type (Urban/Rural)");
+        areaTypee.setLabel(I18nProperties.getCaption(Captions.Facility_areaType));
         areaTypee.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
@@ -134,10 +136,10 @@ public class UserReadView extends VerticalLayout {
 
 
         TextField contacPersonn = new TextField();
-        contacPersonn.setLabel("Cluster contact person");
+        contacPersonn.setLabel(I18nProperties.getCaption(Captions.Location_details));
 
         TextField gpslatt = new TextField();
-        gpslatt.setLabel("GPS Longitude");
+        gpslatt.setLabel(I18nProperties.getCaption(Captions.Location_longitude));
 
 
 
@@ -145,13 +147,13 @@ public class UserReadView extends VerticalLayout {
 
 
         TextField gpslongg = new TextField();
-        gpslongg.setLabel("GPS Longitude");
+        gpslongg.setLabel(I18nProperties.getCaption(Captions.Location_longitude));
 
 
 
 
         TextField gpsaccuracyy = new TextField();
-        gpsaccuracyy.setLabel("GPS Accuracy in M");
+        gpsaccuracyy.setLabel(I18nProperties.getCaption(Captions.Location_latLonAccuracy));
 
 
 
@@ -178,7 +180,7 @@ public class UserReadView extends VerticalLayout {
        	        new ResponsiveStep("500px", 3));
         fielddataVieww.add( provincee,regionn, districtt, clusterr, streett, houseNumm, addInfoo, postalCodee, cityy, areaTypee, contacPersonn,gpsdataVieww );
 
-        Paragraph security =new Paragraph("Password & Security");
+        Paragraph security =new Paragraph(I18nProperties.getCaption(Captions.passwordSecurity));
 
 
 
@@ -189,7 +191,7 @@ public class UserReadView extends VerticalLayout {
         Div lang = new Div();
         lang.setClassName("langDiv");
         Select<String> language = new Select<>();
-        language.setLabel("Language");
+        language.setLabel(I18nProperties.getCaption(Captions.User_language));
         language.setItems("Most recent first", "Rating: high to low",
                 "Rating: low to high", "Price: high to low",
                 "Price: low to high");
@@ -199,7 +201,7 @@ public class UserReadView extends VerticalLayout {
         Div anch = new Div();
         anch.setClassName("anchDiv");
         Anchor changePwd = new Anchor();
-        changePwd.setText("Change Password");
+        changePwd.setText(I18nProperties.getCaption(Captions.changePassword));
         anch.add(changePwd);
 
 
@@ -209,8 +211,8 @@ public class UserReadView extends VerticalLayout {
 
         Div actionss = new Div();
 
-        Button discard = new Button("Discard Changes");
-        Button savee = new Button("Save");
+        Button discard = new Button(I18nProperties.getCaption(Captions.actionDiscard));
+        Button savee = new Button(I18nProperties.getCaption(Captions.actionSave));
 
         actionss.add(discard,savee );
         add(userentry,infoo,  dataVieww, infodataa, fieldInfoo, fielddataVieww ,security, pwdSecc, actionss) ;

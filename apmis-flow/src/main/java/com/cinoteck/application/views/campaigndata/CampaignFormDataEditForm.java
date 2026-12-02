@@ -172,8 +172,8 @@ public class CampaignFormDataEditForm extends HorizontalLayout {
 
 				archiveDearchiveConfirmation.addRejectListener(ee -> archiveDearchiveConfirmation.close());
 				archiveDearchiveConfirmation.setConfirmText("Yes, Delete Data");
-				archiveDearchiveConfirmation.setHeader("Campaign Data Delete");
-				archiveDearchiveConfirmation.setText("Are you sure you want to delete this Campaign Data?");
+				archiveDearchiveConfirmation.setHeader(I18nProperties.getCaption(Captions.campaignDataDelete));
+				archiveDearchiveConfirmation.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToDeleteThisCampaignData));
 				archiveDearchiveConfirmation.open();
 				archiveDearchiveConfirmation.addConfirmListener(ee -> {
 					FacadeProvider.getCampaignFormDataFacade().deleteCampaignFormData(uuidForm);

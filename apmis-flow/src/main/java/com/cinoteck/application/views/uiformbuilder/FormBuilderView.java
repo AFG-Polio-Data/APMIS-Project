@@ -88,10 +88,10 @@ public class FormBuilderView extends VerticalLayout {
 
 	HorizontalLayout buttonLayout;
 	Button newForm;
-	Button bulkModeButton = new Button("Enter Bulk Edit Mode", new Icon(VaadinIcon.CLIPBOARD_CHECK));
-	Button leaveBulkModeButton = new Button("Leave Bulk Edit Mode", new Icon(VaadinIcon.CLIPBOARD_CHECK));
-	Button dearchiveForms = new Button("Dearchive", new Icon(VaadinIcon.UNLOCK));
-	Button archiveForms = new Button("Archive", new Icon(VaadinIcon.ARCHIVE));
+	Button bulkModeButton = new Button(I18nProperties.getCaption(Captions.actionEnterBulkEditMode), new Icon(VaadinIcon.CLIPBOARD_CHECK));
+	Button leaveBulkModeButton = new Button(I18nProperties.getCaption(Captions.actionLeaveBulkEditMode), new Icon(VaadinIcon.CLIPBOARD_CHECK));
+	Button dearchiveForms = new Button(I18nProperties.getCaption(Captions.dearchive), new Icon(VaadinIcon.UNLOCK));
+	Button archiveForms = new Button(I18nProperties.getCaption(Captions.archive), new Icon(VaadinIcon.ARCHIVE));
 
 	CampaignFormMetaDto campaignFormMetaDto;
 
@@ -144,7 +144,7 @@ public class FormBuilderView extends VerticalLayout {
 
 		filterWithButton = new HorizontalLayout();
 		filterLayout = new HorizontalLayout();
-		displayFilters = new Button("Hide Filters", new Icon(VaadinIcon.SLIDERS));
+		displayFilters = new Button(I18nProperties.getCaption(Captions.hideFilters), new Icon(VaadinIcon.SLIDERS));
 
 		search = new TextField("Search");
 		search.setClearButtonVisible(true);
@@ -171,7 +171,7 @@ public class FormBuilderView extends VerticalLayout {
 		});
 
 		buttonLayout = new HorizontalLayout();
-		newForm = new Button("New Forms", new Icon(VaadinIcon.PLUS_CIRCLE_O));
+		newForm = new Button(I18nProperties.getCaption(Captions.newForms), new Icon(VaadinIcon.PLUS_CIRCLE_O));
 		newForm.addClickListener(e -> {
 
 			campaignFormMetaDto = new CampaignFormMetaDto();
@@ -338,26 +338,26 @@ public class FormBuilderView extends VerticalLayout {
 		grid.setSizeFull();
 		grid.setColumnReorderingAllowed(true);
 
-		grid.addColumn(CampaignFormMetaDto.FORM_NAME).setHeader("Form Name").setSortable(true).setResizable(true);
-//		grid.addColumn(CampaignFormMetaDto.FORM_CATEGORY).setHeader("Form Category").setSortable(true)
+		grid.addColumn(CampaignFormMetaDto.FORM_NAME).setHeader(I18nProperties.getCaption(Captions.formName)).setSortable(true).setResizable(true);
+//		grid.addColumn(CampaignFormMetaDto.FORM_CATEGORY).setHeader(I18nProperties.getCaption(Captions.formCategory)).setSortable(true)
 //				.setResizable(true);
-		grid.addColumn(item ->  item.getFormCategory() != null ? item.getFormCategory().getDisplayName() : "").setHeader("Form Category").setSortable(true).setResizable(true);
+		grid.addColumn(item ->  item.getFormCategory() != null ? item.getFormCategory().getDisplayName() : "").setHeader(I18nProperties.getCaption(Captions.formCategory)).setSortable(true).setResizable(true);
 		
-		grid.addColumn(CampaignFormMetaDto.FORM_TYPE).setHeader("Campaign Phase").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormMetaDto::getModality).setHeader("Modality").setSortable(true).setResizable(true);
-//		grid.addColumn(creationDateRenderer).setHeader("Creation Date").setSortable(true).setResizable(true);
-		grid.addColumn(changeDateRenderer).setHeader("Change Date").setSortable(true)
+		grid.addColumn(CampaignFormMetaDto.FORM_TYPE).setHeader(I18nProperties.getCaption(Captions.campaignPhase)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormMetaDto::getModality).setHeader(I18nProperties.getCaption(Captions.modality)).setSortable(true).setResizable(true);
+//		grid.addColumn(creationDateRenderer).setHeader(I18nProperties.getCaption(Captions.creationDate)).setSortable(true).setResizable(true);
+		grid.addColumn(changeDateRenderer).setHeader(I18nProperties.getCaption(Captions.changeDate)).setSortable(true)
 		.setComparator(Comparator.comparing(CampaignFormMetaDto::getChangeDate)).setResizable(true);
-		grid.addColumn(CampaignFormMetaDto.DAYSTOEXPIRE).setHeader("Days To Expire").setSortable(true)
+		grid.addColumn(CampaignFormMetaDto.DAYSTOEXPIRE).setHeader(I18nProperties.getCaption(Captions.daysToExpire)).setSortable(true)
 				.setResizable(true);
 
 		
-//		grid.addColumn(CampaignFormMetaDto.GEOGRAPHYLEVEL).setHeader("Geography Level").setSortable(true)
+//		grid.addColumn(CampaignFormMetaDto.GEOGRAPHYLEVEL).setHeader(I18nProperties.getCaption(Captions.geographyLevel)).setSortable(true)
 //		.setResizable(true);
 		
-		grid.addColumn(regionRenderer).setHeader("Region").setSortable(true);
-		grid.addColumn(CampaignFormMetaDto.LANGUAGE_CODE).setHeader("Language Code").setSortable(true);	
-		grid.addColumn(CampaignFormMetaDto.FORMVERSION).setHeader("Form Version").setSortable(true);		
+		grid.addColumn(regionRenderer).setHeader(I18nProperties.getCaption(Captions.area)).setSortable(true);
+		grid.addColumn(CampaignFormMetaDto.LANGUAGE_CODE).setHeader(I18nProperties.getCaption(Captions.languageCode)).setSortable(true);	
+		grid.addColumn(CampaignFormMetaDto.FORMVERSION).setHeader(I18nProperties.getCaption(Captions.formVersion)).setSortable(true);		
 
 
 		grid.setVisible(true);
@@ -422,9 +422,9 @@ public class FormBuilderView extends VerticalLayout {
 			notification.setPosition(Notification.Position.MIDDLE);
 			notification.open();
 		} else {
-			confirmationPopup.setHeader("Archive Forms");
+			confirmationPopup.setHeader(I18nProperties.getCaption(Captions.archiveForms));
 
-			confirmationPopup.setText("You are about to Archive " + grid.getSelectedItems().size() + " Forms");
+			confirmationPopup.setText(I18nProperties.getCaption(Captions.youAreAboutToArchive) + grid.getSelectedItems().size() + " Forms");
 			confirmationPopup.setCloseOnEsc(false);
 			confirmationPopup.setCancelable(true);
 			confirmationPopup.addCancelListener(e -> confirmationPopup.close());
@@ -449,9 +449,9 @@ public class FormBuilderView extends VerticalLayout {
 			notification.setPosition(Notification.Position.MIDDLE);
 			notification.open();
 		} else {
-			confirmationPopups.setHeader("Dearchive Forms");
+			confirmationPopups.setHeader(I18nProperties.getCaption(Captions.dearchiveForms));
 
-			confirmationPopups.setText("You are about to dearchive " + grid.getSelectedItems().size() + " Forms");
+			confirmationPopups.setText(I18nProperties.getCaption(Captions.youAreAboutToDearchive) + grid.getSelectedItems().size() + " Forms");
 			confirmationPopups.setCloseOnEsc(false);
 			confirmationPopups.setCancelable(true);
 			confirmationPopups.addCancelListener(e -> confirmationPopups.close());

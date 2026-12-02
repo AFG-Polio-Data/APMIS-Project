@@ -73,7 +73,7 @@ public class LoginFormInput extends VerticalLayout {
 		signInIcon.getStyle().set("color", "#0D6938 !important");
 		signInIcon.setId("signInIcon");
 
-		loginButton = new Button("Sign In", signInIcon);
+		loginButton = new Button(I18nProperties.getCaption(Captions.signIn), signInIcon);
 		loginButton.getStyle().set("width", "100%");
 		loginButton.getStyle().set("margin-top", "20px");
 		loginButton.setClassName("loginButton");
@@ -108,7 +108,7 @@ public class LoginFormInput extends VerticalLayout {
 				Notification notification = new Notification();
 				notification.setPosition(Position.MIDDLE);
 				notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
-				Div text = new Div(new Text("Login Failed : Please Check your Username and Password and try again."));
+				Div text = new Div(new Text(I18nProperties.getCaption(Captions.loginFailedPleaseCheckYourUsernameAndPasswordAndTryAgain)));
 
 				Button closeButton = new Button(new Icon("lumo", "cross"));
 				closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);

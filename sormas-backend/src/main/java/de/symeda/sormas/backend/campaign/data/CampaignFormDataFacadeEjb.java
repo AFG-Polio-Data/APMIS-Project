@@ -968,13 +968,16 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 
 		return QueryHelper.getResultList(em, cq, first, max);
 	}
-
+	
 	@Override
-	public List<CampaignFormDataIndexDto> getIndexListDari(CampaignFormDataCriteria criteria, Integer first,
-			Integer max, List<SortProperty> sortProperties) {
+	public List<CampaignFormDataIndexDto> getIndexListDari(CampaignFormDataCriteria criteria, Integer first, Integer max,
+			List<SortProperty> sortProperties) {
 
 		// System.out.println((criteria == null) +" ---poiuhgfghj==__==kjhghyujkl---
 		// "+criteria.getCampaign());
+		
+		
+		
 
 		CriteriaBuilder cb = em.getCriteriaBuilder();
 		CriteriaQuery<CampaignFormDataIndexDto> cq = cb.createQuery(CampaignFormDataIndexDto.class);
@@ -987,7 +990,7 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 		Join<CampaignFormData, District> districtJoin = root.join(CampaignFormData.DISTRICT, JoinType.LEFT);
 		Join<CampaignFormData, Community> communityJoin = root.join(CampaignFormData.COMMUNITY, JoinType.LEFT);
 		Join<CampaignFormData, User> userJoin = root.join(CampaignFormData.CREATED_BY, JoinType.LEFT);
-
+		
 		cq.multiselect(root.get(CampaignFormData.UUID), campaignJoin.get(Campaign.NAME),
 				campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_DARI),
 				criteria.getCampaignFormMeta() != null ? root.get(CampaignFormData.FORM_VALUES)
@@ -997,8 +1000,9 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 				districtJoin.get(District.EXTERNAL_ID), communityJoin.get(Community.NAME),
 				communityJoin.get(Community.CLUSTER_NUMBER), communityJoin.get(Community.EXTERNAL_ID),
 				root.get(CampaignFormData.FORM_DATE), campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE),
-				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME),
-				root.get(CampaignFormData.RECORDVERSION));
+				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME), root.get(CampaignFormData.ISVERIFIED),
+				root.get(CampaignFormData.ISPUBLISHED), root.get(CampaignFormData.ISVALIDATED), root.get(CampaignFormData.RECORDVERSION),
+				root.get(CampaignFormData.CHANGE_DATE));
 
 		Predicate filter = CriteriaBuilderHelper.and(cb,
 				campaignFormDataService.createCriteriaFilter(criteria, cb, root),
@@ -1007,36 +1011,41 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 		if (filter != null) {
 			cq.where(filter);
 		}
+		
 
 		if (sortProperties != null && sortProperties.size() > 0) {
 			List<Order> order = new ArrayList<>(sortProperties.size());
 			for (SortProperty sortProperty : sortProperties) {
+				System.out.println(sortProperty.propertyName + "sortinpropertynaem ");
 				Expression<?> expression;
 				switch (sortProperty.propertyName) {
 				case CampaignFormDataIndexDto.UUID:
-				case CampaignFormDataIndexDto.FORM_DATE:
+				case CampaignFormDataIndexDto.SOURCE:
 					expression = root.get(sortProperty.propertyName);
+					break;
+				case "date":
+					expression = root.get(CampaignFormData.FORM_DATE);
 					break;
 				case CampaignFormDataIndexDto.CAMPAIGN:
 					expression = campaignJoin.get(Campaign.NAME);
 					break;
 				case CampaignFormDataIndexDto.FORM:
-					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME);
+					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_DARI);
 					break;
 				case CampaignFormDataIndexDto.REGION:
-					expression = regionJoin.get(Region.NAME);
+					expression = regionJoin.get(Region.FA_AF);
 					break;
 				case CampaignFormDataIndexDto.PCODE:
 					expression = regionJoin.get(Region.EXTERNAL_ID);
 					break;
 				case CampaignFormDataIndexDto.AREA:
-					expression = areaJoin.get(Area.NAME);
+					expression = areaJoin.get(Area.FA_AF);
 					break;
 				case CampaignFormDataIndexDto.RCODE:
 					expression = areaJoin.get(Area.EXTERNAL_ID);
 					break;
 				case CampaignFormDataIndexDto.DISTRICT:
-					expression = districtJoin.get(District.NAME);
+					expression = districtJoin.get(District.FA_AF);
 					break;
 				case CampaignFormDataIndexDto.DCODE:
 					expression = districtJoin.get(District.EXTERNAL_ID);
@@ -1046,6 +1055,9 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 					break;
 				case CampaignFormDataIndexDto.COMMUNITYNUMBER:
 					expression = communityJoin.get(Community.CLUSTER_NUMBER);
+					break;					
+				case "lastmodified":
+					expression = root.get(CampaignFormData.CHANGE_DATE);
 					break;
 				case CampaignFormDataIndexDto.CCODE:
 					expression = communityJoin.get(Community.EXTERNAL_ID);
@@ -1053,26 +1065,155 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 				case CampaignFormDataIndexDto.FORM_TYPE:
 					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE);
 					break;
+
+				case CampaignFormDataIndexDto.ISVERIFIED:
+					expression = root.get(CampaignFormData.ISVERIFIED);
+					break;
+
+				case CampaignFormDataIndexDto.ISPUBLISHED:
+					expression = root.get(CampaignFormData.ISPUBLISHED);
+					break;
+					
+				case CampaignFormDataIndexDto.ISVALIDATED:
+					expression = root.get(CampaignFormData.ISVALIDATED);
+					break;
+
+				case CampaignFormDataIndexDto.CREATED_BY:
+					expression = userJoin.get(User.USER_NAME);
+					break;
+
+				case CampaignFormDataIndexDto.FORM_VALUES:
+					System.out.println("formvaluee eee");
+					expression = root.get(sortProperty.propertyName);
+					break;
 				default:
-					throw new IllegalArgumentException(sortProperty.propertyName);
+
+					System.out.println("defaulttttttt");
+
+					expression = root.get(CampaignFormData.FORM_VALUES + "->> '" + sortProperty.propertyName + "'");
+					break;
+//					throw new IllegalArgumentException(sortProperty.propertyName);
 				}
 				order.add(sortProperty.ascending ? cb.asc(expression) : cb.desc(expression));
 			}
 			cq.orderBy(order);
 		} else {
 			cq.orderBy(cb.desc(root.get(CampaignFormData.CHANGE_DATE)));
-		} // System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " +
-			// SQLExtractor.from(em.createQuery(cq)));
+		}
+		System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " + SQLExtractor.from(em.createQuery(cq)));
 
 		return QueryHelper.getResultList(em, cq, first, max);
 	}
+	
 
+//	@Override
+//	public List<CampaignFormDataIndexDto> getIndexListDari(CampaignFormDataCriteria criteria, Integer first,
+//			Integer max, List<SortProperty> sortProperties) {
+//
+//		// System.out.println((criteria == null) +" ---poiuhgfghj==__==kjhghyujkl---
+//		// "+criteria.getCampaign());
+//
+//		CriteriaBuilder cb = em.getCriteriaBuilder();
+//		CriteriaQuery<CampaignFormDataIndexDto> cq = cb.createQuery(CampaignFormDataIndexDto.class);
+//		Root<CampaignFormData> root = cq.from(CampaignFormData.class);
+//		Join<CampaignFormData, Campaign> campaignJoin = root.join(CampaignFormData.CAMPAIGN, JoinType.LEFT);
+//		Join<CampaignFormData, CampaignFormMeta> campaignFormMetaJoin = root.join(CampaignFormData.CAMPAIGN_FORM_META,
+//				JoinType.LEFT);
+//		Join<CampaignFormData, Area> areaJoin = root.join(CampaignFormData.AREA, JoinType.LEFT);
+//		Join<CampaignFormData, Region> regionJoin = root.join(CampaignFormData.REGION, JoinType.LEFT);
+//		Join<CampaignFormData, District> districtJoin = root.join(CampaignFormData.DISTRICT, JoinType.LEFT);
+//		Join<CampaignFormData, Community> communityJoin = root.join(CampaignFormData.COMMUNITY, JoinType.LEFT);
+//		Join<CampaignFormData, User> userJoin = root.join(CampaignFormData.CREATED_BY, JoinType.LEFT);
+//
+//		cq.multiselect(root.get(CampaignFormData.UUID), campaignJoin.get(Campaign.NAME),
+//				campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_DARI),
+//				criteria.getCampaignFormMeta() != null ? root.get(CampaignFormData.FORM_VALUES)
+//						: cb.nullLiteral(String.class),
+//				areaJoin.get(Area.FA_AF), areaJoin.get(Area.EXTERNAL_ID), regionJoin.get(Region.FA_AF),
+//				regionJoin.get(Region.EXTERNAL_ID), districtJoin.get(District.FA_AF),
+//				districtJoin.get(District.EXTERNAL_ID), communityJoin.get(Community.NAME),
+//				communityJoin.get(Community.CLUSTER_NUMBER), communityJoin.get(Community.EXTERNAL_ID),
+//				root.get(CampaignFormData.FORM_DATE), campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE),
+//				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME),
+//				root.get(CampaignFormData.RECORDVERSION));
+//
+//		Predicate filter = CriteriaBuilderHelper.and(cb,
+//				campaignFormDataService.createCriteriaFilter(criteria, cb, root),
+//				campaignFormDataService.createUserFilter(cb, cq, root));
+//
+//		if (filter != null) {
+//			cq.where(filter);
+//		}
+//
+//		if (sortProperties != null && sortProperties.size() > 0) {
+//			List<Order> order = new ArrayList<>(sortProperties.size());
+//			for (SortProperty sortProperty : sortProperties) {
+//				Expression<?> expression;
+//				switch (sortProperty.propertyName) {
+//				case CampaignFormDataIndexDto.UUID:
+//				case CampaignFormDataIndexDto.FORM_DATE:
+//					expression = root.get(sortProperty.propertyName);
+//					break;
+//				case CampaignFormDataIndexDto.CAMPAIGN:
+//					expression = campaignJoin.get(Campaign.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.FORM:
+//					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME);
+//					break;
+//				case CampaignFormDataIndexDto.REGION:
+//					expression = regionJoin.get(Region.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.PCODE:
+//					expression = regionJoin.get(Region.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.AREA:
+//					expression = areaJoin.get(Area.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.RCODE:
+//					expression = areaJoin.get(Area.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.DISTRICT:
+//					expression = districtJoin.get(District.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.DCODE:
+//					expression = districtJoin.get(District.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.COMMUNITY:
+//					expression = communityJoin.get(Community.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.COMMUNITYNUMBER:
+//					expression = communityJoin.get(Community.CLUSTER_NUMBER);
+//					break;
+//				case CampaignFormDataIndexDto.CCODE:
+//					expression = communityJoin.get(Community.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.FORM_TYPE:
+//					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE);
+//					break;
+//				default:
+//					throw new IllegalArgumentException(sortProperty.propertyName);
+//				}
+//				order.add(sortProperty.ascending ? cb.asc(expression) : cb.desc(expression));
+//			}
+//			cq.orderBy(order);
+//		} else {
+//			cq.orderBy(cb.desc(root.get(CampaignFormData.CHANGE_DATE)));
+//		} // System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " +
+//			// SQLExtractor.from(em.createQuery(cq)));
+//
+//		return QueryHelper.getResultList(em, cq, first, max);
+//	}
+	
+	
 	@Override
-	public List<CampaignFormDataIndexDto> getIndexListPashto(CampaignFormDataCriteria criteria, Integer first,
-			Integer max, List<SortProperty> sortProperties) {
+	public List<CampaignFormDataIndexDto> getIndexListPashto(CampaignFormDataCriteria criteria, Integer first, Integer max,
+			List<SortProperty> sortProperties) {
 
 		// System.out.println((criteria == null) +" ---poiuhgfghj==__==kjhghyujkl---
 		// "+criteria.getCampaign());
+		
+		
+		
 
 		CriteriaBuilder cb = em.getCriteriaBuilder();
 		CriteriaQuery<CampaignFormDataIndexDto> cq = cb.createQuery(CampaignFormDataIndexDto.class);
@@ -1085,7 +1226,7 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 		Join<CampaignFormData, District> districtJoin = root.join(CampaignFormData.DISTRICT, JoinType.LEFT);
 		Join<CampaignFormData, Community> communityJoin = root.join(CampaignFormData.COMMUNITY, JoinType.LEFT);
 		Join<CampaignFormData, User> userJoin = root.join(CampaignFormData.CREATED_BY, JoinType.LEFT);
-
+		
 		cq.multiselect(root.get(CampaignFormData.UUID), campaignJoin.get(Campaign.NAME),
 				campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_PASHTO),
 				criteria.getCampaignFormMeta() != null ? root.get(CampaignFormData.FORM_VALUES)
@@ -1095,8 +1236,9 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 				districtJoin.get(District.EXTERNAL_ID), communityJoin.get(Community.NAME),
 				communityJoin.get(Community.CLUSTER_NUMBER), communityJoin.get(Community.EXTERNAL_ID),
 				root.get(CampaignFormData.FORM_DATE), campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE),
-				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME),
-				root.get(CampaignFormData.RECORDVERSION));
+				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME), root.get(CampaignFormData.ISVERIFIED),
+				root.get(CampaignFormData.ISPUBLISHED), root.get(CampaignFormData.ISVALIDATED), root.get(CampaignFormData.RECORDVERSION),
+				root.get(CampaignFormData.CHANGE_DATE));
 
 		Predicate filter = CriteriaBuilderHelper.and(cb,
 				campaignFormDataService.createCriteriaFilter(criteria, cb, root),
@@ -1105,36 +1247,41 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 		if (filter != null) {
 			cq.where(filter);
 		}
+		
 
 		if (sortProperties != null && sortProperties.size() > 0) {
 			List<Order> order = new ArrayList<>(sortProperties.size());
 			for (SortProperty sortProperty : sortProperties) {
+				System.out.println(sortProperty.propertyName + "sortinpropertynaem ");
 				Expression<?> expression;
 				switch (sortProperty.propertyName) {
 				case CampaignFormDataIndexDto.UUID:
-				case CampaignFormDataIndexDto.FORM_DATE:
+				case CampaignFormDataIndexDto.SOURCE:
 					expression = root.get(sortProperty.propertyName);
+					break;
+				case "date":
+					expression = root.get(CampaignFormData.FORM_DATE);
 					break;
 				case CampaignFormDataIndexDto.CAMPAIGN:
 					expression = campaignJoin.get(Campaign.NAME);
 					break;
 				case CampaignFormDataIndexDto.FORM:
-					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME);
+					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_DARI);
 					break;
 				case CampaignFormDataIndexDto.REGION:
-					expression = regionJoin.get(Region.NAME);
+					expression = regionJoin.get(Region.PS_AF);
 					break;
 				case CampaignFormDataIndexDto.PCODE:
 					expression = regionJoin.get(Region.EXTERNAL_ID);
 					break;
 				case CampaignFormDataIndexDto.AREA:
-					expression = areaJoin.get(Area.NAME);
+					expression = areaJoin.get(Area.PS_AF);
 					break;
 				case CampaignFormDataIndexDto.RCODE:
 					expression = areaJoin.get(Area.EXTERNAL_ID);
 					break;
 				case CampaignFormDataIndexDto.DISTRICT:
-					expression = districtJoin.get(District.NAME);
+					expression = districtJoin.get(District.PS_AF);
 					break;
 				case CampaignFormDataIndexDto.DCODE:
 					expression = districtJoin.get(District.EXTERNAL_ID);
@@ -1144,6 +1291,9 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 					break;
 				case CampaignFormDataIndexDto.COMMUNITYNUMBER:
 					expression = communityJoin.get(Community.CLUSTER_NUMBER);
+					break;					
+				case "lastmodified":
+					expression = root.get(CampaignFormData.CHANGE_DATE);
 					break;
 				case CampaignFormDataIndexDto.CCODE:
 					expression = communityJoin.get(Community.EXTERNAL_ID);
@@ -1151,21 +1301,145 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 				case CampaignFormDataIndexDto.FORM_TYPE:
 					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE);
 					break;
+
+				case CampaignFormDataIndexDto.ISVERIFIED:
+					expression = root.get(CampaignFormData.ISVERIFIED);
+					break;
+
+				case CampaignFormDataIndexDto.ISPUBLISHED:
+					expression = root.get(CampaignFormData.ISPUBLISHED);
+					break;
+					
+				case CampaignFormDataIndexDto.ISVALIDATED:
+					expression = root.get(CampaignFormData.ISVALIDATED);
+					break;
+
+				case CampaignFormDataIndexDto.CREATED_BY:
+					expression = userJoin.get(User.USER_NAME);
+					break;
+
+				case CampaignFormDataIndexDto.FORM_VALUES:
+					System.out.println("formvaluee eee");
+					expression = root.get(sortProperty.propertyName);
+					break;
 				default:
-					throw new IllegalArgumentException(sortProperty.propertyName);
+
+					System.out.println("defaulttttttt");
+
+					expression = root.get(CampaignFormData.FORM_VALUES + "->> '" + sortProperty.propertyName + "'");
+					break;
+//					throw new IllegalArgumentException(sortProperty.propertyName);
 				}
 				order.add(sortProperty.ascending ? cb.asc(expression) : cb.desc(expression));
 			}
 			cq.orderBy(order);
 		} else {
 			cq.orderBy(cb.desc(root.get(CampaignFormData.CHANGE_DATE)));
-		} // System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " +
-			// SQLExtractor.from(em.createQuery(cq)));
-
-		System.out.println("ttDEBUGGER r567ujhgty8ijyu8dfrf this query " + SQLExtractor.from(em.createQuery(cq)));
+		}
+		System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " + SQLExtractor.from(em.createQuery(cq)));
 
 		return QueryHelper.getResultList(em, cq, first, max);
 	}
+
+//	@Override
+//	public List<CampaignFormDataIndexDto> getIndexListPashto(CampaignFormDataCriteria criteria, Integer first,
+//			Integer max, List<SortProperty> sortProperties) {
+//
+//		// System.out.println((criteria == null) +" ---poiuhgfghj==__==kjhghyujkl---
+//		// "+criteria.getCampaign());
+//
+//		CriteriaBuilder cb = em.getCriteriaBuilder();
+//		CriteriaQuery<CampaignFormDataIndexDto> cq = cb.createQuery(CampaignFormDataIndexDto.class);
+//		Root<CampaignFormData> root = cq.from(CampaignFormData.class);
+//		Join<CampaignFormData, Campaign> campaignJoin = root.join(CampaignFormData.CAMPAIGN, JoinType.LEFT);
+//		Join<CampaignFormData, CampaignFormMeta> campaignFormMetaJoin = root.join(CampaignFormData.CAMPAIGN_FORM_META,
+//				JoinType.LEFT);
+//		Join<CampaignFormData, Area> areaJoin = root.join(CampaignFormData.AREA, JoinType.LEFT);
+//		Join<CampaignFormData, Region> regionJoin = root.join(CampaignFormData.REGION, JoinType.LEFT);
+//		Join<CampaignFormData, District> districtJoin = root.join(CampaignFormData.DISTRICT, JoinType.LEFT);
+//		Join<CampaignFormData, Community> communityJoin = root.join(CampaignFormData.COMMUNITY, JoinType.LEFT);
+//		Join<CampaignFormData, User> userJoin = root.join(CampaignFormData.CREATED_BY, JoinType.LEFT);
+//
+//		cq.multiselect(root.get(CampaignFormData.UUID), campaignJoin.get(Campaign.NAME),
+//				campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME_PASHTO),
+//				criteria.getCampaignFormMeta() != null ? root.get(CampaignFormData.FORM_VALUES)
+//						: cb.nullLiteral(String.class),
+//				areaJoin.get(Area.PS_AF), areaJoin.get(Area.EXTERNAL_ID), regionJoin.get(Region.PS_AF),
+//				regionJoin.get(Region.EXTERNAL_ID), districtJoin.get(District.PS_AF),
+//				districtJoin.get(District.EXTERNAL_ID), communityJoin.get(Community.NAME),
+//				communityJoin.get(Community.CLUSTER_NUMBER), communityJoin.get(Community.EXTERNAL_ID),
+//				root.get(CampaignFormData.FORM_DATE), campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE),
+//				root.get(CampaignFormData.SOURCE), userJoin.get(User.USER_NAME),
+//				root.get(CampaignFormData.RECORDVERSION));
+//
+//		Predicate filter = CriteriaBuilderHelper.and(cb,
+//				campaignFormDataService.createCriteriaFilter(criteria, cb, root),
+//				campaignFormDataService.createUserFilter(cb, cq, root));
+//
+//		if (filter != null) {
+//			cq.where(filter);
+//		}
+//
+//		if (sortProperties != null && sortProperties.size() > 0) {
+//			List<Order> order = new ArrayList<>(sortProperties.size());
+//			for (SortProperty sortProperty : sortProperties) {
+//				Expression<?> expression;
+//				switch (sortProperty.propertyName) {
+//				case CampaignFormDataIndexDto.UUID:
+//				case CampaignFormDataIndexDto.FORM_DATE:
+//					expression = root.get(sortProperty.propertyName);
+//					break;
+//				case CampaignFormDataIndexDto.CAMPAIGN:
+//					expression = campaignJoin.get(Campaign.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.FORM:
+//					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_NAME);
+//					break;
+//				case CampaignFormDataIndexDto.REGION:
+//					expression = regionJoin.get(Region.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.PCODE:
+//					expression = regionJoin.get(Region.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.AREA:
+//					expression = areaJoin.get(Area.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.RCODE:
+//					expression = areaJoin.get(Area.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.DISTRICT:
+//					expression = districtJoin.get(District.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.DCODE:
+//					expression = districtJoin.get(District.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.COMMUNITY:
+//					expression = communityJoin.get(Community.NAME);
+//					break;
+//				case CampaignFormDataIndexDto.COMMUNITYNUMBER:
+//					expression = communityJoin.get(Community.CLUSTER_NUMBER);
+//					break;
+//				case CampaignFormDataIndexDto.CCODE:
+//					expression = communityJoin.get(Community.EXTERNAL_ID);
+//					break;
+//				case CampaignFormDataIndexDto.FORM_TYPE:
+//					expression = campaignFormMetaJoin.get(CampaignFormMeta.FORM_TYPE);
+//					break;
+//				default:
+//					throw new IllegalArgumentException(sortProperty.propertyName);
+//				}
+//				order.add(sortProperty.ascending ? cb.asc(expression) : cb.desc(expression));
+//			}
+//			cq.orderBy(order);
+//		} else {
+//			cq.orderBy(cb.desc(root.get(CampaignFormData.CHANGE_DATE)));
+//		} // System.out.println("DEBUGGER r567ujhgty8ijyu8dfrf this query " +
+//			// SQLExtractor.from(em.createQuery(cq)));
+//
+//		System.out.println("ttDEBUGGER r567ujhgty8ijyu8dfrf this query " + SQLExtractor.from(em.createQuery(cq)));
+//
+//		return QueryHelper.getResultList(em, cq, first, max);
+//	}
 
 	@Override
 	public String getByCompletionAnalysisCount(CampaignFormDataCriteria criteria, Integer first, Integer max,

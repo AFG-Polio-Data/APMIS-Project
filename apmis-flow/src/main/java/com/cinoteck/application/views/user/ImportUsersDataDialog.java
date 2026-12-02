@@ -57,7 +57,7 @@ public class ImportUsersDataDialog extends Dialog {
 	Button downloadImportTemplate = new Button(I18nProperties.getCaption(Captions.importDownloadImportTemplate));
 	Button startDataImport = new Button(I18nProperties.getCaption(Captions.importImportData));
 	public Button donloadErrorReport = new Button(I18nProperties.getCaption(Captions.importDownloadErrorReport));
-	public Button donloadUserLodReport = new Button("Download CridentialsButton");
+	public Button donloadUserLodReport = new Button(I18nProperties.getCaption(Captions.downloadCridentialsbutton));
 	ComboBox valueSeperator = new ComboBox<>();
 	private boolean callbackRunning = false;
 	private Timer timer;
@@ -144,7 +144,7 @@ public class ImportUsersDataDialog extends Dialog {
 		H3 step3 = new H3();
 		step3.add("Step 2: Import CSV File");
 		Label lblImportCsvFile = new Label(I18nProperties.getString(Strings.infoImportCsvFile));
-		Label sd = new Label("Upload");
+		Label sd = new Label(I18nProperties.getCaption(Captions.upload));
 		
 //		MemoryBuffer memoryBuffer = new MemoryBuffer();
 		FileUploader buffer = new FileUploader();  
@@ -192,7 +192,7 @@ public class ImportUsersDataDialog extends Dialog {
 
 		H3 step4 = new H3();
 		step4.add("Step 3: Download Credential Report");
-		Label lblDnldErrorReportd_ = new Label("Download Credentials");
+		Label lblDnldErrorReportd_ = new Label(I18nProperties.getCaption(Captions.downloadCredentials));
 		
 		
 		
@@ -253,7 +253,7 @@ public class ImportUsersDataDialog extends Dialog {
 		
 		
 
-//		Button stopButton = new Button("Stop Interval Callback");
+//		Button stopButton = new Button(I18nProperties.getCaption(Captions.stopIntervalCallback));
 //		stopButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 //		stopButton.addClickListener(e -> stopIntervalCallback());
 
@@ -264,7 +264,7 @@ public class ImportUsersDataDialog extends Dialog {
 		anchorSpan.getStyle().set("display", "none");
 		anchorSpanCredential.getStyle().set("display", "none");
 		
-		Button doneButton = new Button("Done", e -> {
+		Button doneButton = new Button(I18nProperties.getCaption(Captions.done), e -> {
 			close();
 			stopIntervalCallback();
 			

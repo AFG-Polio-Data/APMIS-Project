@@ -168,7 +168,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 
 		HorizontalLayout phoneFieldsLayout = new HorizontalLayout();
 		ComboBox<String> countryCodeCombo = new ComboBox<String>();
-		countryCodeCombo.setLabel("Country");
+		countryCodeCombo.setLabel(I18nProperties.getCaption(Captions.country));
 		List<String> namesListx = new ArrayList<String>();
 		for (DialingCodeDto dialingCodeDto : FacadeProvider.getDialingCodeFacade().getAllCountriesDto()) {
 			namesListx.add(dialingCodeDto.getCountry());
@@ -214,7 +214,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 		
 		ComboBox<Language> languagee = new ComboBox<>(I18nProperties.getCaption(Captions.language));
 
-		editPersonalInfo.setText("Edit Personal Information");
+		editPersonalInfo.setText(I18nProperties.getCaption(Captions.editPersonalInformation));
 		editPersonalInfo.addClickListener(e -> {
 			firstnamee.setReadOnly(false);
 			lastnamee.setReadOnly(false);
@@ -270,7 +270,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 
 		});
 
-		cancelUpdatePersonalInfo.setText("Cancel");
+		cancelUpdatePersonalInfo.setText(I18nProperties.getCaption(Captions.actionCancel));
 		cancelUpdatePersonalInfo.setVisible(false);
 		cancelUpdatePersonalInfo.addClickListener(e -> {
 			firstnamee.clear();
@@ -293,7 +293,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 
 		});
 
-		updatePersonalInfo.setText("Update Personal Information");
+		updatePersonalInfo.setText(I18nProperties.getCaption(Captions.updatePersonalInformation));
 		updatePersonalInfo.setVisible(false);
 		updatePersonalInfo.addClickListener(e -> {
 		    try {
@@ -418,7 +418,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 		
 		
 		TextArea provincee = new TextArea();
-//		regionn.setLabel("Region");
+//		regionn.setLabel(I18nProperties.getCaption(Captions.area));
 		provincee.setWidthFull();
 		provincee.setClassName("formAccessTextField");
 		provincee.setId("formAccessTextFieldID");
@@ -492,7 +492,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 		fielddataVieww.getStyle().set("margin-right", "20px");
 
 		TextArea userFormAccesses = new TextArea();
-		userFormAccesses.setLabel("User Form Accesses");
+		userFormAccesses.setLabel(I18nProperties.getCaption(Captions.userFormAccesses));
 		userFormAccesses.setWidthFull();
 		userFormAccesses.setClassName("formAccessTextField");
 		userFormAccesses.setId("formAccessTextFieldID");
@@ -510,7 +510,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
 
 		TextArea userUsersRoles = new TextArea();
 
-		userUsersRoles.setLabel("User Roles");
+		userUsersRoles.setLabel(I18nProperties.getCaption(Captions.User_userRoles));
 		userUsersRoles.setWidthFull();
 		userUsersRoles.setReadOnly(true);
 		userUsersRoles.setId("userRolesTextFieldID");
@@ -737,7 +737,7 @@ public class MyAccountView extends VerticalLayout implements RouterLayout {
         Span message = new Span(errorMessage);
 
         // Cancel button
-        Button cancelButton = new Button("Cancel", e -> notification.close());
+        Button cancelButton = new Button(I18nProperties.getCaption(Captions.actionCancel), e -> notification.close());
 
         // Layout
         HorizontalLayout layout = new HorizontalLayout(message, cancelButton);

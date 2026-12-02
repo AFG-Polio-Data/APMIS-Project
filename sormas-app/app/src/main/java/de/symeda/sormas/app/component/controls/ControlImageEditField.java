@@ -348,7 +348,7 @@ public class ControlImageEditField extends ControlPropertyEditField<Object> {
 
                     if (validationDto != null && !validationDto.isValid()) {
                         new AlertDialog.Builder(getContext())
-                                .setTitle("Image Rejected")
+                                .setTitle(getContext().getString(R.string.message_image_rejected))
                                 .setMessage(validationDto.getMessage())
                                 .setPositiveButton(android.R.string.ok, null)
                                 .show();
@@ -451,7 +451,7 @@ public class ControlImageEditField extends ControlPropertyEditField<Object> {
         if (imageValues == null || imageValues.isEmpty()) {
             if (!readOnly)  thumbnailContainer.addView(createAddTile());
             imageCountBadge.setVisibility(GONE);
-            imageHintText.setText("Tap + to capture an image");
+            imageHintText.setText(getContext().getString(R.string.message_tap_to_capture));
             return;
         }
 

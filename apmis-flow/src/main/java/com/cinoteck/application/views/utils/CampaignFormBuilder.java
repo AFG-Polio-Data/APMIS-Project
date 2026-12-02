@@ -85,6 +85,7 @@ import de.symeda.sormas.api.i18n.Validations;
 import de.symeda.sormas.api.sormastosormas.validation.ValidationErrorMessage;
 import de.symeda.sormas.api.utils.fieldaccess.UiFieldAccessCheckers;
 import de.symeda.sormas.api.utils.fieldvisibility.FieldVisibilityCheckers;
+import de.symeda.sormas.api.i18n.Captions;
 
 public class CampaignFormBuilder extends FormLayout {
 
@@ -491,7 +492,7 @@ public class CampaignFormBuilder extends FormLayout {
 					DatePicker datePicker = new DatePicker(formElement.getCaption());
 					datePicker.setI18n(singleFormatI18n);
 					datePicker.setSizeFull();
-					datePicker.setPlaceholder("DD.MM.YYYY");
+					datePicker.setPlaceholder(I18nProperties.getCaption(Captions.ddMmYyyy3));
 					datePicker.setHelperText("Format: DD.MM.YYYY");
 					datePicker.setId(formElement.getId());
 					datePicker.setRequiredIndicatorVisible(formElement.isImportant());

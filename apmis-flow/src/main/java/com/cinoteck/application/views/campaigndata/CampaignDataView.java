@@ -229,7 +229,7 @@ public class CampaignDataView extends VerticalLayout
 		criteria = new CampaignFormDataCriteria();
 		criteria.setUsertype(userProvider.getUser().getUsertype().toString());
 		criteria.setUsertypeEnum(userProvider.getUser().getUsertype());
-		createCampaignDataFilter();
+		createCampaignDataFilter(criteria);
 
 		configureGrid(criteria);
 //		configureGridDataRestricttion(criteria);
@@ -257,10 +257,15 @@ public class CampaignDataView extends VerticalLayout
 
 	}
 
-	private void createCampaignDataFilter() {
+	private void createCampaignDataFilter(CampaignFormDataCriteria criteria) {
 
 		setMargin(true);
-
+		
+//		CampaignFormDataCriteria criteria = new CampaignFormDataCriteria();
+//
+//		criteria = criteria;
+		
+		
 		newForm.setLabel(I18nProperties.getCaption(Captions.actionNewForm));
 		newForm.setPlaceholder(I18nProperties.getCaption(Captions.dataEntry));
 		newForm.setTooltipText(I18nProperties.getDescription(Descriptions.campaign_dataEntry));
@@ -273,8 +278,8 @@ public class CampaignDataView extends VerticalLayout
 		importFormData.setClearButtonVisible(true);
 		importFormData.getStyle().set("padding-top", "0px !important");
 
-		exportTransposedDataButton = new Button("Export Transposed Data");
-//		exporttransposeDataDictionary = new Button("Export Transposed Data Guide");
+		exportTransposedDataButton = new Button(I18nProperties.getCaption(Captions.exportTransposedData));
+//		exporttransposeDataDictionary = new Button(I18nProperties.getCaption(Captions.exportTransposedDataGuide));
 
 		VerticalLayout filterBlock = new VerticalLayout();
 		filterBlock.setSpacing(true);
@@ -294,7 +299,7 @@ public class CampaignDataView extends VerticalLayout
 		Button exportButton = new Button(I18nProperties.getCaption(Captions.export));
 		exportButton.setIcon(new Icon(VaadinIcon.UPLOAD));
 
-		Button exportImagesButton = new Button("Export with Images (ZIP)");
+		Button exportImagesButton = new Button(I18nProperties.getCaption(Captions.exportWithImagesZip));
 		exportImagesButton.setIcon(new Icon(VaadinIcon.DOWNLOAD));
 
 		exportTransposedDataButton.setIcon(new Icon(VaadinIcon.UPLOAD));
@@ -522,8 +527,16 @@ public class CampaignDataView extends VerticalLayout
 
 //						communities = FacadeProvider.getCommunityFacade().getAllActiveByDistrict(e.getValue().getUuid());
 						clusterCombo.setItemLabelGenerator(itm -> {
+							System.out.println("setcluster combo language is " + userProvider.getUser().getLanguage().toString() + "222222222222222222222222222222222222");
+
 							CommunityReferenceDto dcfv = (CommunityReferenceDto) itm;
+							
+							System.out.println("user language is " + userProvider.getUser().getLanguage().toString() +dcfv.getCaption() +  "222222222222222222222222222222222222End");
+
+							
 							return dcfv.getNumber() + " | " + dcfv.getCaption();
+							
+
 						});
 
 //						communities = FacadeProvider.getCommunityFacade()
@@ -752,7 +765,7 @@ public class CampaignDataView extends VerticalLayout
 		publishedStatusCombo.getStyle().set("--vaadin-combo-box-overlay-width", "350px");
 		publishedStatusCombo.setItems("All Data", "Published", "Unpublished");
 
-		Button transposeLqasButton = new Button("Transpose LQAS Data");
+		Button transposeLqasButton = new Button(I18nProperties.getCaption(Captions.transposeLqasData));
 
 		transposeLqasButton.addClickListener(e -> {
 			buildLqasTransposedData(criteria);
@@ -766,18 +779,30 @@ public class CampaignDataView extends VerticalLayout
 
 		campaignYear.setItems(camYearList);
 		campaignYear.setItemLabelGenerator(item -> {
+			System.out.println("user language is " + userProvider.getUser().getLanguage().toString() + "11111111111111111111111111111111111111");
 
 			switch (userProvider.getUser().getLanguage().toString()) {
 			case "Pashto":
 				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+				
+				System.out.println("user language is " + userProvider.getUser().getLanguage().toString() + "11111111111111111111111111111111111111End1 ");
+
+				
 				return String.valueOf(arabicFormat.format(Long.parseLong(item))).replace(",", "");
 			case "Dari":
 				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+				
+				System.out.println("user language is " + userProvider.getUser().getLanguage().toString() + "11111111111111111111111111111111111111End 2");
 				return String.valueOf(arabicFormat.format(Long.parseLong(item))).replace(",", "");
 			default:
 				arabicFormat = NumberFormat.getInstance(new Locale("en"));
+				
+				System.out.println("user language is " + userProvider.getUser().getLanguage().toString() + "11111111111111111111111111111111111111End 3");
+
 				return String.valueOf(arabicFormat.format(Long.parseLong(item))).replace(",", "");
 			}
+			
+
 		});
 		campaignYear.setValue(lastStarted.getCampaignYear());
 
@@ -788,7 +813,7 @@ public class CampaignDataView extends VerticalLayout
 		campaignz.setValue(lastStarted);
 
 		campaignPhase.setItemLabelGenerator(this::getLabelForEnum);
-		if (userProvider.getUser().getUsertype() == UserType.EOC_USER) {
+		if (userProvider.getUser().getUsertype() == UserType.EOC_USER) {	
 			campaignPhase.setItems(CampaignPhase.values());
 			campaignPhase.setValue(CampaignPhase.INTRA);
 		} else {
@@ -1255,7 +1280,7 @@ public class CampaignDataView extends VerticalLayout
 							Div text = new Div(new Text(
 									"This Form is not available for Data Entry. Please contact System Administrator to Specify Entry Period."),
 									new HtmlComponent("br"),
-									new Text("Close this warning to continue working in APMIS."));
+									new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorkingInApmis)));
 
 							Button closeButton = new Button(new Icon("lumo", "cross"));
 							closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -1278,7 +1303,7 @@ public class CampaignDataView extends VerticalLayout
 					notification.setPosition(Position.TOP_END);
 					Div text = new Div(new Text(
 							"This Campaign has been Closed for Data Entry. Please contact System Administrator."),
-							new HtmlComponent("br"), new Text("Close this warning to continue working in APMIS."));
+							new HtmlComponent("br"), new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorkingInApmis)));
 
 					Button closeButton = new Button(new Icon("lumo", "cross"));
 					closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -1330,7 +1355,7 @@ public class CampaignDataView extends VerticalLayout
 							Div text = new Div(new Text(
 									"This Form is not available for Data Import. Please contact System Administrator to Specify Entry Period."),
 									new HtmlComponent("br"),
-									new Text("Close this warning to continue working in APMIS."));
+									new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorkingInApmis)));
 
 							Button closeButton = new Button(new Icon("lumo", "cross"));
 							closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -1355,8 +1380,8 @@ public class CampaignDataView extends VerticalLayout
 				notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
 				notification.setPosition(Position.TOP_END);
 				Div text = new Div(
-						new Text("This Campaign has been Closed for Data Import. Please contact System Administrator."),
-						new HtmlComponent("br"), new Text("Close this warning to continue working in APMIS."));
+						new Text(I18nProperties.getCaption(Captions.thisCampaignHasBeenClosedForDataImportPleaseContactSystemAdministrator)),
+						new HtmlComponent("br"), new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorkingInApmis)));
 
 				Button closeButton = new Button(new Icon("lumo", "cross"));
 				closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -1526,7 +1551,7 @@ public class CampaignDataView extends VerticalLayout
 		});
 		dropdownBulkOperations.setVisible(false);
 		actionButtonlayout.add(dropdownBulkOperations);
-		selectAllButtonpLACEHOLDER.setText("Select All");
+		selectAllButtonpLACEHOLDER.setText(I18nProperties.getCaption(Captions.actionSelectAll));
 		selectAllButtonpLACEHOLDER.setVisible(false);
 		actionButtonlayout.add(selectAllButtonpLACEHOLDER);
 
@@ -1784,7 +1809,7 @@ public class CampaignDataView extends VerticalLayout
 		notification.setPosition(Notification.Position.TOP_END);
 
 		Div text = new Div(new Text(message), new HtmlComponent("br"),
-				new Text("Close this warning to continue working in APMIS."));
+				new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorkingInApmis)));
 
 		Button closeButton = new Button(new Icon("lumo", "cross"));
 		closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -1859,7 +1884,7 @@ public class CampaignDataView extends VerticalLayout
 		transposdeDataDictionaryAnchor = new Anchor("", "TransposeDaywiseData");
 		transposdeDataDictionaryAnchor.getStyle().set("display", "none");
 
-		exportTransposedDataButton = new Button("Export Transposed Data");
+		exportTransposedDataButton = new Button(I18nProperties.getCaption(Captions.exportTransposedData));
 
 		if (transposdeDataAnchor.getElement().getAttribute("href") != "") {
 			transposdeDataAnchor.setHref("");
@@ -1940,6 +1965,18 @@ public class CampaignDataView extends VerticalLayout
 
 		List<CampaignFormMetaReferenceDto> filterdList = new ArrayList<>();
 
+		campaignFormCombo.setItemLabelGenerator(this::getFormNameLabel);
+		newForm.setItemLabelGenerator(this::getFormNameLabel);
+		importFormData.setItemLabelGenerator(this::getFormNameLabel);
+		
+		System.out.println("campaignPhase  " +   criteria.getFormType());
+
+
+		
+		System.out.println("campaignPhase  " +   campaignPhase.getValue());
+		
+
+		
 		switch (language) {
 		case "Pashto":
 			if (userProvider.getUser().getArea() != null) {
@@ -1964,7 +2001,7 @@ public class CampaignDataView extends VerticalLayout
 
 			filterdList.sort(
 				    Comparator.comparing(
-				        CampaignFormMetaReferenceDto::getCaption,
+				        CampaignFormMetaReferenceDto::getPs_af,
 				        Comparator.nullsLast(String::compareToIgnoreCase)
 				    )
 				);
@@ -1998,8 +2035,15 @@ public class CampaignDataView extends VerticalLayout
 				}
 			}
 
-			filterdList.sort(Comparator.comparing(CampaignFormMetaReferenceDto::getCaption));
+//			filterdList.sort(Comparator.comparing(CampaignFormMetaReferenceDto::getFa_af));
 
+			filterdList.sort(
+				    Comparator.comparing(
+				        CampaignFormMetaReferenceDto::getFa_af,
+				        Comparator.nullsLast(String::compareToIgnoreCase)
+				    )
+				);
+			
 			newForm.setItems(filterdList);
 			importFormData.setItems(filterdList);
 			campaignFormCombo.setItems(filterdList);
@@ -2031,13 +2075,15 @@ public class CampaignDataView extends VerticalLayout
 				}
 			}
 
-			filterdList.sort(Comparator.comparing(CampaignFormMetaReferenceDto::getCaption));
-
-//			campaignForms = FacadeProvider.getCampaignFormMetaFacade()
-//					.getAllCampaignFormMetasAsReferencesByRoundUserLanguageCampaignandForm(
-//							campaignPhase.getValue().toString().toLowerCase(), campaignz.getValue().getUuid(),
-//							userProvider.getUser().getFormAccess(), "Dari");
-//			campaignForms.sort(Comparator.comparing(CampaignFormMetaReferenceDto::getCaption));
+//			filterdList.sort(Comparator.comparing(CampaignFormMetaReferenceDto::getCaption));
+			
+			filterdList.sort(
+				    Comparator.comparing(
+				        CampaignFormMetaReferenceDto::getCaption,
+				        Comparator.nullsLast(String::compareToIgnoreCase)
+				    )
+				);
+			
 
 			newForm.setItems(filterdList);
 			importFormData.setItems(filterdList);
@@ -2047,6 +2093,39 @@ public class CampaignDataView extends VerticalLayout
 
 		}
 
+	}
+
+	private String getFormNameLabel(CampaignFormMetaReferenceDto itm) {
+		if (itm == null) {
+			return "";
+		}
+		
+		String language = userProvider.getUser().getLanguage().toString();
+
+		
+		
+		switch (language) {
+		case "Pashto":
+			
+		}
+			
+		String label = itm.getCaption();
+		if (label == null) {
+			label = itm.getPs_af();
+		}
+		if (label == null) {
+			label = itm.getFa_af();
+		}
+		if (label == null) {
+			label = itm.getFormname_ps_af();
+		}
+		if (label == null) {
+			label = itm.getFormname_fa_af();
+		}
+		if (label == null) {
+			label = itm.getCaption();
+		}
+		return label != null ? label : "";
 	}
 
 	private void updateGridSelectionMode() {
@@ -2163,8 +2242,8 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 
-			confirmationDialog.setText("You have not selected any data to be deleted.");
-			confirmationDialog.setHeader("Error Deleting Campaign Data");
+			confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBeDeleted));
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorDeletingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2175,11 +2254,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Delete Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.deleteCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Delete " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToDelete) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2223,14 +2302,14 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 			if (selectedRows.size() == 0 && (isDataDirty || !isDataDirty)) {
-				confirmationDialog.setText("You have not selected any data to be published.");
+				confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBePublished));
 
 			} else if (selectedRows.size() > 0 && isDataDirty) {
 				confirmationDialog.setText(
 						"You have selected 1 or more unverified records to publish. Please verify any records you wish to publish first.");
 
 			}
-			confirmationDialog.setHeader("Error Publishing Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorPublishingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2241,11 +2320,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Publish Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.publishCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Publish " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToPublish) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2288,14 +2367,14 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 			if (selectedRows.size() == 0 && (isDataDirty || !isDataDirty)) {
-				confirmationDialog.setText("You have not selected any data to be unpublished.");
+				confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBeUnpublished));
 
 			} else if (selectedRows.size() > 0 && isDataDirty) {
 				confirmationDialog.setText(
 						"You have selected 1 or more unverified records to publish. Please verify any records you wish to unpublish first.");
 
 			}
-			confirmationDialog.setHeader("Error Unpublishing Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorUnpublishingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2306,11 +2385,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Unpublish Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.unpublishCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Unpublish " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToUnpublish) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2341,8 +2420,8 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 
-			confirmationDialog.setText("You have not selected any data to be verified.");
-			confirmationDialog.setHeader("Error Verifying Campaign Data");
+			confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBeVerified));
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorVerifyingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2353,11 +2432,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Verify Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.verifyCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Verify " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToVerify) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2393,8 +2472,8 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 
-			confirmationDialog.setText("You have not selected any data to be unverified.");
-			confirmationDialog.setHeader("Error Unverifying Campaign Data");
+			confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBeUnverified));
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorUnverifyingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2405,11 +2484,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Unverify Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.unverifyCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Unverify " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToUnverify) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2458,14 +2537,14 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 			if (selectedRows.size() == 0 && (isDataDirty || !isDataDirty)) {
-				confirmationDialog.setText("You have not selected any data to be published.");
+				confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBePublished));
 
 			} else if (selectedRows.size() > 0 && isDataDirty) {
 				confirmationDialog.setText(
 						"You have selected 1 or more unverified records to publish. Please verify any records you wish to publish first.");
 
 			}
-			confirmationDialog.setHeader("Error Publishing Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorPublishingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2476,11 +2555,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Publish Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.publishCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Publish " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToPublish) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2523,14 +2602,14 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.setConfirmText(I18nProperties.getCaption(Captions.actionOkay));
 			if (selectedRows.size() == 0 && (isDataDirty || !isDataDirty)) {
-				confirmationDialog.setText("You have not selected any data to be unpublished.");
+				confirmationDialog.setText(I18nProperties.getCaption(Captions.youHaveNotSelectedAnyDataToBeUnpublished));
 
 			} else if (selectedRows.size() > 0 && isDataDirty) {
 				confirmationDialog.setText(
 						"You have selected 1 or more unverified records to publish. Please verify any records you wish to unpublish first.");
 
 			}
-			confirmationDialog.setHeader("Error Unpublishing Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.errorUnpublishingCampaignData));
 			confirmationDialog.open();
 
 		} else {
@@ -2541,11 +2620,11 @@ public class CampaignDataView extends VerticalLayout
 			confirmationDialog.addCancelListener(e -> confirmationDialog.close());
 			confirmationDialog.addRejectListener(e -> confirmationDialog.close());
 			confirmationDialog.open();
-			confirmationDialog.setHeader("Unpublish Campaign Data");
+			confirmationDialog.setHeader(I18nProperties.getCaption(Captions.unpublishCampaignData));
 //TODO: Language
 
 			confirmationDialog
-					.setText("Are you sure you want to Unpublish " + selectedRows.size() + " selected Campaign Data?");
+					.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToUnpublish) + selectedRows.size() + " selected Campaign Data?");
 
 			confirmationDialog.addConfirmListener(e -> {
 				List<String> uuids = selectedRows.stream().map(CampaignFormDataIndexDto::getUuid)
@@ -2698,7 +2777,7 @@ public class CampaignDataView extends VerticalLayout
 
 			grid.addColumn(e -> e.getChangeDate() != null
 					? e.getChangeDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter)
-					: "").setHeader("Last Modified").setKey("lastmodified").setSortable(true).setResizable(true)
+					: "").setHeader(I18nProperties.getCaption(Captions.lastModified)).setKey("lastmodified").setSortable(true).setResizable(true)
 					.setAutoWidth(true)
 					.setTooltipGenerator(e -> e.getChangeDate() != null ? e.getChangeDate().toInstant()
 							.atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter) : "")
@@ -2740,7 +2819,7 @@ public class CampaignDataView extends VerticalLayout
 			grid.addColumn(CampaignFormDataIndexDto.FORM_TYPE).setHeader(I18nProperties.getCaption(Captions.formPhase))
 					.setSortable(true).setResizable(true).setAutoWidth(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.formPhase));
-			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader("Source")// I18nProperties.getCaption(Captions.formPhase))
+			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader(I18nProperties.getCaption(Captions.source))// I18nProperties.getCaption(Captions.formPhase))
 					.setSortable(true).setResizable(true).setAutoWidth(true)
 					.setTooltipGenerator(e -> "Source:" + e.getSource());
 			grid.addColumn(CampaignFormDataIndexDto.CREATED_BY)
@@ -2768,7 +2847,7 @@ public class CampaignDataView extends VerticalLayout
 
 			grid.addColumn(e -> e.getChangeDate() != null
 					? e.getChangeDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter)
-					: "").setHeader("Last Modified").setKey("lastmodified").setSortable(true).setResizable(true)
+					: "").setHeader(I18nProperties.getCaption(Captions.lastModified)).setKey("lastmodified").setSortable(true).setResizable(true)
 					.setAutoWidth(true)
 					.setTooltipGenerator(e -> e.getChangeDate() != null ? e.getChangeDate().toInstant()
 							.atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter) : "")
@@ -2809,7 +2888,7 @@ public class CampaignDataView extends VerticalLayout
 			grid.addColumn(CampaignFormDataIndexDto.FORM_TYPE).setHeader(I18nProperties.getCaption(Captions.formPhase))
 					.setSortable(true).setResizable(true).setAutoWidth(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.formPhase));
-			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader("Source")// I18nProperties.getCaption(Captions.formPhase))
+			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader(I18nProperties.getCaption(Captions.source))// I18nProperties.getCaption(Captions.formPhase))
 					.setSortable(true).setResizable(true).setAutoWidth(true)
 					.setTooltipGenerator(e -> "Source:" + e.getSource());
 			grid.addColumn(CampaignFormDataIndexDto.CREATED_BY)
@@ -2841,7 +2920,7 @@ public class CampaignDataView extends VerticalLayout
 
 			grid.addColumn(e -> e.getChangeDate() != null
 					? e.getChangeDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter)
-					: "").setHeader("Last Modified").setKey("lastmodified").setSortable(true).setResizable(true)
+					: "").setHeader(I18nProperties.getCaption(Captions.lastModified)).setKey("lastmodified").setSortable(true).setResizable(true)
 					.setAutoWidth(true)
 					.setTooltipGenerator(e -> e.getChangeDate() != null ? e.getChangeDate().toInstant()
 							.atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter) : "")
@@ -2914,7 +2993,7 @@ public class CampaignDataView extends VerticalLayout
 					.setSortable(true).setResizable(true).setAutoWidth(true).setTooltipGenerator(e -> e.getFormType())
 					.setFooter(CampaignFormDataIndexDto.FORM_TYPE);
 
-			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader("Source")
+			grid.addColumn(CampaignFormDataIndexDto.SOURCE).setHeader(I18nProperties.getCaption(Captions.source))
 //					createHeaderComponent("Source","Source"))// I18nProperties.getCaption(Captions.formPhase))
 					.setSortable(true).setResizable(true).setAutoWidth(true)
 					.setTooltipGenerator(e -> "Source:" + e.getSource()).setFooter(CampaignFormDataIndexDto.SOURCE);
@@ -3043,10 +3122,10 @@ public class CampaignDataView extends VerticalLayout
 								notification.setPosition(Notification.Position.TOP_END);
 
 								Div text = new Div(
-										new Text("This Form is not available for Data Entry. "
+										new Text(I18nProperties.getCaption(Captions.thisFormIsNotAvailableForDataEntry)
 												+ "Please contact System Administrator to " + "Specify Entry Period."),
 										new HtmlComponent("br"),
-										new Text("Close this warning to continue working " + "in APMIS."));
+										new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorking) + "in APMIS."));
 
 								Button closeButton = new Button(new Icon("lumo", "cross"));
 								closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -3138,10 +3217,10 @@ public class CampaignDataView extends VerticalLayout
 						notification.setPosition(Notification.Position.TOP_END);
 
 						Div text = new Div(
-								new Text("This Form is not available for Data Entry. "
+								new Text(I18nProperties.getCaption(Captions.thisFormIsNotAvailableForDataEntry)
 										+ "Please contact System Administrator to " + "Specify Entry Period."),
 								new HtmlComponent("br"),
-								new Text("Close this warning to continue working " + "in APMIS."));
+								new Text(I18nProperties.getCaption(Captions.closeThisWarningToContinueWorking) + "in APMIS."));
 
 						Button closeButton = new Button(new Icon("lumo", "cross"));
 						closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
@@ -3387,7 +3466,7 @@ public class CampaignDataView extends VerticalLayout
 							.filter(v -> property.equals(v.getId())).findFirst().orElse(null);
 
 					if (formValue == null || formValue.getValue() == null) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					Object val = formValue.getValue();
@@ -3417,12 +3496,12 @@ public class CampaignDataView extends VerticalLayout
 					}
 
 					if (imageId == null || imageId.isEmpty()) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					StreamResource resource = buildImageResource(imageId);
 					if (resource == null) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					Image thumbnail = new Image(resource, "Thumbnail"); // ✅ uses the StreamResource
@@ -3482,7 +3561,7 @@ public class CampaignDataView extends VerticalLayout
 				} else if (fieldsType != null && fieldsType.equalsIgnoreCase("image")) {
 
 					if (formValue == null || formValue.getValue() == null) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					Object val = formValue.getValue();
@@ -3512,12 +3591,12 @@ public class CampaignDataView extends VerticalLayout
 					}
 
 					if (imageId == null || imageId.isEmpty()) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					StreamResource resource = buildImageResource(imageId);
 					if (resource == null) {
-						return new Span("No image");
+						return new Span(I18nProperties.getCaption(Captions.noImage));
 					}
 
 					Image thumbnail = new Image(resource, "Image thumbnail"); // ✅ fixed: use the StreamResource

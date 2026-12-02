@@ -132,7 +132,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 
 	TextField searchField = new TextField();
 	Button exportUsers = new Button(I18nProperties.getCaption(Captions.export));
-	Button exportMobileUsers = new Button("Mobile Users Export");
+	Button exportMobileUsers = new Button(I18nProperties.getCaption(Captions.mobileUsersExport));
 	Button importUsers = new Button(I18nProperties.getCaption(Captions.actionImport));
 
 	Button displayFilters;
@@ -361,7 +361,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 		});
 
 		searchField.addClassName("searchField");
-		searchField.setPlaceholder("Search Users");
+		searchField.setPlaceholder(I18nProperties.getCaption(Captions.searchUsers));
 		searchField.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
 		searchField.setClearButtonVisible(true);
 		searchField.setWidth("145px");
@@ -973,50 +973,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 		                } else {
 		                    editUser(item, false);
 		                }
-		                
-		                // Calculate max rank of logged-in user
-//		                int loggedInMaxRank = -1;
-//		                if (loggedInRoles != null) {
-//		                    for (UserRole r : loggedInRoles) {
-//		                        int rank = getRoleRank(r);
-//		                        if (rank > loggedInMaxRank) {
-//		                            loggedInMaxRank = rank;
-//		                        }
-//		                    }
-//		                }
-//
-//		                // Calculate max rank of the target user being clicked
-//		                int targetMaxRank = -1;
-//		                if (targetRoles != null) {
-//		                    for (UserRole r : targetRoles) {
-//		                        int rank = getRoleRank(r);
-//		                        if (rank > targetMaxRank) {
-//		                            targetMaxRank = rank;
-//		                        }
-//		                    }
-//		                }
-//
-//		                // Block access if target user is at the same or higher jurisdiction level
-//		                if (targetMaxRank >= loggedInMaxRank) {
-//		                    Notification notification = new Notification();
-//		                    notification.addThemeVariants(NotificationVariant.LUMO_ERROR);
-//		                    notification.setPosition(Position.MIDDLE);
-//		                    
-//		                    Button closeButton = new Button(new Icon("lumo", "cross"));
-//		                    closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
-//		                    closeButton.getElement().setAttribute("aria-label", "Close");
-//		                    closeButton.addClickListener(e -> notification.close());
-//		                    
-//		                    Paragraph text = new Paragraph( "Access Denied: Only users assigned to lower Geographical jurisdiction levels can be edited.");
-//		                    HorizontalLayout noteLayout = new HorizontalLayout(text, closeButton);
-//		                    noteLayout.setAlignItems(Alignment.CENTER);
-//		                    
-//		                    notification.add(noteLayout);
-//		                    notification.open();
-//		                } else {
-//		                    // Allow edit for subordinate users
-//		                    editUser(item, false);
-//		                }
+
 		            }
 
 		            grid.deselectAll(); // Deselect all items after processing the selected item
@@ -1055,14 +1012,18 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 
 		I18nProperties.setUserLanguage(userProvider.getUser().getLanguage());
 		
+ System.out.println("configureForm: currentUser = " + currentUser.getDistrict() + "11111, " + currentUser.getRegion() + ", " + currentUser.getArea());
  
+ System.out.println("configureForm: currentUser = " + currentUser.getDistricts() + ",22222 " + currentUser.getRegion() + ", " + currentUser.getArea());
+
 		userForm = new UserForm(regions, provinces, districts, user, false);
 		
 //		if (currentUser.getArea() != null) {
 //			userForm.region.setValue(currentUser.getArea());
 //		} else if (currentUser.getRegion() != null) {
 //			userForm.province.setValue(currentUser.getRegion());
-//		}else if (currentUser.getDistrict() != null) {
+//		}else 
+//		if (currentUser.getDistrict() != null) {
 //			userForm.district.setValue(currentUser.getDistrict());
 //		}else if (currentUser.getDistricts().size() > 0) {
 //			userForm.districtMulti.setValue(currentUser.getDistricts());
@@ -1232,7 +1193,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Error occurred while saving user details");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorOccurredWhileSavingUserDetails));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
@@ -1252,7 +1213,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 			notification.setPosition(Position.MIDDLE);
 			notification.setDuration(1000);
 
-			Paragraph text = new Paragraph("Successful");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.successful));
 			notification.add(text);
 
 			notification.open();
@@ -1441,7 +1402,7 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 			newUserPop.setHeaderTitle("New User Password");
 			newUserPop.getElement().executeJs("this.$.overlay.setAttribute('theme', 'center');");
 
-			Paragraph infoText = new Paragraph("Please , copy this password, it is shown only once.");
+			Paragraph infoText = new Paragraph(I18nProperties.getCaption(Captions.pleaseCopyThisPasswordItIsShownOnlyOnce));
 			newUserPop.setHeaderTitle("New User Password");
 			H3 username = new H3(I18nProperties.getCaption(Captions.Login_username) + " : " + userName);
 			username.getStyle().set("color", "#0D6938");
@@ -1503,9 +1464,9 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 
 	void enableUserPopup() {
 
-		confirmationPopup.setHeader("Enable User");
+		confirmationPopup.setHeader(I18nProperties.getCaption(Captions.enableUser));
 
-		confirmationPopup.setText("You are about to Enable " + grid.getSelectedItems().size() + " User");
+		confirmationPopup.setText(I18nProperties.getCaption(Captions.youAreAboutToEnable) + grid.getSelectedItems().size() + " User");
 		confirmationPopup.setCloseOnEsc(false);
 		confirmationPopup.setCancelable(true);
 		confirmationPopup.addCancelListener(e -> confirmationPopup.close());
@@ -1521,9 +1482,9 @@ public class UserView extends VerticalLayout implements RouterLayout, BeforeEnte
 
 	void disableUserPopup() {
 
-		confirmationPopup.setHeader("Disable User");
+		confirmationPopup.setHeader(I18nProperties.getCaption(Captions.disableUser));
 
-		confirmationPopup.setText("You are about to Disable " + grid.getSelectedItems().size() + " User");
+		confirmationPopup.setText(I18nProperties.getCaption(Captions.youAreAboutToDisable) + grid.getSelectedItems().size() + " User");
 		confirmationPopup.setCloseOnEsc(false);
 		confirmationPopup.setCancelable(true);
 		confirmationPopup.addCancelListener(e -> confirmationPopup.close());

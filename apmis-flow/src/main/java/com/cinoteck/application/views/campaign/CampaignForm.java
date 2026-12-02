@@ -813,7 +813,7 @@ public class CampaignForm extends VerticalLayout {
 //				campaignName.setReadOnly(true);
 //				campaignName.setWidthFull();
 				
-				Paragraph note = new Paragraph("Please select the population target group to generate and override population targets for this campaign");
+				Paragraph note = new Paragraph(I18nProperties.getCaption(Captions.pleaseSelectThePopulationTargetGroupToGenerateAndOverridePopulationTargetsForThisCampaign));
 				
 				List<AreaReferenceDto> regions;
 				regions = FacadeProvider.getAreaFacade().getAllActiveAsReference();
@@ -837,7 +837,7 @@ public class CampaignForm extends VerticalLayout {
 				ageGroupsSelection.setWidthFull();
 				ageGroupsSelection.setClearButtonVisible(true);
 
-				Button selectAllBtn = new Button("Select All", event -> {
+				Button selectAllBtn = new Button(I18nProperties.getCaption(Captions.actionSelectAll), event -> {
 					regionSelection.setValue(regions);
 					ageGroupsSelection.setValue(Set.of(AgeGroup.AGE_0_4, AgeGroup.AGE_5_10, AgeGroup.AGE_4_23M, AgeGroup.AGE_4_59M));
 				});
@@ -864,7 +864,7 @@ public class CampaignForm extends VerticalLayout {
 
 					ConfirmDialog confirmGeneration = new ConfirmDialog();
 					confirmGeneration.setHeader(I18nProperties.getCaption("Confirm Generation"));
-					Paragraph textNote = new Paragraph("Are you sure you want to generate and override population data for the selected categories? This will overwrite existing data for this campaign.");
+					Paragraph textNote = new Paragraph(I18nProperties.getCaption(Captions.areYouSureYouWantToGenerateAndOverridePopulationDataForTheSelectedCategoriesThisWillOverwriteExistingDataForThisCampaign));
 					confirmGeneration.add(textNote);
 //					confirmGeneration.setText(I18nProperties.getString("Are you sure you want to generate population data for the selected categories? This will overwrite existing data for this campaign."));
 					confirmGeneration.setCancelable(true);
@@ -954,7 +954,7 @@ public class CampaignForm extends VerticalLayout {
 				
 				VerticalLayout dialogLayout = new VerticalLayout();
 
-				Paragraph note = new Paragraph("Please select the population target group to merge population targets for this campaign");
+				Paragraph note = new Paragraph(I18nProperties.getCaption(Captions.pleaseSelectThePopulationTargetGroupToMergePopulationTargetsForThisCampaign));
 				
 				List<AreaReferenceDto> regions;
 				regions = FacadeProvider.getAreaFacade().getAllActiveAsReference();
@@ -979,7 +979,7 @@ public class CampaignForm extends VerticalLayout {
 				ageGroupsSelection.setWidthFull();
 				ageGroupsSelection.setClearButtonVisible(true);
 
-				Button selectAllBtn = new Button("Select All", event -> {
+				Button selectAllBtn = new Button(I18nProperties.getCaption(Captions.actionSelectAll), event -> {
 					regionSelection.setValue(regions);
 					ageGroupsSelection.setValue(Set.of(AgeGroup.AGE_0_4, AgeGroup.AGE_5_10, AgeGroup.AGE_4_23M, AgeGroup.AGE_4_59M));
 				});
@@ -1006,7 +1006,7 @@ public class CampaignForm extends VerticalLayout {
 
 					ConfirmDialog confirmGeneration = new ConfirmDialog();
 					confirmGeneration.setHeader(I18nProperties.getCaption("Confirm Population Data Update"));
-					Paragraph textNote = new Paragraph("Are you sure you want to update population data for the selected categories? This will overwrite existing data for this campaign.");
+					Paragraph textNote = new Paragraph(I18nProperties.getCaption(Captions.areYouSureYouWantToUpdatePopulationDataForTheSelectedCategoriesThisWillOverwriteExistingDataForThisCampaign));
 					confirmGeneration.add(textNote);
 //					confirmGeneration.setText(I18nProperties.getString("Are you sure you want to generate population data for the selected categories? This will overwrite existing data for this campaign."));
 					confirmGeneration.setCancelable(true);
@@ -1277,7 +1277,7 @@ public class CampaignForm extends VerticalLayout {
 			leftFloat.add(archiveDearchive, openCloseCampaign, duplicateCampaign, deleteCampaign, logButton);
 		} else {
 			publishUnpublishCampaign.setText(I18nProperties.getString(Strings.headingPublishCampaign));
-			openCloseCampaign.setText("Open Campaign");
+			openCloseCampaign.setText(I18nProperties.getCaption(Captions.openCampaign));
 			leftFloat.add(openCloseCampaign, logButton);
 		}
 

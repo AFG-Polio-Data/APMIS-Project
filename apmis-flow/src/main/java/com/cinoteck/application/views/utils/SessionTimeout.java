@@ -6,6 +6,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.notification.Notification;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 @Tag("onUserInteraction")
 public class SessionTimeout extends Component {
@@ -29,7 +31,7 @@ public class SessionTimeout extends Component {
         timeoutDialog.setCloseOnEsc(false);
         timeoutDialog.setCloseOnOutsideClick(false);
 
-        Button stayLoggedInButton = new Button("Stay Logged In", event -> {
+        Button stayLoggedInButton = new Button(I18nProperties.getCaption(Captions.stayLoggedIn), event -> {
             timeoutDialog.close();
             resetSessionTimeout();
         });

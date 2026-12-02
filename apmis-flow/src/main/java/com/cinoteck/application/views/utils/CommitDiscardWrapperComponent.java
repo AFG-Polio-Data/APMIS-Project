@@ -340,7 +340,7 @@ public class CommitDiscardWrapperComponent<C extends Component> extends Vertical
 	 */
 	public Button getCommitButton() {
 		if (commitButton == null) {
-			commitButton = new Button("Commit");
+			commitButton = new Button(I18nProperties.getCaption(Captions.commit));
 					commitButton.addClickListener(e->{
 							commitAndHandle();});
 						}

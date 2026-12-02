@@ -39,6 +39,8 @@ import de.symeda.sormas.api.messaging.MessageCriteria;
 import de.symeda.sormas.api.messaging.MessageDto;
 import de.symeda.sormas.api.user.UserDto;
 import de.symeda.sormas.api.user.UserRole;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 @PageTitle("APMIS-Notification")
 @Route(value = "UserNotification", layout = MainLayout.class)
@@ -81,7 +83,7 @@ public class UserMessageView extends VerticalLayout {
 		dialog.setWidth("800px");
 		dialog.setHeight("400px");
 		dialog.add(grid);
-		Button closeButton = new Button("Close", e -> {
+		Button closeButton = new Button(I18nProperties.getCaption(Captions.actionClose), e -> {
 			dialog.close();
 			UI.getCurrent().getPage().setLocation("/main/useraccount");
 
@@ -122,10 +124,10 @@ public class UserMessageView extends VerticalLayout {
 			return dateFormat.format(timestamp);
 		});
 
-		grid.addColumn(MessageDto::getTitle).setHeader("Subject").setResizable(true);
-		grid.addColumn(MessageDto::getMessageCategory).setHeader("Message Category").setResizable(true);
-		grid.addColumn(MessageDto.MESSAGE_CONTENT).setHeader("Message Content").setResizable(true);
-		grid.addColumn(changeDateRenderer).setHeader("Broadcasted at").setResizable(true);
+		grid.addColumn(MessageDto::getTitle).setHeader(I18nProperties.getCaption(Captions.subject)).setResizable(true);
+		grid.addColumn(MessageDto::getMessageCategory).setHeader(I18nProperties.getCaption(Captions.messageCategory)).setResizable(true);
+		grid.addColumn(MessageDto.MESSAGE_CONTENT).setHeader(I18nProperties.getCaption(Captions.messageContent)).setResizable(true);
+		grid.addColumn(changeDateRenderer).setHeader(I18nProperties.getCaption(Captions.broadcastedAt)).setResizable(true);
 
 		List<MessageDto> listOfMessagesToRemoveExpiredMessages = FacadeProvider.getMessageFacade()
 				.getMessageByUserRoles(messageCriteria, userProvider.getUser().getUsertype(), 0, 10,
@@ -149,7 +151,7 @@ public class UserMessageView extends VerticalLayout {
 	private void showMessage(MessageDto messageDto) {
 		
 		// Subject section
-        subjectLabel = new Span("Subject: ");
+        subjectLabel = new Span(I18nProperties.getCaption(Captions.subject3));
         subjectLabel.getStyle()
             .set("color", "#4CAF50")
             .set("font-weight", "500")
@@ -164,7 +166,7 @@ public class UserMessageView extends VerticalLayout {
         subjectDiv.getStyle().set("display", "flex");
         
         // Message Category section
-        categoryLabel = new Span("Message Category: ");
+        categoryLabel = new Span(I18nProperties.getCaption(Captions.messageCategory3));
         categoryLabel.getStyle()
             .set("color", "#4CAF50")
             .set("font-weight", "500")
@@ -179,7 +181,7 @@ public class UserMessageView extends VerticalLayout {
         categoryDiv.getStyle().set("display", "flex");
         
         // Broadcasted at section
-        broadcastLabel = new Span("Broadcasted at: ");
+        broadcastLabel = new Span(I18nProperties.getCaption(Captions.broadcastedAt3));
         broadcastLabel.getStyle()
             .set("color", "#4CAF50")
             .set("font-weight", "500")
@@ -207,7 +209,7 @@ public class UserMessageView extends VerticalLayout {
 		Dialog messageDetails = new Dialog();
 		messageDetails.setWidth("800px");
 		messageDetails.setHeight("400px");
-		Button closePreviewButton = new Button("Back", e -> messageDetails.close());
+		Button closePreviewButton = new Button(I18nProperties.getCaption(Captions.actionBack), e -> messageDetails.close());
 		Icon backIcon = new Icon(VaadinIcon.BACKWARDS);
 		closePreviewButton.setIcon(backIcon);
 		messageDetails.add(horizontalLayout, message);

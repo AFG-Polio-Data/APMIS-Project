@@ -154,7 +154,7 @@ public class UpdatePasswordView extends VerticalLayout implements BeforeEnterObs
 		
 		
 
-        H2 errorTitle = new H2("Invalid or Expired Token");
+        H2 errorTitle = new H2(I18nProperties.getCaption(Captions.invalidOrExpiredToken));
         errorTitle.getStyle().set("color", "#d32f2f");
         errorTitle.getStyle().set("text-align", "center");
 
@@ -193,18 +193,18 @@ public class UpdatePasswordView extends VerticalLayout implements BeforeEnterObs
 		imageDiv.add(imgApmis);
 		
 
-        H2 title = new H2("Reset Your Password");
+        H2 title = new H2(I18nProperties.getCaption(Captions.resetYourPassword));
         title.getStyle().set("color", "#0D6938");
 
         newPasswordField = new PasswordField("New Password");
         newPasswordField.setWidthFull();
-        newPasswordField.setPlaceholder("Enter your new password");
+        newPasswordField.setPlaceholder(I18nProperties.getCaption(Captions.enterYourNewPassword));
 
         confirmPasswordField = new PasswordField("Confirm New Password");
         confirmPasswordField.setWidthFull();
-        confirmPasswordField.setPlaceholder("Confirm your new password");
+        confirmPasswordField.setPlaceholder(I18nProperties.getCaption(Captions.confirmYourNewPassword));
 
-        Button updatePasswordButton = new Button("Update Password");
+        Button updatePasswordButton = new Button(I18nProperties.getCaption(Captions.updatePassword));
         updatePasswordButton.setWidthFull();
         updatePasswordButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
@@ -243,7 +243,7 @@ public class UpdatePasswordView extends VerticalLayout implements BeforeEnterObs
 				.set("background-color", "white").set("padding", "4% !important").set("height", "60%");
 
 		// --- Title ---
-		H2 title = new H2("Reset Your Password");
+		H2 title = new H2(I18nProperties.getCaption(Captions.resetYourPassword));
 		title.getStyle().set("color", "#0D6938");
 
 		// --- Fields ---
@@ -251,7 +251,7 @@ public class UpdatePasswordView extends VerticalLayout implements BeforeEnterObs
 		customPasswordField = new TextField("New Password");
 		confirmPasswordFieldx = new TextField("Confirm New Password");
 
-		Button updateNewPassword = new Button("Update Password");
+		Button updateNewPassword = new Button(I18nProperties.getCaption(Captions.updatePassword));
 		updateNewPassword.setWidthFull();
 		updateNewPassword.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 

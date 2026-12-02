@@ -93,7 +93,7 @@ import de.symeda.sormas.api.i18n.Strings;
 //		buttonLayout.setMargin(false);
 //		buttonLayout.setSpacing(true);
 //		buttonLayout.setWidthFull();
-//		Button additionalRow = new Button("Add Form");
+//		Button additionalRow = new Button(I18nProperties.getCaption(Captions.campaignAdditionalForm));
 //
 //		additionalRow = createButton(newRowEvent());
 //

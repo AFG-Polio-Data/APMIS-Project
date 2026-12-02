@@ -64,7 +64,7 @@ public class MessagingLayout extends VerticalLayout {
 
 	MessageDto messageDto;
 
-	H3 pushNotificationHeader = new H3("Push Notication Configuration");
+	H3 pushNotificationHeader = new H3(I18nProperties.getCaption(Captions.pushNoticationConfiguration));
 	TextField titleField;
 	public TextArea messageContent;
 	MultiSelectComboBox<UserRole> userRoles;
@@ -91,7 +91,7 @@ public class MessagingLayout extends VerticalLayout {
 	List<CommunityReferenceDto> communityiesHolder;
 
 	Icon savePreviewIcon = new Icon(VaadinIcon.PROGRESSBAR);
-	Button savePreviewButton = new Button("Send", savePreviewIcon);
+	Button savePreviewButton = new Button(I18nProperties.getCaption(Captions.actionSend), savePreviewIcon);
 
 	private boolean isNew = false;
 		
@@ -207,15 +207,15 @@ public class MessagingLayout extends VerticalLayout {
 		messageContent.setHeight("300px");
 		
 		Icon discardIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
-		Button discardChanges = new Button("Discard Changes", discardIcon);
+		Button discardChanges = new Button(I18nProperties.getCaption(Captions.actionDiscard), discardIcon);
 
 		Icon saveIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
-		Button saved = new Button("Send", saveIcon);
+		Button saved = new Button(I18nProperties.getCaption(Captions.actionSend), saveIcon);
 		
 		Icon reSendIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
-		Button reSend = new Button("Resend", reSendIcon);
+		Button reSend = new Button(I18nProperties.getCaption(Captions.resend), reSendIcon);
 		
-		Button reSendFacade = new Button("Resend", reSendIcon);
+		Button reSendFacade = new Button(I18nProperties.getCaption(Captions.resend), reSendIcon);
 		
 		if(!isNew) {
 			saved.setVisible(isNew);
@@ -274,7 +274,7 @@ public class MessagingLayout extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Required field cannot be left Empty");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.requiredFieldCannotBeLeftEmpty));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -405,7 +405,7 @@ public class MessagingLayout extends VerticalLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Create a Message at the Moment");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToCreateAMessageAtTheMoment));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
@@ -439,7 +439,7 @@ public class MessagingLayout extends VerticalLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Rebroadcast this Message at the Moment");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToRebroadcastThisMessageAtTheMoment));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
@@ -512,7 +512,7 @@ public class MessagingLayout extends VerticalLayout {
 		Dialog preViewDialog = new Dialog();
 		preViewDialog.setWidth("700px");
 		preViewDialog.setHeight("400px");
-		Button closePreviewButton = new Button("Cancel", e -> preViewDialog.close());
+		Button closePreviewButton = new Button(I18nProperties.getCaption(Captions.actionCancel), e -> preViewDialog.close());
 		Icon backIcon = new Icon(VaadinIcon.BACKWARDS);
 		closePreviewButton.setIcon(backIcon);
 		preViewDialog.add(preViewContent);

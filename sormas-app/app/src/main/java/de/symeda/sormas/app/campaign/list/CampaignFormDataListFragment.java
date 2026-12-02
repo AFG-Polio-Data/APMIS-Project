@@ -44,9 +44,6 @@ public class CampaignFormDataListFragment extends PagedBaseListFragment<Campaign
     private LinearLayoutManager linearLayoutManager;
     private RecyclerView recyclerViewForList;
 
-    private List<String> intraCampaignsCategories = List.of("ICM", "ADMIN", "EAG-ICM", "EAG-ADMIN");
-
-
     public static CampaignFormDataListFragment newInstance() {
         return newInstance(CampaignFormDataListFragment.class, null, null);
     }
@@ -89,7 +86,7 @@ public class CampaignFormDataListFragment extends PagedBaseListFragment<Campaign
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle(title)
                 .setMessage(message)
-                .setPositiveButton("OK", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.action_ok), (dialog, which) -> {
                     dialog.dismiss();
                 })
                 .setCancelable(true);

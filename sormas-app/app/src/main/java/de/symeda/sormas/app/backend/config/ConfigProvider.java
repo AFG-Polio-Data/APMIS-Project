@@ -99,7 +99,7 @@ public final class ConfigProvider {
 
  
 	public static String APPVERSIONNUMBER = "1.0.45";
-	public static String APPRELEASEDATE = "28 OCTOBER, 2026";
+	public static String APPRELEASEDATE = "25 NOVEMBER, 2026";
 
 
 	private static final String FULL_COUNTRY_LOCALE_PATTERN = "[a-zA-Z]*-[a-zA-Z]*";

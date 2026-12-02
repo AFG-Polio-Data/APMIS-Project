@@ -81,12 +81,12 @@ public class ConfigurationChangeLogView extends VerticalLayout {
 		searchField.setValueChangeMode(ValueChangeMode.EAGER);
 		searchField.setClearButtonVisible(true);
 
-		uintTypeCombo.setLabel("Unit Type");
+		uintTypeCombo.setLabel(I18nProperties.getCaption(Captions.unitType));
 		uintTypeCombo.setItems("Region", "Province", "District", "Cluster");
 		uintTypeCombo.setClearButtonVisible(true);
 		uintTypeCombo.setClassName("col-sm-6, col-xs-6");
 
-		actionTypeCombo.setLabel("Action Type");
+		actionTypeCombo.setLabel(I18nProperties.getCaption(Captions.actionType));
 		actionTypeCombo.setItems("Archive/De-Archive", "Create", "Edit", "Import");
 		actionTypeCombo.setClearButtonVisible(true);
 		actionTypeCombo.setClassName("col-sm-6, col-xs-6");

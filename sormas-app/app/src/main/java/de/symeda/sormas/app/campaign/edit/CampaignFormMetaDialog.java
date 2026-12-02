@@ -94,6 +94,7 @@ public class CampaignFormMetaDialog extends FormDialog {
         // Think of a way to make this Enum so if it changes from sormas api you dont need to make changes here
         // and code wont break in production because of it
         List<String> preCampaignsCategories = List.of("FLW", "MODALITY_PRE", "TRAINING", "MONITORING");
+        List<String> reportCategories = List.of("DISTRICT_READINESS", "TF_REPORT", "EVENING_REVIEW", "MICROPLAN");
         List<String> intraCampaignsCategories = List.of("ICM", "ADMIN", "EAG-ICM", "EAG-ADMIN");
         List<String> postCampaignsCategories = List.of("PCA", "FMS", "LQAS", "EAG-PCA", "EAG-FMS", "EAG-LQAS", "MODALITY_POST", "VALIDATION");
 
@@ -135,6 +136,16 @@ public class CampaignFormMetaDialog extends FormDialog {
                         allUnexpiredFormsForCampaign.add(campaignFormMeta);
                     }
                 }
+            } else if (reportCategories.contains(campaignFormMeta.getFormCategory())) {
+                // We need to determing a closing period for those forms
+                // do they follow the intra post of pre campaign end date
+
+//                if (((!currentDate.isBefore(campaign.getPostCampStartDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate())
+//                        && !currentDate.isAfter(expiryDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate())))) {
+//                    if (formsSelectedForCampaign.size() > 0) {
+                        allUnexpiredFormsForCampaign.add(campaignFormMeta);
+//                    }
+//                }
             }
         }
         Collections.sort(allUnexpiredFormsForCampaign, Comparator.comparing(CampaignFormMeta::getFormName));

@@ -324,7 +324,7 @@ public class UsersBulkEditDialog extends Dialog {
 		                    closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 		                    closeButton.getElement().setAttribute("aria-label", "Close");
 		                    closeButton.addClickListener(event -> notification.close());
-		                    Paragraph text = new Paragraph("District cannot be empty, please contact support");
+		                    Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.districtCannotBeEmptyPleaseContactSupport));
 		                    HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 		                    layout.setAlignItems(Alignment.CENTER);
 		                    notification.add(layout);
@@ -408,7 +408,7 @@ public class UsersBulkEditDialog extends Dialog {
 		                        closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 		                        closeButton.getElement().setAttribute("aria-label", "Close");
 		                        closeButton.addClickListener(event -> notification.close());
-		                        Paragraph text = new Paragraph("Cluster Number cannot be empty, please contact support");
+		                        Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.clusterNumberCannotBeEmptyPleaseContactSupport));
 		                        HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 		                        layout.setAlignItems(Alignment.CENTER);
 		                        notification.add(layout);
@@ -731,7 +731,7 @@ public class UsersBulkEditDialog extends Dialog {
 		step3.add("Step 2: Fill form fields");
 		Label lblImportCsvFile = new Label(I18nProperties.getString(Strings.updateUserFormField));
 
-		Label sd = new Label("Upload");
+		Label sd = new Label(I18nProperties.getCaption(Captions.upload));
 
 		Icon startImportButtonIcon = new Icon(VaadinIcon.UPLOAD);
 		startDataUpdate.setIcon(startImportButtonIcon);
@@ -743,8 +743,8 @@ public class UsersBulkEditDialog extends Dialog {
 		startDataUpdate.addClickListener(ed -> {
 
 			ConfirmDialog confirmUpdateDialog = new ConfirmDialog();
-			confirmUpdateDialog.setHeader("Update " + selectedItems.size() + " User Data");
-			confirmUpdateDialog.setText("You are about to update the " + editableFormFields.getValue() + "'s of "
+			confirmUpdateDialog.setHeader(I18nProperties.getCaption(Captions.update) + selectedItems.size() + " User Data");
+			confirmUpdateDialog.setText(I18nProperties.getCaption(Captions.youAreAboutToUpdateThe) + editableFormFields.getValue() + "'s of "
 					+ selectedItems.size() + " users. Are you sure you want to continue with this action ?");
 			confirmUpdateDialog.setCancelable(false);
 
@@ -842,7 +842,7 @@ public class UsersBulkEditDialog extends Dialog {
 		
 
 
-		Button doneButton = new Button("Done", e -> {
+		Button doneButton = new Button(I18nProperties.getCaption(Captions.done), e -> {
 			close();
 			stopIntervalCallback();
 			filterDataProvider.refreshAll();

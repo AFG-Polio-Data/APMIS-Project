@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 //package com.cinoteck.application.views.user;
 //
 //import com.vaadin.flow.component.formlayout.FormLayout;
@@ -90,9 +92,9 @@
 //	CheckboxGroup<FormAccess> formAccess = new CheckboxGroup<>();
 //	MultiSelectComboBox<UserRole> userRoles = new MultiSelectComboBox<>("User Role");
 //
-//	Button save = new Button("Save");
-//	Button delete = new Button("Delete");
-//	Button close = new Button("Cancel");
+//	Button save = new Button(I18nProperties.getCaption(Captions.actionSave));
+//	Button delete = new Button(I18nProperties.getCaption(Captions.actionDelete));
+//	Button close = new Button(I18nProperties.getCaption(Captions.actionCancel));
 //
 //	Map<String, Component> map = new HashMap<>();
 //
@@ -125,13 +127,13 @@
 //	}
 //
 //	private void configureFields() {
-//		H2 pInfo = new H2("Personal Information");
+//		H2 pInfo = new H2(I18nProperties.getCaption(Captions.personalInformation));
 //		this.setColspan(pInfo, 2);
 //
-//		H2 fInfo = new H2("Address");
+//		H2 fInfo = new H2(I18nProperties.getCaption(Captions.address));
 //		this.setColspan(fInfo, 2);
 //
-//		H2 userData = new H2("User Data");
+//		H2 userData = new H2(I18nProperties.getCaption(Captions.userData));
 //		this.setColspan(userData, 2);
 //
 //		binder.forField(firstName).asRequired("First Name is Required").bind(UserDto::getFirstName,
@@ -187,12 +189,12 @@
 //		});
 //
 //		binder.forField(community).bind(UserDto::getCommunity, UserDto::setCommunity);
-//		street.setPlaceholder("Enter street here");
-//		houseNumber.setPlaceholder("Enter House Number here");
-//		additionalInformation.setPlaceholder("Enter Additional Information here");
-//		postalCode.setPlaceholder("Enter postal Code here");
-//		city.setPlaceholder("Enter City here");
-//		areaType.setLabel("Area Type");
+//		street.setPlaceholder(I18nProperties.getCaption(Captions.enterStreetHere));
+//		houseNumber.setPlaceholder(I18nProperties.getCaption(Captions.enterHouseNumberHere));
+//		additionalInformation.setPlaceholder(I18nProperties.getCaption(Captions.enterAdditionalInformationHere));
+//		postalCode.setPlaceholder(I18nProperties.getCaption(Captions.enterPostalCodeHere));
+//		city.setPlaceholder(I18nProperties.getCaption(Captions.enterCityHere));
+//		areaType.setLabel(I18nProperties.getCaption(Captions.areaType));
 //		areaType.setItems(AreaType.values());
 ////		binder.forField(street).bind(UserDto::getAddress, UserDto::setAddress);
 //
@@ -208,7 +210,7 @@
 //		this.setColspan(userRoles, 1);
 //		userRoles.addValueChangeListener(e -> updateFieldsByUserRole(e.getValue()));
 //
-//		formAccess.setLabel("Form Access");
+//		formAccess.setLabel(I18nProperties.getCaption(Captions.formAccess));
 //		formAccess.setItems(UserUiHelper.getAssignableForms());
 //		binder.forField(formAccess).asRequired("Please Fill Out a FormAccess").bind(UserDto::getFormAccess, UserDto::setFormAccess);
 //

@@ -35,6 +35,8 @@ import de.symeda.sormas.api.campaign.data.translation.TranslationElement;
 import de.symeda.sormas.api.campaign.form.CampaignFormElement;
 import de.symeda.sormas.api.campaign.form.CampaignFormMetaDto;
 import de.symeda.sormas.api.campaign.form.CampaignFormTranslations;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class TranslationGridComponent extends VerticalLayout {
 
@@ -94,15 +96,15 @@ public class TranslationGridComponent extends VerticalLayout {
 		outerGrid.setSizeFull();
 		outerGrid.setColumnReorderingAllowed(true);
 
-		outerGrid.addColumn(CampaignFormTranslations::getLanguageCode).setHeader("Language Code").setSortable(true)
+		outerGrid.addColumn(CampaignFormTranslations::getLanguageCode).setHeader(I18nProperties.getCaption(Captions.languageCode)).setSortable(true)
 				.setResizable(true);
-//		outerGrid.addColumn(CampaignFormTranslations::getTranslations).setHeader("Translation Element")
+//		outerGrid.addColumn(CampaignFormTranslations::getTranslations).setHeader(I18nProperties.getCaption(Captions.translationElement))
 //				.setSortable(true).setResizable(true);
 
-		grid.addColumn(TranslationElement::getElementId).setHeader("Element Id").setSortable(true).setResizable(true);
-		grid.addColumn(TranslationElement::getCaption).setHeader("Caption").setSortable(true).setResizable(true);
-		grid.addColumn(TranslationElement::getHintId).setHeader("Hint Id").setSortable(true).setResizable(true);
-		grid.addColumn(TranslationElement::getHint).setHeader("Hint").setSortable(true).setResizable(true);
+		grid.addColumn(TranslationElement::getElementId).setHeader(I18nProperties.getCaption(Captions.elementId)).setSortable(true).setResizable(true);
+		grid.addColumn(TranslationElement::getCaption).setHeader(I18nProperties.getCaption(Captions.caption)).setSortable(true).setResizable(true);
+		grid.addColumn(TranslationElement::getHintId).setHeader(I18nProperties.getCaption(Captions.hintId)).setSortable(true).setResizable(true);
+		grid.addColumn(TranslationElement::getHint).setHeader(I18nProperties.getCaption(Captions.hint)).setSortable(true).setResizable(true);
 
 		List<CampaignFormTranslations> existingFormTranslations = campaignFormMetaDto.getCampaignFormTranslations();
 		existingFormTranslations = existingFormTranslations == null ? new ArrayList<>() : existingFormTranslations;
@@ -146,7 +148,7 @@ public class TranslationGridComponent extends VerticalLayout {
 
 		Icon cancelIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
 		cancelIcon.getStyle().set("color", "red !important");
-		Button cancel = new Button("Cancel", cancelIcon);
+		Button cancel = new Button(I18nProperties.getCaption(Captions.actionCancel), cancelIcon);
 		cancel.setId("main");
 		cancel.getStyle().set("color", "red !important");
 		cancel.getStyle().set("background", "white");
@@ -154,7 +156,7 @@ public class TranslationGridComponent extends VerticalLayout {
 
 		Icon saveIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
 		saveIcon.getStyle().set("color", "green");
-		Button save = new Button("Save", saveIcon);
+		Button save = new Button(I18nProperties.getCaption(Captions.actionSave), saveIcon);
 		save.setId("main");
 
 		vr1.add(back, plus, del);
@@ -256,7 +258,7 @@ public class TranslationGridComponent extends VerticalLayout {
 				} else {
 					hint.setValue("");
 				}
-				save.setText("Update");
+				save.setText(I18nProperties.getCaption(Captions.update));
 			}
 		});
 
@@ -286,7 +288,7 @@ public class TranslationGridComponent extends VerticalLayout {
 
 		plus.addClickListener(e -> {
 
-			save.setText("Save");
+			save.setText(I18nProperties.getCaption(Captions.actionSave));
 			if (((Button) e.getSource()).getId().get().equals("main")) {
 
 				languageCode.clear();
@@ -335,7 +337,7 @@ public class TranslationGridComponent extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("No Form Translation Selected");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.noFormTranslationSelected));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -364,7 +366,7 @@ public class TranslationGridComponent extends VerticalLayout {
 					hintId.setValue("");
 					hint.setValue("");
 
-					save.setText("Save");
+					save.setText(I18nProperties.getCaption(Captions.actionSave));
 					grid.setItems(dataprovider);
 				}
 			}
@@ -492,7 +494,7 @@ public class TranslationGridComponent extends VerticalLayout {
 								notification.close();
 							});
 
-							Paragraph text = new Paragraph("Elementid or Caption must be provided and cannot be Empty");
+							Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.elementidOrCaptionMustBeProvidedAndCannotBeEmpty));
 
 							HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 							layout.setAlignItems(Alignment.CENTER);
@@ -536,7 +538,7 @@ public class TranslationGridComponent extends VerticalLayout {
 								notification.close();
 							});
 
-							Paragraph text = new Paragraph("Select an Element from Grid to edit");
+							Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.selectAnElementFromGridToEdit));
 
 							HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 							layout.setAlignItems(Alignment.CENTER);

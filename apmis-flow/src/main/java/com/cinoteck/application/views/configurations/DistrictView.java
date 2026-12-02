@@ -348,7 +348,7 @@ public class DistrictView extends VerticalLayout {
 		layout.setPadding(false);
 
 		searchField.addClassName("filterBar");
-		searchField.setPlaceholder("Search");
+		searchField.setPlaceholder(I18nProperties.getCaption(Captions.actionSearch));
 		Icon searchIcon = new Icon(VaadinIcon.SEARCH);
 		searchIcon.getStyle().set("color", "#0D6938");
 		searchField.setPrefixComponent(searchIcon);
@@ -456,7 +456,7 @@ public class DistrictView extends VerticalLayout {
 		relevanceStatusFilter.setItems(EntityRelevanceStatus.values());
 		relevanceStatusFilter.getStyle().set("width", "145px !important");
 		relevanceStatusFilter.setClearButtonVisible(true);
-		relevanceStatusFilter.setPlaceholder("Active");
+		relevanceStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.active));
 
 		relevanceStatusFilter.setItemLabelGenerator(status -> {
 			if (status == EntityRelevanceStatus.ARCHIVED) {

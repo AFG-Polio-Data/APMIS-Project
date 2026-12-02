@@ -254,8 +254,8 @@ public class DataTimelinessReportTab extends VerticalLayout implements RouterLay
 		configureFiltersByUserRoles(formAccess);
 
 		errorFilter.setClearButtonVisible(true);
-		errorFilter.setLabel("Error Status");
-		errorFilter.setPlaceholder("Error Status");
+		errorFilter.setLabel(I18nProperties.getCaption(Captions.errorStatus));
+		errorFilter.setPlaceholder(I18nProperties.getCaption(Captions.errorStatus));
 		errorFilter.setItems("Error Report", "None Error Report");
 		errorFilter.addValueChangeListener(e -> {
 //			DistrictReferenceDto selectedDistrict = e.getValue();
@@ -337,7 +337,7 @@ public class DataTimelinessReportTab extends VerticalLayout implements RouterLay
 		grid.addColumn(CampaignFormDataIndexDto::getCampaign).setHeader(I18nProperties.getCaption(Captions.Campaigns)).setSortProperty("capaignname").setSortable(true).setResizable(true);
 		//Creating user Model Getter was used to get the data for Form Name on the Grid 
 		//TODO Create Pojo and i18Ln Captionalso 
-		grid.addColumn(CampaignFormDataIndexDto::getCreatingUser).setHeader("Form Name").setSortProperty("formname").setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormDataIndexDto::getCreatingUser).setHeader(I18nProperties.getCaption(Captions.formName)).setSortProperty("formname").setSortable(true).setResizable(true);
 		grid.addColumn(CampaignFormDataIndexDto::getArea).setHeader(I18nProperties.getCaption(Captions.area))
 				.setSortProperty("region").setSortable(true).setResizable(true);
 		grid.addColumn(CampaignFormDataIndexDto::getRegion).setHeader(I18nProperties.getCaption(Captions.region))

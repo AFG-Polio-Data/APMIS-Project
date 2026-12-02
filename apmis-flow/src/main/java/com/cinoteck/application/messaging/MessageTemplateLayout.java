@@ -29,6 +29,8 @@ import com.vaadin.flow.shared.Registration;
 
 import de.symeda.sormas.api.messaging.MessageCategory;
 import de.symeda.sormas.api.messaging.MessageTemplateDto;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class MessageTemplateLayout extends VerticalLayout {
 
@@ -39,7 +41,7 @@ public class MessageTemplateLayout extends VerticalLayout {
 
 	private MessageTemplateDto messageTemplateDto;
 
-	private H3 messageTemplateHeader = new H3("Message Template Manager");
+	private H3 messageTemplateHeader = new H3(I18nProperties.getCaption(Captions.messageTemplateManager));
 	private TextField titleField;
 	private TextArea messageContent;
 	private ComboBox<MessageCategory> messageCategory;
@@ -101,13 +103,13 @@ public class MessageTemplateLayout extends VerticalLayout {
 		messageContent.setHeight("250px");
 
 		Icon discardIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
-		Button discardChanges = new Button("Discard Changes", discardIcon);
+		Button discardChanges = new Button(I18nProperties.getCaption(Captions.actionDiscard), discardIcon);
 
 		Icon saveIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
-		saved = new Button("Save", saveIcon);
+		saved = new Button(I18nProperties.getCaption(Captions.actionSave), saveIcon);
 		
 		Icon deleteIcon = new Icon(VaadinIcon.DEL);
-		delete = new Button("Delete", deleteIcon);
+		delete = new Button(I18nProperties.getCaption(Captions.actionDelete), deleteIcon);
 		delete.getStyle().set("background-color", "red");
 		
 		hr.add(discardChanges, saved, delete);
@@ -145,7 +147,7 @@ public class MessageTemplateLayout extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Message cannot be left Empty");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.messageCannotBeLeftEmpty));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -181,7 +183,7 @@ public class MessageTemplateLayout extends VerticalLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Create a Message Template at the Moment");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToCreateAMessageTemplateAtTheMoment));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);

@@ -17,6 +17,7 @@ import de.symeda.sormas.api.FacadeProvider;
 import de.symeda.sormas.api.i18n.I18nProperties;
 import de.symeda.sormas.api.messaging.MessageScheduleCriteria;
 import de.symeda.sormas.api.messaging.MessageScheduleDto;
+import de.symeda.sormas.api.i18n.Captions;
 
 public class ScheduledMessageLayout extends VerticalLayout {
 
@@ -89,17 +90,17 @@ public class ScheduledMessageLayout extends VerticalLayout {
 			return dateFormat.format(timestamp);
 		});		
 
-		grid.addColumn(MessageScheduleDto.MESSAGE_CONTENT).setHeader("Message Content").setResizable(true);
-		grid.addColumn(this::rolesConfig).setHeader("Useroles").setResizable(true);
-		grid.addColumn(this::formAccessConfig).setHeader("Form Accesses").setResizable(true);
-		grid.addColumn(this::areaConfig).setHeader("Regions").setResizable(true);
-		grid.addColumn(this::regionConfig).setHeader("Province").setResizable(true);
-		grid.addColumn(this::districtConfig).setHeader("District").setResizable(true);
-		grid.addColumn(this::clusterConfig).setHeader("Cluster").setResizable(true);		
-		grid.addColumn(createdDateRenderer).setHeader("Creation Date").setResizable(true);
-//		grid.addColumn(changeDateRenderer).setHeader("Change date").setResizable(true);
-		grid.addColumn(MessageScheduleDto.SCHEDULE_TIME).setHeader("Schedule Time").setResizable(true);
-		grid.addColumn(MessageScheduleDto.SCHEDULE_DATE).setHeader("Schedule Date").setResizable(true);
+		grid.addColumn(MessageScheduleDto.MESSAGE_CONTENT).setHeader(I18nProperties.getCaption(Captions.messageContent)).setResizable(true);
+		grid.addColumn(this::rolesConfig).setHeader(I18nProperties.getCaption(Captions.useroles)).setResizable(true);
+		grid.addColumn(this::formAccessConfig).setHeader(I18nProperties.getCaption(Captions.formAccesses)).setResizable(true);
+		grid.addColumn(this::areaConfig).setHeader(I18nProperties.getCaption(Captions.View_configuration_areas_short)).setResizable(true);
+		grid.addColumn(this::regionConfig).setHeader(I18nProperties.getCaption(Captions.region)).setResizable(true);
+		grid.addColumn(this::districtConfig).setHeader(I18nProperties.getCaption(Captions.district)).setResizable(true);
+		grid.addColumn(this::clusterConfig).setHeader(I18nProperties.getCaption(Captions.community)).setResizable(true);		
+		grid.addColumn(createdDateRenderer).setHeader(I18nProperties.getCaption(Captions.creationDate)).setResizable(true);
+//		grid.addColumn(changeDateRenderer).setHeader(I18nProperties.getCaption(Captions.changeDate)).setResizable(true);
+		grid.addColumn(MessageScheduleDto.SCHEDULE_TIME).setHeader(I18nProperties.getCaption(Captions.scheduleTime)).setResizable(true);
+		grid.addColumn(MessageScheduleDto.SCHEDULE_DATE).setHeader(I18nProperties.getCaption(Captions.scheduleDate)).setResizable(true);
 
 		List<MessageScheduleDto> scheduledMessageList = FacadeProvider.getMessageFacade()
 				.getIndexListMessageSchedule(messageScheduleCriteria, 0, 100, null);

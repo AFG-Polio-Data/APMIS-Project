@@ -55,6 +55,8 @@ import de.symeda.sormas.api.messaging.MessageDto;
 import de.symeda.sormas.api.user.FormAccess;
 import de.symeda.sormas.api.user.UserActivitySummaryDto;
 import de.symeda.sormas.api.utils.DataHelper;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class FormBuilderLayout extends VerticalLayout {
 
@@ -63,7 +65,7 @@ public class FormBuilderLayout extends VerticalLayout {
 	List<CampaignFormElement> campaignFormElements;
 	List<CampaignFormElement> savedCampaignFormElements;
 
-	H3 formBasics = new H3("Form Basics");
+	H3 formBasics = new H3(I18nProperties.getCaption(Captions.formBasics));
 	TextField formName;
 	TextField formId;
 	ComboBox<CampaignPhase> formType;
@@ -184,21 +186,21 @@ public class FormBuilderLayout extends VerticalLayout {
 
 		Icon discardIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
 		discardIcon.getStyle().set("color", "red !important");
-		Button discardChanges = new Button("Discard Changes", discardIcon);
+		Button discardChanges = new Button(I18nProperties.getCaption(Captions.actionDiscard), discardIcon);
 		discardChanges.getStyle().set("color", "red !important");
 		discardChanges.getStyle().set("background", "white");
 		discardChanges.getStyle().set("border", "1px solid red");
 
 		Icon saveIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
 		saveIcon.getStyle().set("color", "green");
-		Button saved = new Button("Save", saveIcon);
+		Button saved = new Button(I18nProperties.getCaption(Captions.actionSave), saveIcon);
 
-		Button duplicateForm = new Button("Duplicate Form");
-		duplicateForm.setText("Duplicate Form");
+		Button duplicateForm = new Button(I18nProperties.getCaption(Captions.duplicateForm));
+		duplicateForm.setText(I18nProperties.getCaption(Captions.duplicateForm));
 
 		Icon downloadIcon = new Icon(VaadinIcon.DOWNLOAD);
-		Button downloadButton = new Button("Export JSON", downloadIcon);
-		downloadButton.setText("Export JSON");
+		Button downloadButton = new Button(I18nProperties.getCaption(Captions.exportJson), downloadIcon);
+		downloadButton.setText(I18nProperties.getCaption(Captions.exportJson));
 
 		Anchor downloadLink = new Anchor("", "Export JSON");
 		downloadLink.getElement().setAttribute("download", true);
@@ -364,7 +366,7 @@ public class FormBuilderLayout extends VerticalLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Save Form");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToSaveForm));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
@@ -451,7 +453,7 @@ public class FormBuilderLayout extends VerticalLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Save Form");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToSaveForm));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);

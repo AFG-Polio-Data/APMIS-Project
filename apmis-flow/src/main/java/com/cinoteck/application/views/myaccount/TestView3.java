@@ -6,6 +6,8 @@ package com.cinoteck.application.views.myaccount;
 //import com.cinoteck.application.views.admin.AdminView;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 //import com.vaadin.highcharts.HighCharts;
 
 
@@ -24,8 +26,8 @@ public class TestView3 extends VerticalLayout {
 //        Window mainWindow = new Window("HighCharts Sample Application");
 //        Panel highChartsPanel = new Panel("HighCharts");
 //
-//        drawChartButton = new Button("Draw chart");
-//        drawChartButton.addClickListener(new Button("Draw chart")) {
+//        drawChartButton = new Button(I18nProperties.getCaption(Captions.drawChart));
+//        drawChartButton.addClickListener(new Button(I18nProperties.getCaption(Captions.drawChart))) {
 //            private static final long serialVersionUID = 1L;
 //
 ////            @Override

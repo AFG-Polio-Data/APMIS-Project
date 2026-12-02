@@ -719,6 +719,7 @@ public class UserFacadeEjb implements UserFacade {
 		Join<User, Area> area = user.join(User.AREA, JoinType.LEFT);
 		Join<User, Region> region = user.join(User.REGION, JoinType.LEFT);
 		Join<User, District> district = user.join(User.DISTRICT, JoinType.LEFT);
+//		Join<User, District> districts = user.join(User.DISTRICT, JoinType.LEFT);
 		Join<User, Location> address = user.join(User.ADDRESS, JoinType.LEFT);
 		// Join<User, Facility> facility = user.join(User.HEALTH_FACILITY,
 		// JoinType.LEFT);
@@ -815,9 +816,9 @@ public class UserFacadeEjb implements UserFacade {
 
 		cq.select(user).distinct(true);
 
-//		TypedQuery<User> query = em.createQuery(cq);
-//		String sql = query.unwrap(org.hibernate.query.Query.class).getQueryString();
-//      System.out.println("-------------sql ------" +  sql);
+		TypedQuery<User> query = em.createQuery(cq);
+		String sql = query.unwrap(org.hibernate.query.Query.class).getQueryString();
+      System.out.println("-------------sql ------" +  sql);
  
 		return QueryHelper.getResultList(em, cq, first, max, UserFacadeEjb::toDto);
  	}
@@ -893,9 +894,12 @@ public class UserFacadeEjb implements UserFacade {
 		target.setArea(areaService.getByReferenceDto(source.getArea()));
 		target.setRegion(regionService.getByReferenceDto(source.getRegion()));
 		target.setDistrict(districtService.getByReferenceDto(source.getDistrict()));
+		System.out.println(source.getDistrict()+ " :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@111");
 		if (source.getDistricts() != null) {
 			target.setDistricts(districtService.getByReferenceDto(source.getDistricts()));
 		}
+		System.out.println(source.getDistricts()+ " :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@111");
+
 		target.setCommunity(communityService.getByReferenceDto(source.getCommunity()));
 		// //System.out.println(source.getDistrict()+"
 		// :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"+source.getCommunity());

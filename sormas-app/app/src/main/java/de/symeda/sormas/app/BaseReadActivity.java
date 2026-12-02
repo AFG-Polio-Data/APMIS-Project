@@ -146,8 +146,8 @@ public abstract class BaseReadActivity<ActivityRootEntity extends AbstractDomain
 
 	public void showDeleteConfirmationDialog() {
 		AlertDialog.Builder builder = new AlertDialog.Builder(this);
-		builder.setMessage("Are you sure you want to delete this item?");
-		builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+		builder.setMessage(getString(R.string.message_delete_confirm));
+		builder.setPositiveButton(getString(R.string.action_delete), new DialogInterface.OnClickListener() {
 			public void onClick(DialogInterface dialog, int id) {
 				// User clicked the "Delete" button, delete the item.
 				try {
@@ -157,7 +157,7 @@ public abstract class BaseReadActivity<ActivityRootEntity extends AbstractDomain
 				}
 			}
 		});
-		builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+		builder.setNegativeButton(getString(R.string.action_cancel), new DialogInterface.OnClickListener() {
 			public void onClick(DialogInterface dialog, int id) {
 				// User clicked the "Cancel" button, dismiss the dialog.
 				if (dialog != null) {

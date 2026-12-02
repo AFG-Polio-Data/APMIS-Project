@@ -233,8 +233,8 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 	FormLayout vertical = new FormLayout();
 	HorizontalLayout reassigmentLayout = new HorizontalLayout();
-	Button updateFormDataUnitAssignment = new Button("Update Form Data Unit");
-	Button cancelFormDataUnitAssignment = new Button("Cancel");
+	Button updateFormDataUnitAssignment = new Button(I18nProperties.getCaption(Captions.updateFormDataUnit));
+	Button cancelFormDataUnitAssignment = new Button(I18nProperties.getCaption(Captions.actionCancel));
 
 	TextField formDate = new TextField();
 	private boolean openData = false;
@@ -1122,7 +1122,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 						} catch (NumberFormatException e) {
 							return Integer.MAX_VALUE;
 						}
-					})).collect(Collectors.toMap(MapperUtil::getKey, MapperUtil::getCaption, (e1, e2) -> e1,
+					})).collect(Collectors.toMap(MapperUtil::getKey, o -> o.getCaption() != null ? o.getCaption() : o.getKey(), (e1, e2) -> e1,
 							LinkedHashMap::new));
 
 					if (userLocale != null) {
@@ -1150,7 +1150,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 																}
 															}))
 															.collect(Collectors.toMap(MapperUtil::getKey,
-																	MapperUtil::getCaption, (e1, e2) -> e1,
+																	o -> o.getCaption() != null ? o.getCaption() : o.getKey(), (e1, e2) -> e1,
 																	LinkedHashMap::new));
 
 												}
@@ -1279,11 +1279,11 @@ public class CampaignFormBuilder extends VerticalLayout {
 						toggle.setItemLabelGenerator(item -> {
 							switch (currentUser.getUser().getLanguage().toString()) {
 							case "Pashto":
-								return mapPashto.get(item);
+								return mapPashto.getOrDefault(item, String.valueOf(item));
 							case "Dari":
-								return mapDari.get(item);
+								return mapDari.getOrDefault(item, String.valueOf(item));
 							default:
-								return map.get(item);
+								return map.getOrDefault(item, String.valueOf(item));
 							}
 						});
 
@@ -1611,7 +1611,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 					} else if (type == CampaignFormElementType.PHONE) {
 						ComboBox<String> availableCountries = new ComboBox<String>();
-						availableCountries.setLabel("Country");
+						availableCountries.setLabel(I18nProperties.getCaption(Captions.country));
 
 						TextField numberField = new TextField();
 						numberField.setLabel(get18nCaption(formElement.getId(), formElement.getCaption()));
@@ -1935,7 +1935,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 //							.getOptionsListValues();
 						radioGroup.setItems(data.keySet().stream().collect(Collectors.toList()));
 
-						radioGroup.setItemLabelGenerator(itm -> data.get(itm.toString().trim()));
+						radioGroup.setItemLabelGenerator(itm -> {
+							String label = data.get(itm.toString().trim());
+							return label != null ? label : itm.toString();
+						});
 						radioGroup.setId(formElement.getId());
 						radioGroup.setSizeFull();
 						radioGroup.setHelperText(get18nHint(formElement.getId(), formElement.getHint()));
@@ -1966,7 +1969,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 //					data = (HashMap<String, String>) campaignFormElementOptions
 //							.getOptionsListValues();
 						radioGroupVert.setItems(data.keySet().stream().collect(Collectors.toList()));
-						radioGroupVert.setItemLabelGenerator(itm -> data.get(itm.toString().trim()));
+						radioGroupVert.setItemLabelGenerator(itm -> {
+							String label = data.get(itm.toString().trim());
+							return label != null ? label : itm.toString();
+						});
 
 						radioGroupVert.setId(formElement.getId());
 						radioGroupVert.setSizeFull();
@@ -2046,7 +2052,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 						select.setItems(sortedKeys);
 
-						select.setItemLabelGenerator(itm -> data.get(itm.toString().trim()));
+						select.setItemLabelGenerator(itm -> {
+							String label = data.get(itm.toString().trim());
+							return label != null ? label : itm.toString();
+						});
 						select.setClearButtonVisible(true);
 
 						select.addValueChangeListener(ee -> {
@@ -2086,7 +2095,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 //					data = (HashMap<String, String>) campaignFormElementOptions
 //							.getOptionsListValues();
 						checkboxGroup.setItems(data.keySet().stream().collect(Collectors.toList()));
-						checkboxGroup.setItemLabelGenerator(itm -> data.get(itm.toString().trim()));
+						checkboxGroup.setItemLabelGenerator(itm -> {
+							String label = data.get(itm.toString().trim());
+							return label != null ? label : itm.toString();
+						});
 
 						checkboxGroup.setId(formElement.getId());
 						checkboxGroup.setSizeFull();
@@ -2149,7 +2161,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 						checkboxGroup.setItems(sortedKeys);
 
 //						checkboxGroup.setItems(data.keySet().stream().collect(Collectors.toList()));
-						checkboxGroup.setItemLabelGenerator(itm -> data.get(itm.toString().trim()));
+						checkboxGroup.setItemLabelGenerator(itm -> {
+							String label = data.get(itm.toString().trim());
+							return label != null ? label : itm.toString();
+						});
 
 						checkboxGroup.addThemeVariants(CheckboxGroupVariant.LUMO_VERTICAL);
 						checkboxGroup.setId(formElement.getId());
@@ -2189,7 +2204,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 						datePicker.setI18n(singleFormatI18n);
 						datePicker.setSizeFull();
-						datePicker.setPlaceholder("DD-MM-YYYY");
+						datePicker.setPlaceholder(I18nProperties.getCaption(Captions.ddMmYyyy));
 						datePicker.setId(formElement.getId());
 
 						if (campaignFormMeta.getFormType().equalsIgnoreCase("pre-campaign")) {
@@ -3287,7 +3302,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 		long maxSizeBytes = (maxSizeMb != null && maxSizeMb > 0) ? maxSizeMb * 1024L * 1024L : 2 * 1024L * 1024L;
 
 		String sizeInfo = (maxSizeMb != null && maxSizeMb > 0) ? " (max " + maxSizeMb + " MB)" : maxSizeMb + " MB max";
-		Label status = new Label("No image selected" + sizeInfo);
+		Label status = new Label(I18nProperties.getCaption(Captions.noImageSelected) + sizeInfo);
 
 		status.getStyle().set("font-size", "12px");
 
@@ -3298,10 +3313,10 @@ public class CampaignFormBuilder extends VerticalLayout {
 //		upload.getElement().setProperty("maxFileSize", maxSizeMb != null && maxSizeMb > 0 ? maxSizeMb * 1024L * 1024L : 2 * 1024 * 1024); // Set max file size in bytes
 		upload.setMaxFiles(formElement.getImageMaxCount() != null ? formElement.getImageMaxCount() : 1);
 
-		Button uploadButton = new Button("Upload image");
+		Button uploadButton = new Button(I18nProperties.getCaption(Captions.uploadImage));
 		upload.setUploadButton(uploadButton);
 
-		Button cameraButton = new Button("Take photo", VaadinIcon.CAMERA.create());
+		Button cameraButton = new Button(I18nProperties.getCaption(Captions.takePhoto), VaadinIcon.CAMERA.create());
 		cameraButton.getElement().addEventListener("desktop-camera-request",
 				event -> openCameraCaptureDialog(upload));
 		cameraButton.addAttachListener(event -> cameraButton.getElement().executeJs(
@@ -3350,16 +3365,16 @@ public class CampaignFormBuilder extends VerticalLayout {
 		thumbnails.setSpacing(true);
 		thumbnails.getStyle().set("flex-wrap", "wrap");
 
-		Button viewButton = new Button("Preview");
+		Button viewButton = new Button(I18nProperties.getCaption(Captions.preview));
 		viewButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 		viewButtonVisibility(viewButton, false);
 
-		Button removeButton = new Button("Clear");
+		Button removeButton = new Button(I18nProperties.getCaption(Captions.actionClear));
 		removeButton.addClickListener(e -> {
 			imageFieldValues.remove(formElement.getId());
 			imagePreviewCache.remove(formElement.getId());
 			imageStateField.clear();
-			status.setText("No image selected");
+			status.setText(I18nProperties.getCaption(Captions.noImageSelected));
 			thumbnails.removeAll();
 			upload.setVisible(true);
 			cameraButton.setVisible(true);
@@ -3489,12 +3504,12 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 				if (isMultiple) {
 					imageStateField.setValue(IMAGE_VALUE_OBJECT_MAPPER.writeValueAsString(imageListState));
-					status.setText("Selected: " + imageListState.size() + " image(s)");
+					status.setText(I18nProperties.getCaption(Captions.selected) + imageListState.size() + " image(s)");
 					// keep upload visible for adding more files
 					upload.setVisible(true);
 				} else {
 					imageStateField.setValue(uploaded.getImageId());
-					status.setText("Selected: " + safeImageName(uploaded));
+					status.setText(I18nProperties.getCaption(Captions.selected) + safeImageName(uploaded));
 					// single-image mode hides uploader after first success
 					upload.setVisible(false);
 				}
@@ -3615,7 +3630,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 		Image preview = new Image(URL, "Uploaded image");
 		preview.setWidth("100%");
 		preview.getStyle().set("object-fit", "contain");
-		Button close = new Button("Close", ev -> dlg.close());
+		Button close = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> dlg.close());
 		dlg.add(preview, close);
 		dlg.open();
 
@@ -3665,7 +3680,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 		cameraDialog.setCloseOnEsc(true);
 		cameraDialog.setCloseOnOutsideClick(false);
 
-		Label title = new Label("Take photo");
+		Label title = new Label(I18nProperties.getCaption(Captions.takePhoto));
 		title.getStyle().set("font-size", "var(--lumo-font-size-l)");
 		title.getStyle().set("font-weight", "600");
 
@@ -3680,9 +3695,9 @@ public class CampaignFormBuilder extends VerticalLayout {
 			private static final long serialVersionUID = 1L;
 		};
 
-		Button captureButton = new Button("Capture photo", VaadinIcon.CAMERA.create());
+		Button captureButton = new Button(I18nProperties.getCaption(Captions.capturePhoto), VaadinIcon.CAMERA.create());
 		captureButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-		Button closeButton = new Button("Cancel", event -> cameraDialog.close());
+		Button closeButton = new Button(I18nProperties.getCaption(Captions.actionCancel), event -> cameraDialog.close());
 
 		captureButton.addClickListener(event -> {
 			videoElement.executeJs(
@@ -3810,13 +3825,13 @@ public class CampaignFormBuilder extends VerticalLayout {
 
 			if (isMultiple) {
 				imageStateField.setValue(String.valueOf(parsedImages.size()));
-				status.setText("Selected: " + parsedImages.size() + " image(s)");
+				status.setText(I18nProperties.getCaption(Captions.selected) + parsedImages.size() + " image(s)");
 				Integer maxCount = formElement != null ? formElement.getImageMaxCount() : null;
 				upload.setVisible(maxCount == null || parsedImages.size() < maxCount);
 			} else {
 				CampaignFormImageValue first = parsedImages.get(0);
 				imageStateField.setValue(first.isUploaded() ? first.getImageId() : first.getLocalId());
-				status.setText("Selected: " + safeImageName(first));
+				status.setText(I18nProperties.getCaption(Captions.selected) + safeImageName(first));
 				upload.setVisible(false);
 			}
 
@@ -3866,7 +3881,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 		Image preview = new Image(resource, "Uploaded image");
 		preview.setWidth("100%");
 		preview.getStyle().set("object-fit", "contain");
-		Button close = new Button("Close", ev -> dlg.close());
+		Button close = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> dlg.close());
 		dlg.add(preview, close);
 		dlg.open();
 	}
@@ -3878,7 +3893,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 //	    Image preview = new Image(url, "Uploaded image");
 //	    preview.setWidth("100%");
 //	    preview.getStyle().set("object-fit", "contain");
-//	    Button close = new Button("Close", ev -> dlg.close());
+//	    Button close = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> dlg.close());
 //	    dlg.add(preview, close);
 //	    dlg.open();
 //	}
@@ -3931,7 +3946,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 //			content.add(preview);
 //		}
 //
-//		Button close = new Button("Close", ev -> dlg.close());
+//		Button close = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> dlg.close());
 //		content.add(close);
 //		dlg.add(content);
 //		dlg.open();
@@ -4015,7 +4030,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 				footer.setWidthFull();
 				footer.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
 				
-				Button closeBtn = new Button("Close", ev -> dlg.close());
+				Button closeBtn = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> dlg.close());
 				closeBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
 				// 1. Check if the current user has the required Editor role
@@ -4891,7 +4906,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 						notification.close();
 					});
 
-					Paragraph text = new Paragraph("This Cluster Number or Lot Cluster Number exist");
+					Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.thisClusterNumberOrLotClusterNumberExist));
 
 					HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 					layout.setAlignItems(Alignment.CENTER);
@@ -5048,7 +5063,7 @@ public class CampaignFormBuilder extends VerticalLayout {
 						notification.close();
 					});
 
-					Paragraph text = new Paragraph("This Cluster Number or Lot Cluster Number exist");
+					Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.thisClusterNumberOrLotClusterNumberExist));
 
 					HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 					layout.setAlignItems(Alignment.CENTER);

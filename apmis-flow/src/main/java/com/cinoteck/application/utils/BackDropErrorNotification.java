@@ -10,6 +10,8 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class BackDropErrorNotification {
 
@@ -38,7 +40,7 @@ public class BackDropErrorNotification {
 
         // Message + Cancel button
         // Success message
-        Span message = new Span("Profile update failed. Please contact administrator.");
+        Span message = new Span(I18nProperties.getCaption(Captions.profileUpdateFailedPleaseContactAdministrator));
         message.getStyle()
                 .set("font-size", "16px")
                 .set("font-weight", "500")

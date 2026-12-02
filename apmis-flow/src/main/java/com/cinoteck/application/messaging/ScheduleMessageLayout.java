@@ -46,6 +46,8 @@ import de.symeda.sormas.api.messaging.MessageTemplateDto;
 import de.symeda.sormas.api.user.FormAccess;
 import de.symeda.sormas.api.user.UserRole;
 import de.symeda.sormas.api.user.UserType;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class ScheduleMessageLayout extends VerticalLayout{
 
@@ -57,7 +59,7 @@ public class ScheduleMessageLayout extends VerticalLayout{
 
 	MessageScheduleDto messageScheduleDto;
 
-	H3 pushNotificationHeader = new H3("Push Notication Configuration");
+	H3 pushNotificationHeader = new H3(I18nProperties.getCaption(Captions.pushNoticationConfiguration));
 	TextField titleField;
 	public TextArea messageContent;
 	MultiSelectComboBox<UserRole> userRoles;
@@ -86,7 +88,7 @@ public class ScheduleMessageLayout extends VerticalLayout{
 	List<CommunityReferenceDto> communityiesHolder;
 
 	Icon savePreviewIcon = new Icon(VaadinIcon.PROGRESSBAR);
-	Button savePreviewButton = new Button("Schedule", savePreviewIcon);
+	Button savePreviewButton = new Button(I18nProperties.getCaption(Captions.schedule), savePreviewIcon);
 
 	private boolean isNew = false;
 		
@@ -187,10 +189,10 @@ public class ScheduleMessageLayout extends VerticalLayout{
 		messageContent.setHeight("300px");
 
 		Icon discardIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
-		Button discardChanges = new Button("Discard Changes", discardIcon);
+		Button discardChanges = new Button(I18nProperties.getCaption(Captions.actionDiscard), discardIcon);
 
 		Icon saveIcon = new Icon(VaadinIcon.CHECK_CIRCLE_O);
-		Button saved = new Button("Schedule", saveIcon);
+		Button saved = new Button(I18nProperties.getCaption(Captions.schedule), saveIcon);
 		hr.add(discardChanges, saved);
 		add(formLayout, hr);
 
@@ -217,7 +219,7 @@ public class ScheduleMessageLayout extends VerticalLayout{
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Message cannot be left Empty");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.messageCannotBeLeftEmpty));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -319,7 +321,7 @@ public class ScheduleMessageLayout extends VerticalLayout{
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Unable to Create a Message at the Moment");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.unableToCreateAMessageAtTheMoment));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
@@ -380,7 +382,7 @@ public class ScheduleMessageLayout extends VerticalLayout{
 		Dialog preViewDialog = new Dialog();
 		preViewDialog.setWidth("700px");
 		preViewDialog.setHeight("400px");
-		Button closePreviewButton = new Button("Cancel", e -> preViewDialog.close());
+		Button closePreviewButton = new Button(I18nProperties.getCaption(Captions.actionCancel), e -> preViewDialog.close());
 		Icon backIcon = new Icon(VaadinIcon.BACKWARDS);
 		closePreviewButton.setIcon(backIcon);
 		preViewDialog.add(preViewContent);

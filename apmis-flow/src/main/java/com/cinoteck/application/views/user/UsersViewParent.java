@@ -38,7 +38,7 @@ public class UsersViewParent extends VerticalLayout implements RouterLayout {
 	private Map<Tab, Component> tabComponentMap = new LinkedHashMap<>();
 	Anchor anchor;
 	HorizontalLayout userActionLayout = new HorizontalLayout();
-	Button displayActionButtons = new Button("Show Action Buttons", new Icon(VaadinIcon.SLIDERS));
+	Button displayActionButtons = new Button(I18nProperties.getCaption(Captions.showActionButtons), new Icon(VaadinIcon.SLIDERS));
 
 	UserProvider userProvider = new UserProvider();
 	MainLayout mainLayout = new MainLayout();

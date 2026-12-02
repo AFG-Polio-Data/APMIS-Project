@@ -61,11 +61,11 @@ public final class VaadinUiUtil {
 	        deleteButton.getStyle().set("flex", "auto");
 	        dialog.getFooter().add(deleteButton);
 
-	        Button cancelButton = new Button("Cancel", (e) -> dialog.close());
+	        Button cancelButton = new Button(I18nProperties.getCaption(Captions.actionCancel), (e) -> dialog.close());
 	        cancelButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
 	        dialog.getFooter().add(cancelButton);
 
-	        Button button = new Button("Show dialog", e -> dialog.open());
+	        Button button = new Button(I18nProperties.getCaption(Captions.showDialog), e -> dialog.open());
 	        popupLayout.add(dialog, button);
 	        
 	       return popupLayout;

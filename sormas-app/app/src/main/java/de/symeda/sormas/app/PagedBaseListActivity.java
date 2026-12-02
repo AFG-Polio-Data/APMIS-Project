@@ -128,7 +128,7 @@ public abstract class PagedBaseListActivity<T extends AbstractDomainObject> exte
 	public void setRowCount(Integer count) {
 		String rowCount = (count == null) ? "" : count + "";
 		if (subHeadingActivityRowCount != null)
-			subHeadingActivityRowCount.setText("Rows: " + rowCount);
+			subHeadingActivityRowCount.setText(getString(R.string.label_rows) + rowCount);
 	}
 
 	public void setOpenPageCallback(Consumer<PageMenuItem> callback) {

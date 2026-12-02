@@ -33,6 +33,7 @@ import de.symeda.sormas.api.FacadeProvider;
 import de.symeda.sormas.api.Language;
 import de.symeda.sormas.api.i18n.I18nProperties;
 import de.symeda.sormas.api.i18n.Strings;
+import de.symeda.sormas.api.i18n.Captions;
 
 @PageTitle("APMIS-Support")
 @Route(value = "support", layout = MainLayout.class)
@@ -103,7 +104,7 @@ public class SupportView extends VerticalLayout {
 					"<iframe src='feedbackform/feedbackforminput.html' style='width:100%; height:79vh; border: 0px;'></iframe>");
 		}
 
-		Paragraph versionNum = new Paragraph("APMIS Version Number : APMIS 5.0.0");
+		Paragraph versionNum = new Paragraph(I18nProperties.getCaption(Captions.apmisVersionNumberApmis500));
 		versionNum.getStyle().set("font-size", "15px");
 		versionNum.getStyle().set("font-weight", "500");
 		versionNum.getStyle().set("color", "#0D6938");

@@ -133,37 +133,73 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 		grid.setSizeFull();
 		grid.setColumnReorderingAllowed(true);
 
-		ComponentRenderer<Span, RegionIndexDto> areaExternalIdRenderer = new ComponentRenderer<>(input -> {
-			NumberFormat arabicFormat = NumberFormat.getInstance();
-			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
-			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
-			}
-			String value = String.valueOf(arabicFormat.format(input.getAreaexternalId()));
-			Span label = new Span(value);
-			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
-			return label;
-		});
-				
+//		ComponentRenderer<Span, RegionIndexDto> areaExternalIdRenderer = new ComponentRenderer<>(input -> {
+//			NumberFormat arabicFormat = NumberFormat.getInstance();
+//			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+//			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+//			}
+//			String value = String.valueOf(arabicFormat.format(input.getAreaexternalId()));
+//			Span label = new Span(value);
+//			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
+//			return label;
+//		});
+		
+		
 		ComponentRenderer<Span, RegionIndexDto> regionExternalIdRenderer = new ComponentRenderer<>(input -> {
-			NumberFormat arabicFormat = NumberFormat.getInstance();
-			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
-			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
-			}
-			String value = String.valueOf(arabicFormat.format(input.getExternalId()));
-			Span label = new Span(value);
-			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
-			return label;
+
+		    NumberFormat arabicFormat = NumberFormat.getInstance();
+
+		    String language = userProvider.getUser().getLanguage().toString();
+
+		    if ("Pashto".equals(language)) {
+		        arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+		    } else if ("Dari".equals(language)) {
+		        arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+		    }
+
+		    Object externalId = input.getExternalId();
+		    String value = "";
+
+		    if (externalId != null) {
+		        try {
+		            Number number = externalId instanceof Number
+		                    ? (Number) externalId
+		                    : Long.parseLong(externalId.toString());
+
+		            value = arabicFormat.format(number);
+
+		        } catch (NumberFormatException e) {
+		            value = externalId.toString();
+		        }
+		    }
+
+		    Span label = new Span(value);
+		    label.getStyle().set("color", "var(--lumo-body-text-color) !important");
+
+		    return label;
 		});
 		
+				
+//		ComponentRenderer<Span, RegionIndexDto> regionExternalIdRenderer = new ComponentRenderer<>(input -> {
+//			NumberFormat arabicFormat = NumberFormat.getInstance();
+//			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+//			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+//			}
+//			String value = String.valueOf(arabicFormat.format(input.getExternalId()));
+//			Span label = new Span(value);
+//			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
+//			return label;
+//		});
+//		
 		if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
 			grid.addColumn(RegionIndexDto::getPs_af).setHeader(I18nProperties.getCaption(Captions.area))
 					.setSortable(true).setResizable(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.area));
-			grid.addColumn(areaExternalIdRenderer)
+			grid.addColumn(regionExternalIdRenderer)
 					.setHeader(I18nProperties.getCaption(Captions.Area_externalId)).setResizable(true).setSortable(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.Area_externalId));
 			grid.addColumn(RegionIndexDto::getPs_af).setHeader(I18nProperties.getCaption(Captions.region))
@@ -180,7 +216,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 			grid.addColumn(RegionIndexDto::getFa_af).setHeader(I18nProperties.getCaption(Captions.area))
 					.setSortable(true).setResizable(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.area));
-			grid.addColumn(areaExternalIdRenderer)
+			grid.addColumn(regionExternalIdRenderer)
 					.setHeader(I18nProperties.getCaption(Captions.Area_externalId)).setResizable(true).setSortable(true)
 					.setTooltipGenerator(e -> I18nProperties.getCaption(Captions.Area_externalId));
 			grid.addColumn(RegionIndexDto::getFa_af).setHeader(I18nProperties.getCaption(Captions.region))
@@ -371,7 +407,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 		relevanceStatusFilter.setItems((EntityRelevanceStatus[]) EntityRelevanceStatus.values());
 		relevanceStatusFilter.getStyle().set("width", "145px !important");
 		relevanceStatusFilter.setClearButtonVisible(true);
-		relevanceStatusFilter.setPlaceholder("Active");
+		relevanceStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.active));
 
 		relevanceStatusFilter.addValueChangeListener(e -> {
 			System.out.println(criteria.relevanceStatus(e.getValue()) + "criteria relevance " + criteria + "jjjjjjj"
@@ -771,7 +807,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 							notification.close();
 						});
 
-						Paragraph text = new Paragraph("Province exist. Please create a unique province.");
+						Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.provinceExistPleaseCreateAUniqueProvince));
 
 						HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 						layout.setAlignItems(Alignment.CENTER);
@@ -808,7 +844,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Province Name Cannot be left blank.");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.provinceNameCannotBeLeftBlank));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -826,7 +862,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Province Code Cannot be left blank.");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.provinceCodeCannotBeLeftBlank));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -844,7 +880,7 @@ public class ProvinceView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Please Select A Valid Region.");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.pleaseSelectAValidRegion));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);

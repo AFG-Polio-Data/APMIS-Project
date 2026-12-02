@@ -308,7 +308,7 @@ public class CampaignFormDataListActivity extends PagedBaseListActivity<Campaign
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle(title)
                 .setMessage(message)
-                .setPositiveButton("OK", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.action_ok), (dialog, which) -> {
                     dialog.dismiss();
                 })
                 .setCancelable(true);

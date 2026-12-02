@@ -17,6 +17,8 @@ import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.function.SerializablePredicate;
 
 import de.symeda.sormas.api.user.UserActivitySummaryDto;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class ActivityFilteringUtil {
 
@@ -43,9 +45,9 @@ public class ActivityFilteringUtil {
 	}
 
 	private void setupSearchField(ListDataProvider<UserActivitySummaryDto> dataProvider) {
-		searchField.setLabel("Search");
+		searchField.setLabel(I18nProperties.getCaption(Captions.actionSearch));
 		searchField.addClassName("searchField");
-		searchField.setPlaceholder("Search Username");
+		searchField.setPlaceholder(I18nProperties.getCaption(Captions.searchUsername));
 		searchField.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
 		searchField.setClearButtonVisible(true);
 		searchField.setWidth("145px");
@@ -57,12 +59,12 @@ public class ActivityFilteringUtil {
 	}
 
 	private void setupDatePickers(ListDataProvider<UserActivitySummaryDto> dataProvider) {
-		startDatePicker.setLabel("From Date");
-		startDatePicker.setPlaceholder("Start Date");
+		startDatePicker.setLabel(I18nProperties.getCaption(Captions.fromDate));
+		startDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_startDate));
 		startDatePicker.setClearButtonVisible(true);
 
-		endDatePicker.setLabel("To Date");
-		endDatePicker.setPlaceholder("End Date");
+		endDatePicker.setLabel(I18nProperties.getCaption(Captions.toDate));
+		endDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_endDate));
 		endDatePicker.setClearButtonVisible(true);
 
 		ValueChangeListener<AbstractField.ComponentValueChangeEvent<DatePicker, LocalDate>> dateChangeListener = e -> {
