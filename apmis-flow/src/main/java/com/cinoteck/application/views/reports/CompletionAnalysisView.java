@@ -201,8 +201,8 @@ public class CompletionAnalysisView extends VerticalLayout {
 		configureFiltersByUserRoles();
 
 		errorFilter.setClearButtonVisible(true);
-		errorFilter.setLabel("Error Status");
-		errorFilter.setPlaceholder("Error Status");
+		errorFilter.setLabel(I18nProperties.getCaption(Captions.errorStatus));
+		errorFilter.setPlaceholder(I18nProperties.getCaption(Captions.errorStatus));
 		errorFilter.setItems("Error Report", "None Error Report");
 		errorFilter.addValueChangeListener(e -> {
 //			DistrictReferenceDto selectedDistrict = e.getValue();

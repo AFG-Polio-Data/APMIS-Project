@@ -54,7 +54,7 @@ public class ConfigurationsView extends VerticalLayout implements RouterLayout {
 	private Map<Tab, Component> tabComponentMap = new LinkedHashMap<>();
 	Anchor anchor;
 	HorizontalLayout configActionLayout = new HorizontalLayout();
-	Button displayActionButtons = new Button("Show Action Buttons", new Icon(VaadinIcon.SLIDERS));
+	Button displayActionButtons = new Button(I18nProperties.getCaption(Captions.showActionButtons), new Icon(VaadinIcon.SLIDERS));
 
 	UserProvider userProvider = new UserProvider();
 	MainLayout mainLayout = new MainLayout();
@@ -67,10 +67,10 @@ public class ConfigurationsView extends VerticalLayout implements RouterLayout {
 		tabComponentMap.put(new Tab(I18nProperties.getCaption(Captions.community)), new ClusterView());
 
 		if (userProvider.hasUserRight(UserRight.CONFIGURATION_CHANGE_LOG)) {
-			tabComponentMap.put(new Tab(I18nProperties.getCaption("Change Log")), new ConfigurationChangeLogView());
+			tabComponentMap.put(new Tab(I18nProperties.getCaption(Captions.clusterChangeLog)), new ConfigurationChangeLogView());
 			
 			CommunityCriteriaNew criteria = new CommunityCriteriaNew();
-			tabComponentMap.put(new Tab(I18nProperties.getCaption("Cluster Fields Change Log")), new ClusterChangeLogView(criteria));
+			tabComponentMap.put(new Tab(I18nProperties.getCaption(Captions.clusterFieldChangeLog)), new ClusterChangeLogView(criteria));
 		}
 
 		return new Tabs(tabComponentMap.keySet().toArray(new Tab[] {}));
@@ -182,14 +182,14 @@ public class ConfigurationsView extends VerticalLayout implements RouterLayout {
 				newEntryButton.setVisible(true);
 				bulkEditMode.setVisible(true);
 				anchor.setVisible(true);
-				displayActionButtons.setText("Hide Action Buttons");
+				displayActionButtons.setText(I18nProperties.getCaption(Captions.hideActionButtons));
 			} else {
 				importButton.setVisible(false);
 				exportButton.setVisible(false);
 				newEntryButton.setVisible(false);
 				bulkEditMode.setVisible(false);
 				anchor.setVisible(false);
-				displayActionButtons.setText("Show Action Buttons");
+				displayActionButtons.setText(I18nProperties.getCaption(Captions.showActionButtons));
 			}
 		});
 		configActionLayout.add(displayActionButtons);

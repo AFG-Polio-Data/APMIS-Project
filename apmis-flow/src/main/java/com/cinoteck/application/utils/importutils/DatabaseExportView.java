@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 ///*******************************************************************************
 // * SORMAS® - Surveillance Outbreak Response Management & Analysis System
 // * Copyright © 2016-2018 Helmholtz-Zentrum für Infektionsforschung GmbH (HZI)
@@ -80,7 +82,7 @@
 //
 //		Button exportButton = new Button(Captions.export);//ButtonHelper.createIconButton(Captions.export, VaadinIcons.DOWNLOAD, null, ValoTheme.BUTTON_PRIMARY);
 //
-//	Label exportLabel = new Label("Download");
+//	Label exportLabel = new Label(I18nProperties.getCaption(Captions.download));
 //	
 //		
 //		StreamResource streamResource = DownloadUtil
@@ -113,7 +115,7 @@
 //
 //	    Icon icon = VaadinIcon.WARNING.create();
 //	  
-//	    Button retryBtn = new Button("Retry",
+//	    Button retryBtn = new Button(I18nProperties.getCaption(Captions.retry),
 //	            clickEvent -> notification.close());
 //	    retryBtn.getStyle().set("margin", "0 0 0 var(--lumo-space-l)");
 //

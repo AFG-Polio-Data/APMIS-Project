@@ -459,6 +459,17 @@ public class CampaignFormDataService extends AdoServiceWithUserFilter<CampaignFo
 		CriteriaQuery<CampaignFormData> cq = cb.createQuery(CampaignFormData.class);
 		Root<CampaignFormData> from = cq.from(getElementClass());
 
+		// Fetch the relations needed when mapping to DTOs up front. Without this the
+		// sync endpoint lazy-loads every relation per row inside a single long-running
+		// transaction, which can push it past the EJB transaction timeout.
+		from.fetch(CampaignFormData.CAMPAIGN, JoinType.LEFT);
+		from.fetch(CampaignFormData.CAMPAIGN_FORM_META, JoinType.LEFT);
+		from.fetch(CampaignFormData.AREA, JoinType.LEFT);
+		from.fetch(CampaignFormData.REGION, JoinType.LEFT);
+		from.fetch(CampaignFormData.DISTRICT, JoinType.LEFT);
+		from.fetch(CampaignFormData.COMMUNITY, JoinType.LEFT);
+		from.fetch(CampaignFormData.CREATED_BY, JoinType.LEFT);
+
 		Predicate filter = cb.and();
 
 		if (getCurrentUser() != null) {

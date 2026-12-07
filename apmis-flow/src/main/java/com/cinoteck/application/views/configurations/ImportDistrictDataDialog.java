@@ -71,7 +71,7 @@ public class ImportDistrictDataDialog extends Dialog {
 	Button downloadImportTemplate = new Button(I18nProperties.getCaption(Captions.importDownloadImportTemplate));
 	Button startDataImport = new Button(I18nProperties.getCaption(Captions.importImportData));
 	public Button donloadErrorReport = new Button(I18nProperties.getCaption(Captions.importDownloadErrorReport));
-//	public Button donloadUserLodReport = new Button("Download CridentialsButton");
+//	public Button donloadUserLodReport = new Button(I18nProperties.getCaption(Captions.downloadCridentialsbutton));
 	ComboBox valueSeperator = new ComboBox<>();
 	private boolean callbackRunning = false;
 	private Timer timer;
@@ -340,7 +340,7 @@ private char csvSeparator;
 
 //		startIntervalCallback();
 
-//		Button stopButton = new Button("Stop Interval Callback");
+//		Button stopButton = new Button(I18nProperties.getCaption(Captions.stopIntervalCallback));
 //		stopButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 //		stopButton.addClickListener(e -> stopIntervalCallback());
 

@@ -149,17 +149,51 @@ public class RegionView extends VerticalLayout implements RouterLayout {
 		grid.setSizeFull();
 		grid.setColumnReorderingAllowed(true);
 
+//		ComponentRenderer<Span, AreaDto> areaExternalIdRenderer = new ComponentRenderer<>(input -> {
+//			NumberFormat arabicFormat = NumberFormat.getInstance();
+//			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+//			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
+//				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+//			}
+//			String value = String.valueOf(arabicFormat.format(input.getExternalId()));
+//			Span label = new Span(value);
+//			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
+//			return label;
+//		});
+		
 		ComponentRenderer<Span, AreaDto> areaExternalIdRenderer = new ComponentRenderer<>(input -> {
-			NumberFormat arabicFormat = NumberFormat.getInstance();
-			if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("ps"));
-			} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
-				arabicFormat = NumberFormat.getInstance(new Locale("fa"));
-			}
-			String value = String.valueOf(arabicFormat.format(input.getExternalId()));
-			Span label = new Span(value);
-			label.getStyle().set("color", "var(--lumo-body-text-color) !important");
-			return label;
+
+		    NumberFormat arabicFormat = NumberFormat.getInstance();
+
+		    String language = userProvider.getUser().getLanguage().toString();
+
+		    if ("Pashto".equals(language)) {
+		        arabicFormat = NumberFormat.getInstance(new Locale("ps"));
+		    } else if ("Dari".equals(language)) {
+		        arabicFormat = NumberFormat.getInstance(new Locale("fa"));
+		    }
+
+		    Object externalId = input.getExternalId();
+		    String value = "";
+
+		    if (externalId != null) {
+		        try {
+		            Number number = externalId instanceof Number
+		                    ? (Number) externalId
+		                    : Long.parseLong(externalId.toString());
+
+		            value = arabicFormat.format(number);
+
+		        } catch (NumberFormatException e) {
+		            value = externalId.toString();
+		        }
+		    }
+
+		    Span label = new Span(value);
+		    label.getStyle().set("color", "var(--lumo-body-text-color) !important");
+
+		    return label;
 		});
 
 		if (userProvider.getUser().getLanguage().toString().equals("Pashto")) {
@@ -376,7 +410,7 @@ public class RegionView extends VerticalLayout implements RouterLayout {
 		relevanceStatusFilter.setItems((EntityRelevanceStatus[]) EntityRelevanceStatus.values());
 		relevanceStatusFilter.setClearButtonVisible(true);
 		relevanceStatusFilter.getStyle().set("width", "145px !important");
-		relevanceStatusFilter.setPlaceholder("Active");
+		relevanceStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.active));
 		relevanceStatusFilter.addValueChangeListener(e -> {
 			criteria.relevanceStatus(e.getValue()); // Set the selected relevance status in the criteria object
 			refreshGridData();
@@ -820,7 +854,7 @@ public class RegionView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Rcode Cannot be left blank.");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.rcodeCannotBeLeftBlank));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -838,7 +872,7 @@ public class RegionView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Region Name Cannot be left blank.");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.regionNameCannotBeLeftBlank));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);

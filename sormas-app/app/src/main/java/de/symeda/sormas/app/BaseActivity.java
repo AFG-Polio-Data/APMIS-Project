@@ -537,10 +537,10 @@ public abstract class BaseActivity extends BaseLocalizedActivity implements Noti
 			userRole.setText(user.getUserRolesString());
 //			String capitalizedUserName =  usingCharacterToUpperCaseMethod(user.getUserName());
 //			userUserName.setText("Username : " + capitalizedUserName.toString());
-			userUserName.setText("Username : " +user.getUserName());
+			userUserName.setText(getString(R.string.label_username) +user.getUserName());
 			if(user.getRegion().getArea() != null){
-				userRegion.setText("Region : " +user.getRegion().getArea());
-				userProvince.setText("Province : " +user.getRegion());
+				userRegion.setText(getString(R.string.label_region) +user.getRegion().getArea());
+				userProvince.setText(getString(R.string.label_province) +user.getRegion());
 
 			}
 
@@ -553,7 +553,7 @@ public abstract class BaseActivity extends BaseLocalizedActivity implements Noti
 
 				System.out.println(" ++++++++++++ "+user.getDistrict().getName());
 
-				userDistrict.setText("District : " +user.getDistrict());
+				userDistrict.setText(getString(R.string.label_district) +user.getDistrict());
 				String communityText = initialCommunities.stream()
 						.map(item -> item.toString())
 						.filter(name -> name != null && !name.trim().isEmpty())
@@ -563,7 +563,7 @@ public abstract class BaseActivity extends BaseLocalizedActivity implements Noti
 //				userClusters.setText(Html.fromHtml("<b>Clusters : </b>" + initialCommunities)).;
 				userFormAccesses.setText(Html.fromHtml("<b>Form Access : </b>" + user.getUserFormAccessString()));
 			} else {
-				userDistrict.setText("District : " +InfrastructureDaoHelper.loadAllDistricts());
+				userDistrict.setText(getString(R.string.label_district) +InfrastructureDaoHelper.loadAllDistricts());
 				userClusters.setVisibility(View.GONE);
 				userFormAccesses.setText(Html.fromHtml("<b>Form Access : </b>" + user.getUserFormAccessString()));
 
@@ -902,9 +902,9 @@ public abstract class BaseActivity extends BaseLocalizedActivity implements Noti
 
 	public void exitApplication() {
 		final AlertDialog.Builder builder = new AlertDialog.Builder(BaseActivity.this);
-		builder.setTitle("Exit");
-		builder.setMessage("Do you want to exit? ");
-		builder.setPositiveButton("Yes. Exit Now!", new DialogInterface.OnClickListener() {
+		builder.setTitle(getString(R.string.action_exit));
+		builder.setMessage(getString(R.string.message_exit_confirm));
+		builder.setPositiveButton(getString(R.string.action_exit_now), new DialogInterface.OnClickListener() {
 			@Override
 			public void onClick(DialogInterface dialogInterface, int i){
 				finishAffinity();
@@ -914,7 +914,7 @@ public abstract class BaseActivity extends BaseLocalizedActivity implements Noti
 			}
 
 		});
-		builder.setNegativeButton("Not now", new DialogInterface.OnClickListener() {
+		builder.setNegativeButton(getString(R.string.action_not_now), new DialogInterface.OnClickListener() {
 			@Override
 			public void onClick(DialogInterface dialogInterface, int i) {
 				dialogInterface.dismiss();

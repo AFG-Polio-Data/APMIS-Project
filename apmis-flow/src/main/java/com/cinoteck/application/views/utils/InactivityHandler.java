@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 ////package com.cinoteck.application.views.utils;
 ////
 ////import com.vaadin.flow.component.dialog.Dialog;
@@ -39,8 +41,8 @@
 ////    public void showInactivityDialog() {
 ////        Dialog inactivityDialog = new Dialog();
 ////        inactivityDialog.add(new Text("You have been inactive for a while."));
-////        Button extendSessionButton = new Button("Continue", e -> inactivityDialog.close());
-////        Button logoutButton = new Button("Logout", e -> {
+////        Button extendSessionButton = new Button(I18nProperties.getCaption(Captions.actionContinue), e -> inactivityDialog.close());
+////        Button logoutButton = new Button(I18nProperties.getCaption(Captions.actionLogout), e -> {
 ////            inactivityDialog.close();
 ////            // Implement logout logic here
 ////        });
@@ -99,7 +101,7 @@
 ////        Dialog inactivityDialog = new Dialog();
 ////        inactivityDialog.add(new Text("You have been inactive for a while."));
 ////        
-////        Button extendSessionButton = new Button("Continue", e -> {
+////        Button extendSessionButton = new Button(I18nProperties.getCaption(Captions.actionContinue), e -> {
 ////        	
 ////        	inactivityDialog.close();
 ////        	
@@ -124,7 +126,7 @@
 ////        	
 ////
 ////        });
-////        Button logoutButton = new Button("Logout", e -> {
+////        Button logoutButton = new Button(I18nProperties.getCaption(Captions.actionLogout), e -> {
 ////            inactivityDialog.close();
 ////            // Implement logout logic here
 ////            VaadinSession.getCurrent().getSession().invalidate();
@@ -187,7 +189,7 @@
 ////        Dialog inactivityDialog = new Dialog();
 ////        inactivityDialog.add(new Text("You have been inactive for a while."));
 ////        
-////        Button extendSessionButton = new Button("Continue", e -> {
+////        Button extendSessionButton = new Button(I18nProperties.getCaption(Captions.actionContinue), e -> {
 ////            inactivityDialog.close();
 ////            // Restart the timer when the session is continued
 ////            UI.getCurrent().getPage().executeJs(
@@ -197,7 +199,7 @@
 ////            );
 ////        });
 ////        
-////        Button logoutButton = new Button("Logout", e -> {
+////        Button logoutButton = new Button(I18nProperties.getCaption(Captions.actionLogout), e -> {
 ////            inactivityDialog.close();
 ////            // Implement logout logic here
 ////            VaadinSession.getCurrent().getSession().invalidate();
@@ -314,7 +316,7 @@
 //		Dialog inactivityDialog = new Dialog();
 //		inactivityDialog.add(new Text("You have been inactive for a while."));
 //
-//		Button extendSessionButton = new Button("Continue", e -> {
+//		Button extendSessionButton = new Button(I18nProperties.getCaption(Captions.actionContinue), e -> {
 //			stopTimer();
 //			
 //			inactivityDialog.close();
@@ -322,7 +324,7 @@
 //			startTimer();
 //		});
 //
-//		Button logoutButton = new Button("Logout", e -> {
+//		Button logoutButton = new Button(I18nProperties.getCaption(Captions.actionLogout), e -> {
 //			inactivityDialog.close();
 //			VaadinSession.getCurrent().getSession().invalidate();
 //			UI.getCurrent().getPage().setLocation("/apmis-flow");

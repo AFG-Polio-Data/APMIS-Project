@@ -55,6 +55,8 @@ import de.symeda.sormas.api.MapperUtil;
 import de.symeda.sormas.api.campaign.form.CampaignFormElement;
 import de.symeda.sormas.api.campaign.form.CampaignFormElementType;
 import de.symeda.sormas.api.campaign.form.CampaignFormMetaDto;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class FormGridComponent extends VerticalLayout {
 
@@ -69,7 +71,7 @@ public class FormGridComponent extends VerticalLayout {
 	ComboBox<Boolean> important = new ComboBox<Boolean>("Important");
 	TextField options = new TextField("Option");
 	TextField expression = new TextField("Expression");
-	Button expressions = new Button("Generate Expression");
+	Button expressions = new Button(I18nProperties.getCaption(Captions.generateExpression));
 	ComboBox<String> dependingOn = new ComboBox<String>("Depending On");
 //	TextField dependingOn = new TextField("Depending On");
 	ComboBox<String> dependingOnValues = new ComboBox<>("Depending On Values");
@@ -98,7 +100,7 @@ public class FormGridComponent extends VerticalLayout {
 	private boolean isNewForm = false;
 //	ObjectMapper objectMapper = new ObjectMapper();
 	Dialog dialog;
-	Button save = new Button("Save");
+	Button save = new Button(I18nProperties.getCaption(Captions.actionSave));
 	
 	
 //	MultiSelectComboBox<String> imageAllowedFormats = new MultiSelectComboBox<>("Image Allowed Formats");
@@ -236,7 +238,7 @@ public class FormGridComponent extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Form Id is not Unique");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.formIdIsNotUnique));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -259,11 +261,11 @@ public class FormGridComponent extends VerticalLayout {
 		Button del = new Button(new Icon(VaadinIcon.DEL_A));
 		del.getStyle().set("background-color", "red!important");
 
-		Button moreFields = new Button("Show More Fields");
+		Button moreFields = new Button(I18nProperties.getCaption(Captions.showMoreFields));
 
 		Icon cancelIcon = new Icon(VaadinIcon.CLOSE_CIRCLE_O);
 		cancelIcon.getStyle().set("color", "red !important");
-		Button cancel = new Button("Cancel", cancelIcon);
+		Button cancel = new Button(I18nProperties.getCaption(Captions.actionCancel), cancelIcon);
 		cancel.getStyle().set("color", "red !important");
 		cancel.getStyle().set("background", "white");
 		cancel.getStyle().set("border", "1px solid red");
@@ -337,7 +339,7 @@ public class FormGridComponent extends VerticalLayout {
 					options.setVisible(true);
 				}
 
-				expressions.setText("Edit Expression");
+				expressions.setText(I18nProperties.getCaption(Captions.editExpression));
 				if (formBeenEdited.getExpression() != null) {
 					expression.setValue(formBeenEdited.getExpression());
 					expression.setVisible(true);
@@ -460,7 +462,7 @@ public class FormGridComponent extends VerticalLayout {
 				    imageCameraOnlyMobile.setValue(formBeenEdited.getImageCameraOnlyMobile());
 				}
 
-				save.setText("Update");
+				save.setText(I18nProperties.getCaption(Captions.update));
 			}
 
 		});
@@ -469,7 +471,7 @@ public class FormGridComponent extends VerticalLayout {
 
 		{
 
-			save.setText("Save");
+			save.setText(I18nProperties.getCaption(Captions.actionSave));
 
 			formLayout.setVisible(true);
 			vr3.setVisible(true);
@@ -505,7 +507,7 @@ public class FormGridComponent extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("No Form Element Selected");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.noFormElementSelected));
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
 
@@ -539,10 +541,10 @@ public class FormGridComponent extends VerticalLayout {
 			errorMessage.setVisible(false);
 			comment.setVisible(false);
 			defaultValues.setVisible(false);
-			expressions.setText("Generate Expression");
+			expressions.setText(I18nProperties.getCaption(Captions.generateExpression));
 
 			clearFields();
-			save.setText("Save");
+			save.setText(I18nProperties.getCaption(Captions.actionSave));
 			grid.setItems(campaignFormMetaDto.getCampaignFormElements());
 		});
 
@@ -667,7 +669,7 @@ public class FormGridComponent extends VerticalLayout {
 					}
 				}
 
-				expressions.setText("Generate Expression");
+				expressions.setText(I18nProperties.getCaption(Captions.generateExpression));
 				if (!expression.getValue().isEmpty()) {
 
 					newForm.setExpression(expression.getValue());
@@ -736,7 +738,7 @@ public class FormGridComponent extends VerticalLayout {
 						notification.close();
 					});
 
-					Paragraph text = new Paragraph("Form Element Id Field cannot be left");
+					Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.formElementIdFieldCannotBeLeft));
 					HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 					layout.setAlignItems(Alignment.CENTER);
 
@@ -859,7 +861,7 @@ public class FormGridComponent extends VerticalLayout {
 						newForm.setStyles(styles.getValue().split(","));
 					}
 
-					expressions.setText("Edit Expression");
+					expressions.setText(I18nProperties.getCaption(Captions.editExpression));
 					if (!expression.getValue().isEmpty()) {
 
 						newForm.setExpression(expression.getValue());
@@ -942,7 +944,7 @@ public class FormGridComponent extends VerticalLayout {
 							notification.close();
 						});
 
-						Paragraph text = new Paragraph("Form Element Id Field cannot be left");
+						Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.formElementIdFieldCannotBeLeft));
 						HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 						layout.setAlignItems(Alignment.CENTER);
 
@@ -962,7 +964,7 @@ public class FormGridComponent extends VerticalLayout {
 						notification.close();
 					});
 
-					Paragraph text = new Paragraph("Select an Form Element to edit Please");
+					Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.selectAnFormElementToEditPlease));
 
 					HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 					layout.setAlignItems(Alignment.CENTER);
@@ -1164,21 +1166,21 @@ public class FormGridComponent extends VerticalLayout {
 			return label;
 		});
 
-		grid.addColumn(CampaignFormElement::getId).setHeader("Id").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::getCaption).setHeader("Caption").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::getType).setHeader("Type").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::getExpression).setHeader("Expression").setSortable(true).setResizable(true);
-		grid.addColumn(styleRenderer).setHeader("Styles").setSortable(true).setResizable(true);
-		grid.addColumn(optionsRenderer).setHeader("Options").setSortable(true).setResizable(true);
-		grid.addColumn(constraintRenderer).setHeader("Constraint").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::getDependingOn).setHeader("Depending On").setSortable(true)
+		grid.addColumn(CampaignFormElement::getId).setHeader(I18nProperties.getCaption(Captions.id)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::getCaption).setHeader(I18nProperties.getCaption(Captions.caption)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::getType).setHeader(I18nProperties.getCaption(Captions.statisticsVisualizationType)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::getExpression).setHeader(I18nProperties.getCaption(Captions.expression)).setSortable(true).setResizable(true);
+		grid.addColumn(styleRenderer).setHeader(I18nProperties.getCaption(Captions.styles)).setSortable(true).setResizable(true);
+		grid.addColumn(optionsRenderer).setHeader(I18nProperties.getCaption(Captions.options)).setSortable(true).setResizable(true);
+		grid.addColumn(constraintRenderer).setHeader(I18nProperties.getCaption(Captions.constraint)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::getDependingOn).setHeader(I18nProperties.getCaption(Captions.dependingOn)).setSortable(true)
 				.setResizable(true);
-		grid.addColumn(dependingOnValuesRenderer).setHeader("Depending On Value").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::isImportant).setHeader("Important").setSortable(true).setResizable(true);
-		grid.addColumn(CampaignFormElement::getErrormessage).setHeader("Error Message").setSortable(true)
+		grid.addColumn(dependingOnValuesRenderer).setHeader(I18nProperties.getCaption(Captions.dependingOnValue)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::isImportant).setHeader(I18nProperties.getCaption(Captions.important)).setSortable(true).setResizable(true);
+		grid.addColumn(CampaignFormElement::getErrormessage).setHeader(I18nProperties.getCaption(Captions.errorMessage)).setSortable(true)
 				.setResizable(true);
-		grid.addColumn(CampaignFormElement::getHint).setHeader("Hint");
-//		grid.addColumn(CampaignFormElement::getComment).setHeader("Comment").setSortable(true)
+		grid.addColumn(CampaignFormElement::getHint).setHeader(I18nProperties.getCaption(Captions.hint));
+//		grid.addColumn(CampaignFormElement::getComment).setHeader(I18nProperties.getCaption(Captions.CaseData_quarantineHomePossibleComment)).setSortable(true)
 //		.setResizable(true);
 
 		List<CampaignFormElement> existingElements = campaignFormMetaDto.getCampaignFormElements();
@@ -1361,12 +1363,12 @@ public class FormGridComponent extends VerticalLayout {
 		expressionEdit.setValue(expressions);
 		expressionEdit.setClassName("expressionEdit");
 
-		Button addExpression = new Button("Add");
-		Button saveExpression = new Button("Save");
-		Button cancelExpression = new Button("Cancel", e -> dialog.close());
+		Button addExpression = new Button(I18nProperties.getCaption(Captions.actionAdd));
+		Button saveExpression = new Button(I18nProperties.getCaption(Captions.actionSave));
+		Button cancelExpression = new Button(I18nProperties.getCaption(Captions.actionCancel), e -> dialog.close());
 
-		H3 inputH3 = new H3("Current input: ");
-		H3 selectionH3 = new H3("Selection: ");
+		H3 inputH3 = new H3(I18nProperties.getCaption(Captions.currentInput));
+		H3 selectionH3 = new H3(I18nProperties.getCaption(Captions.selection));
 
 		expressionLayout.remove(ids, expressionEdit);
 		expressionLayout.add(ids, expressionEdit);
@@ -1400,7 +1402,7 @@ public class FormGridComponent extends VerticalLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("Please select an id to be added");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.pleaseSelectAnIdToBeAdded));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);

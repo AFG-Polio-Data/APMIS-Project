@@ -150,13 +150,13 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 		});
 		anchor.getStyle().set("display", "none");
 		
-		scheduleMessageButton = new Button("Schedule a Message");
+		scheduleMessageButton = new Button(I18nProperties.getCaption(Captions.scheduleAMessage));
 		scheduleMessageButton.setIcon(new Icon(VaadinIcon.ARROW_FORWARD));
 		
-		scheduledMessages = new Button("Scheduled Messages");
+		scheduledMessages = new Button(I18nProperties.getCaption(Captions.scheduledMessages));
 		scheduledMessages.setIcon(new Icon(VaadinIcon.ORIENTATION));
 		
-		scheduleMessageClose = new Button("Scheduled Messages");
+		scheduleMessageClose = new Button(I18nProperties.getCaption(Captions.scheduledMessages));
 		scheduleMessageClose.setIcon(new Icon(VaadinIcon.CLOSE));
 		
 		configureView();
@@ -187,14 +187,14 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 
 		filterLayout = new HorizontalLayout();
 		filterLayout.getStyle().set("margin-top", "10px");
-		hideFilters = new Button("Hide Filters", new Icon(VaadinIcon.SLIDERS));
+		hideFilters = new Button(I18nProperties.getCaption(Captions.hideFilters), new Icon(VaadinIcon.SLIDERS));
 		hideFilters.addClickListener(e -> {
 			if (filterLayout.isVisible() == false) {
 				filterLayout.setVisible(true);
-				hideFilters.setText("Hide Filter");
+				hideFilters.setText(I18nProperties.getCaption(Captions.hideFilter));
 			} else {
 				filterLayout.setVisible(false);
-				hideFilters.setText("Show Filters");
+				hideFilters.setText(I18nProperties.getCaption(Captions.showFilters));
 			}
 		});
 
@@ -387,10 +387,10 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 			updateRowCount();
 		});
 
-		newMessage = new Button("New Message", new Icon(VaadinIcon.PLUS_CIRCLE_O));
+		newMessage = new Button(I18nProperties.getCaption(Captions.newMessage), new Icon(VaadinIcon.PLUS_CIRCLE_O));
 		newMessage.getStyle().set("margin-top", "10px");
 
-		bulkModeButton = new Button("Enter Bulk Edit Mode");
+		bulkModeButton = new Button(I18nProperties.getCaption(Captions.actionEnterBulkEditMode));
 		bulkModeButton.addClickListener(e -> {
 
 		});
@@ -421,7 +421,7 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 					notification.close();
 				});
 
-				Paragraph text = new Paragraph("There is no existing Scheduled Message(s)");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.thereIsNoExistingScheduledMessageS));
 
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
@@ -470,16 +470,16 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 		grid.setSizeFull();
 		grid.setColumnReorderingAllowed(true);
 
-		grid.addColumn(MessageDto::getTitle).setHeader("Message Subject").setSortable(false).setResizable(true);
-		grid.addColumn(MessageDto.MESSAGE_CONTENT).setHeader("Message Content").setSortable(false).setResizable(true);
-		grid.addColumn(this::rolesConfig).setHeader("User Roles").setSortable(false).setResizable(true);
-		grid.addColumn(this::areaConfig).setHeader("Region").setSortable(false).setResizable(true);
-		grid.addColumn(this::regionConfig).setHeader("Province").setSortable(false).setResizable(true);
-		grid.addColumn(this::districtConfig).setHeader("District").setSortable(false).setResizable(true);
-		grid.addColumn(this::communityConfig).setHeader("Cluster").setSortable(false).setResizable(true);
-		grid.addColumn(this::formAccessConfig).setHeader("Form Access").setSortable(false).setResizable(true);
-		grid.addColumn(MessageDto.CREATED_BY).setHeader("Created By").setSortable(false).setResizable(true);
-		grid.addColumn(MessageDto.CHG_DATE).setHeader("Broadcast Date").setSortable(false).setResizable(true);
+		grid.addColumn(MessageDto::getTitle).setHeader(I18nProperties.getCaption(Captions.messageSubject)).setSortable(false).setResizable(true);
+		grid.addColumn(MessageDto.MESSAGE_CONTENT).setHeader(I18nProperties.getCaption(Captions.messageContent)).setSortable(false).setResizable(true);
+		grid.addColumn(this::rolesConfig).setHeader(I18nProperties.getCaption(Captions.User_userRoles)).setSortable(false).setResizable(true);
+		grid.addColumn(this::areaConfig).setHeader(I18nProperties.getCaption(Captions.area)).setSortable(false).setResizable(true);
+		grid.addColumn(this::regionConfig).setHeader(I18nProperties.getCaption(Captions.region)).setSortable(false).setResizable(true);
+		grid.addColumn(this::districtConfig).setHeader(I18nProperties.getCaption(Captions.district)).setSortable(false).setResizable(true);
+		grid.addColumn(this::communityConfig).setHeader(I18nProperties.getCaption(Captions.community)).setSortable(false).setResizable(true);
+		grid.addColumn(this::formAccessConfig).setHeader(I18nProperties.getCaption(Captions.formAccess)).setSortable(false).setResizable(true);
+		grid.addColumn(MessageDto.CREATED_BY).setHeader(I18nProperties.getCaption(Captions.Action_creatorUser)).setSortable(false).setResizable(true);
+		grid.addColumn(MessageDto.CHG_DATE).setHeader(I18nProperties.getCaption(Captions.broadcastDate)).setSortable(false).setResizable(true);
 
 		grid.setVisible(true);
 		grid.setWidthFull();
@@ -499,7 +499,7 @@ public class SentMessageView extends VerticalLayout implements RouterLayout {
 //			return dateFormat.format(timestamp);
 //		});
 		exporter.setAutoAttachExportButtons(false);
-		exporter.setTitle("Export");
+		exporter.setTitle(I18nProperties.getCaption(Captions.export));
 
 		exportFileName = "Message_Export_"
 

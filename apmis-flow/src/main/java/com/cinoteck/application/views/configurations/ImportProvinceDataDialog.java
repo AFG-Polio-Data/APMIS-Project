@@ -335,7 +335,7 @@ private char csvSeparator;
 //			startIntervalCallback();
 //		});
 
-//		Button stopButton = new Button("Stop Interval Callback");
+//		Button stopButton = new Button(I18nProperties.getCaption(Captions.stopIntervalCallback));
 //		stopButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 //		stopButton.addClickListener(e -> stopIntervalCallback());
 

@@ -124,22 +124,22 @@ public class MessageTemplateManager extends VerticalLayout implements RouterLayo
 
 		configureGrid();
 
-		newPreWrittenMessage = new Button("New Message Template");
-		enterBulkEditMode = new Button("Enter Bulk Edit Mode");
+		newPreWrittenMessage = new Button(I18nProperties.getCaption(Captions.newMessageTemplate));
+		enterBulkEditMode = new Button(I18nProperties.getCaption(Captions.actionEnterBulkEditMode));
 		enterBulkEditMode.addClassName("bulkActionButton");
-		enterBulkEditMode.setText("Enter Bulk Edit Mode");
+		enterBulkEditMode.setText(I18nProperties.getCaption(Captions.actionEnterBulkEditMode));
 
 
-		leaveBulkEditMode = new Button("Leave Bulk Edit Mode");
-		leaveBulkEditMode.setText("Leave Bulk Edit Mode");
+		leaveBulkEditMode = new Button(I18nProperties.getCaption(Captions.actionLeaveBulkEditMode));
+		leaveBulkEditMode.setText(I18nProperties.getCaption(Captions.actionLeaveBulkEditMode));
 		leaveBulkEditMode.addClassName("leaveBulkActionButton");
 		leaveBulkEditMode.addClassName("leaveBulkActionButton");
 		leaveBulkEditMode.setVisible(false);
 
 
-		archive = new Button("Archive");
+		archive = new Button(I18nProperties.getCaption(Captions.archive));
 		archive.setVisible(false);
-		dearchive = new Button("Dearchive");
+		dearchive = new Button(I18nProperties.getCaption(Captions.dearchive));
 		dearchive.setVisible(false);
 
 		search = new TextField("Search");
@@ -152,13 +152,13 @@ public class MessageTemplateManager extends VerticalLayout implements RouterLayo
 		messageCategory.setClearButtonVisible(true);
 
 		startDatePicker = new DatePicker();
-		startDatePicker.setLabel("From Date");
-		startDatePicker.setPlaceholder("Start Date");
+		startDatePicker.setLabel(I18nProperties.getCaption(Captions.fromDate));
+		startDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_startDate));
 		startDatePicker.setClearButtonVisible(true);
 
 		endDatePicker = new DatePicker();
-		endDatePicker.setLabel("To Date");
-		endDatePicker.setPlaceholder("End Date");
+		endDatePicker.setLabel(I18nProperties.getCaption(Captions.toDate));
+		endDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_endDate));
 		endDatePicker.setClearButtonVisible(true);
 		
 		archiveFilter = new ComboBox<>("Archive Status");
@@ -334,9 +334,9 @@ public class MessageTemplateManager extends VerticalLayout implements RouterLayo
 			notification.setPosition(Notification.Position.MIDDLE);
 			notification.open();
 		} else {
-			confirmDialog.setHeader("Archive Message Template");
+			confirmDialog.setHeader(I18nProperties.getCaption(Captions.archiveMessageTemplate));
 
-			confirmDialog.setText("You are about to Archive " + grid.getSelectedItems().size() + " Message Template");
+			confirmDialog.setText(I18nProperties.getCaption(Captions.youAreAboutToArchive) + grid.getSelectedItems().size() + " Message Template");
 			confirmDialog.setCloseOnEsc(false);
 			confirmDialog.setCancelable(true);
 			confirmDialog.addCancelListener(e -> confirmDialog.close());
@@ -360,9 +360,9 @@ public class MessageTemplateManager extends VerticalLayout implements RouterLayo
 			notification.setPosition(Notification.Position.MIDDLE);
 			notification.open();
 		} else {
-			confirmDialog.setHeader("Darchive Message Template");
+			confirmDialog.setHeader(I18nProperties.getCaption(Captions.darchiveMessageTemplate));
 
-			confirmDialog.setText("You are about to Dearchive " + grid.getSelectedItems().size() + " Message Template");
+			confirmDialog.setText(I18nProperties.getCaption(Captions.youAreAboutToDearchive) + grid.getSelectedItems().size() + " Message Template");
 			confirmDialog.setCloseOnEsc(false);
 			confirmDialog.setCancelable(true);
 			confirmDialog.addCancelListener(e -> confirmDialog.close());
@@ -447,16 +447,16 @@ public class MessageTemplateManager extends VerticalLayout implements RouterLayo
 			return checkbox;
 		});
 
-		grid.addColumn(archiveRenderer).setHeader("Archive Status").setResizable(true)
+		grid.addColumn(archiveRenderer).setHeader(I18nProperties.getCaption(Captions.archiveStatus)).setResizable(true)
 		.setClassNameGenerator(item -> "archiveColumn-style");
-		grid.addColumn(MessageTemplateDto::getTitle).setHeader("Subject").setResizable(true);
-		grid.addColumn(MessageTemplateDto.MESSAGE_CONTENT).setHeader("Message Content").setSortable(true)
+		grid.addColumn(MessageTemplateDto::getTitle).setHeader(I18nProperties.getCaption(Captions.subject)).setResizable(true);
+		grid.addColumn(MessageTemplateDto.MESSAGE_CONTENT).setHeader(I18nProperties.getCaption(Captions.messageContent)).setSortable(true)
 				.setResizable(true);
-		grid.addColumn(MessageTemplateDto.MESSAGE_CATEGORY).setHeader("Message category").setSortable(true)
+		grid.addColumn(MessageTemplateDto.MESSAGE_CATEGORY).setHeader(I18nProperties.getCaption(Captions.messageCategory)).setSortable(true)
 				.setResizable(true);		
-		grid.addColumn(creationDateRenderer).setHeader("Creatipon Date").setSortable(true).setResizable(true);
-		grid.addColumn(changeDateRenderer).setHeader("Change Date").setSortable(true).setResizable(true);
-		grid.addColumn(MessageTemplateDto.CREATED_BY).setHeader("Created By").setSortable(true).setResizable(true);
+		grid.addColumn(creationDateRenderer).setHeader(I18nProperties.getCaption(Captions.creatiponDate)).setSortable(true).setResizable(true);
+		grid.addColumn(changeDateRenderer).setHeader(I18nProperties.getCaption(Captions.changeDate)).setSortable(true).setResizable(true);
+		grid.addColumn(MessageTemplateDto.CREATED_BY).setHeader(I18nProperties.getCaption(Captions.Action_creatorUser)).setSortable(true).setResizable(true);
 
 		grid.setVisible(true);
 		grid.setWidthFull();

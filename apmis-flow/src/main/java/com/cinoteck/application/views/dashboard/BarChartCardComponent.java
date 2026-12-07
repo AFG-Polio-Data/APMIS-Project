@@ -92,7 +92,7 @@ setSizeFull();
 
 		
 //		 RadioButtonGroup<String> chartOptions = new RadioButtonGroup<>();
-//	        chartOptions.setLabel("Select a chart type");
+//	        chartOptions.setLabel(I18nProperties.getCaption(Captions.selectAChartType));
 //	        chartOptions.setItems("Column", "Bar", "Pie", "Line");
 //	        chartOptions.setValue("Column");
 //

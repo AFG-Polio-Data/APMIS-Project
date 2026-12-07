@@ -643,4 +643,35 @@
     <string name="caption_facility_type_group">Facility category</string>
     <string name="caption_facility_type">Facility type</string>
     <string name="value_vaccine_date_unknown">Vaccination Date N/A</string>
+    <string name="action_reinitialize_app">Erase Data and Restore App</string>
+    <string name="value_vaccine_name_unknown">Unknown Vaccine Name</string>
+    <string name="value_vaccine_manufacturer_unknown">Unknown Vaccine Manufacturer</string>
+
+    <string name="action_exit">Exit</string>
+    <string name="action_exit_now">Yes. Exit Now!</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_select_country">Select Country</string>
+    <string name="label_app_version">"APMIS APP Version: "</string>
+    <string name="label_district">"District : "</string>
+    <string name="label_province">"Province : "</string>
+    <string name="label_region">"Region : "</string>
+    <string name="label_release_date">"Release Date: "</string>
+    <string name="label_rows">"Rows: "</string>
+    <string name="label_server_version">APMIS Server Version: </string>
+    <string name="label_username">"Username : "</string>
+    <string name="message_delete_confirm">Are you sure you want to delete this item?</string>
+    <string name="message_exit_confirm">"Do you want to exit? "</string>
+    <string name="message_image_rejected">Image Rejected</string>
+    <string name="message_no_network">No network connection available. Please check your internet connection and try again.</string>
+    <string name="message_restoring_device_data">Restoring device data ...</string>
+    <string name="message_synchronizing_logs">Synchronizing APMIS error logs with server. This may take a while, please wait...</string>
+    <string name="message_tap_to_capture">Tap + to capture an image</string>
+    <string name="message_verifying_network">Verifying network connectivity...</string>
+    <string name="status_checking_connection">Checking Connection</string>
+    <string name="status_connection_error">Connection Error</string>
+    <string name="status_reinitializing_app">Reinitializing App</string>
+    <string name="status_restore_successful">Restore Successful</string>
+    <string name="status_restoring_database">Restoring Database</string>
+    <string name="status_sync_completed">Sync Completed</string>
+    <string name="label_mobile_number_for">Mobile number for %1$s must be between %2$s and %3$s digits without the country code</string>
 </resources>

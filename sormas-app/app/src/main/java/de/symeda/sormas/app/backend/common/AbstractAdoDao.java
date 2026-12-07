@@ -588,13 +588,10 @@ public abstract class AbstractAdoDao<ADO extends AbstractDomainObject> {
 		if (source.getId() != null) {
 			throw new IllegalArgumentException("Merged source is not allowed to have an id");
 		}
-		System.out.println("Getting the entity namer of the source with a pron[blem : " + source.getUuid());
 
 		ADO current = queryUuid(source.getUuid());
 		ADO snapshot = querySnapshotByUuid(source.getUuid());
 		String sourceEntityString = source.toString();
-
-		System.out.println("Getting the entity namer of the source with a pron[blem : " + source.toString() + " hh" + source.getUuid());
 
 		if (StringUtils.isEmpty(sourceEntityString)) {
 			sourceEntityString = source.getEntityName();

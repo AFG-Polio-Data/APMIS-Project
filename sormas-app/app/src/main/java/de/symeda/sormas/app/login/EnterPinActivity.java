@@ -370,8 +370,8 @@ try {
 		}
 
 		reInitializeprogressDialog = new ProgressDialog(this);
-		reInitializeprogressDialog.setTitle("Checking Connection");
-		reInitializeprogressDialog.setMessage("Verifying network connectivity...");
+		reInitializeprogressDialog.setTitle(getString(R.string.status_checking_connection));
+		reInitializeprogressDialog.setMessage(getString(R.string.message_verifying_network));
 		reInitializeprogressDialog.setCancelable(false);
 		reInitializeprogressDialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
 
@@ -389,8 +389,8 @@ try {
 				runOnUiThread(() -> {
 
 					System.out.println("Syncronizing data ");
-					reInitializeprogressDialog.setTitle("Reinitializing App");
-					reInitializeprogressDialog.setMessage("Synchronizing APMIS error logs with server. This may take a while, please wait...");
+					reInitializeprogressDialog.setTitle(getString(R.string.status_reinitializing_app));
+					reInitializeprogressDialog.setMessage(getString(R.string.message_synchronizing_logs));
 				});
 
 				// Start synchronization
@@ -415,20 +415,20 @@ try {
 
 
 							if (!isFinishing() && !isDestroyed() && reInitializeprogressDialog != null && reInitializeprogressDialog.isShowing()) {
-								reInitializeprogressDialog.setTitle("Sync Completed");
+								reInitializeprogressDialog.setTitle(getString(R.string.status_sync_completed));
 								reInitializeprogressDialog.setMessage("✓ Device information and error logs synchronized successfully!");
 
 								// Wait 7 seconds before proceeding to database clearing
 								new android.os.Handler().postDelayed(() -> {
 									if (!isFinishing() && !isDestroyed() && reInitializeprogressDialog != null) {
 										// Update dialog for database clearing phase
-										reInitializeprogressDialog.setTitle("Restoring Database");
-										reInitializeprogressDialog.setMessage("Restoring device data ...");
+										reInitializeprogressDialog.setTitle(getString(R.string.status_restoring_database));
+										reInitializeprogressDialog.setMessage(getString(R.string.message_restoring_device_data));
 
 										// Wait another 7 seconds before actually clearing
 										new android.os.Handler().postDelayed(() -> {
 											if (!isFinishing() && !isDestroyed() && reInitializeprogressDialog != null) {
-												reInitializeprogressDialog.setTitle("Restore Successful");
+												reInitializeprogressDialog.setTitle(getString(R.string.status_restore_successful));
 												reInitializeprogressDialog.setMessage("✓ App restored successfully! Restarting APMIS...");
 
 												// Final delay before restart
@@ -487,19 +487,19 @@ try {
 
 	private void showConnectionErrorWithRetry() {
 		AlertDialog.Builder builder = new AlertDialog.Builder(this);
-		builder.setTitle("Connection Error");
-		builder.setMessage("No network connection available. Please check your internet connection and try again.");
+		builder.setTitle(getString(R.string.status_connection_error));
+		builder.setMessage(getString(R.string.message_no_network));
 		builder.setCancelable(false);
 
 		// Try Again button
-		builder.setPositiveButton("Try Again", (dialog, which) -> {
+		builder.setPositiveButton(getString(R.string.action_try_again), (dialog, which) -> {
 			dialog.dismiss();
 			// Retry the reinitialization process
 			showReinitializeLoadingDialog();
 		});
 
 		// Cancel button
-		builder.setNegativeButton("Cancel", (dialog, which) -> {
+		builder.setNegativeButton(getString(R.string.action_cancel), (dialog, which) -> {
 			dialog.dismiss();
 			NotificationHelper.showNotification(binding, NotificationType.INFO,
 					"Reinitialization cancelled. You can try again later.");

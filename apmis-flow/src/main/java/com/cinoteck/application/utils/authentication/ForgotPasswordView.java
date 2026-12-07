@@ -12,6 +12,8 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 
 import de.symeda.sormas.api.FacadeProvider;
 import de.symeda.sormas.api.user.UserDto;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 @Route("sendEmail")
 @PageTitle("APMIS-Reset Password")
@@ -23,14 +25,14 @@ public class ForgotPasswordView extends VerticalLayout {
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
         
-        H2 title = new H2("Reset Password");
+        H2 title = new H2(I18nProperties.getCaption(Captions.resetPassword));
         title.getStyle().set("margin-bottom", "20px");
         
         TextField userEmail = new TextField("Email Address");
         userEmail.setWidth("400px");
-        userEmail.setPlaceholder("Enter your email address");
+        userEmail.setPlaceholder(I18nProperties.getCaption(Captions.enterYourEmailAddress));
         
-        Button searchEmail = new Button("Send Reset Link");
+        Button searchEmail = new Button(I18nProperties.getCaption(Captions.sendResetLink));
         searchEmail.setWidth("400px");
         
         searchEmail.addClickListener(e -> {

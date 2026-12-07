@@ -153,13 +153,13 @@ public abstract class AdoDtoHelper<ADO extends AbstractDomainObject, DTO extends
 	public int handlePulledList(AbstractAdoDao<ADO> dao, List<DTO> result) throws DaoException {
 		preparePulledResult(result);
 		dao.callBatchTasks((Callable<Void>) () -> {
-//            boolean empty = dao.countOf() == 0;
+			int processed = 0;
 			for (DTO dto : result) {
 				handlePulledDto(dao, dto);
-				// TODO #704
-//                        if (entity != null && markAsRead) {
-//                            dao.markAsRead(entity);
-//                        }
+				processed++;
+				if (processed % 500 == 0) {
+					Log.d(dao.getTableName(), "Pulled " + processed + "/" + result.size());
+				}
 			}
 			return null;
 		});

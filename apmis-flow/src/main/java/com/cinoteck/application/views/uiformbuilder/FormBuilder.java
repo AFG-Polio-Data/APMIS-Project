@@ -33,6 +33,8 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
 import de.symeda.sormas.api.campaign.form.CampaignFormElementType;
+import de.symeda.sormas.api.i18n.Captions;
+import de.symeda.sormas.api.i18n.I18nProperties;
 
 public class FormBuilder extends FormLayout {
 
@@ -60,9 +62,9 @@ public class FormBuilder extends FormLayout {
 
 	TextField errorMessage = new TextField("ErrorMessage");
 
-	Button generateJson = new Button("Generate Json");
+	Button generateJson = new Button(I18nProperties.getCaption(Captions.generateJson));
 
-	Button clearTextArea = new Button("Clear Generated Json");
+	Button clearTextArea = new Button(I18nProperties.getCaption(Captions.clearGeneratedJson));
 
 	TextArea jsonContainer = new TextArea("Generated Json");
 
@@ -307,7 +309,7 @@ public class FormBuilder extends FormLayout {
 				notification.close();
 			});
 
-			Paragraph text = new Paragraph("Please enter data");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.pleaseEnterData));
 
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);

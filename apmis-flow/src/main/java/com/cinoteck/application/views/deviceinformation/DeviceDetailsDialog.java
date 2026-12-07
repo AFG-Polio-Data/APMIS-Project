@@ -88,7 +88,7 @@ public class DeviceDetailsDialog extends Dialog {
     }
 //    
 //    private void createHeader() {
-//        H3 title = new H3("Device Details");
+//        H3 title = new H3(I18nProperties.getCaption(Captions.deviceDetails));
 //        title.getStyle().set("margin", "0");
 //        title.getStyle().set("color", "#2d5a3d");
 //        
@@ -116,11 +116,11 @@ public class DeviceDetailsDialog extends Dialog {
 //    }
     
     private Component createHeader() {
-        H3 title = new H3("Device Details");
+        H3 title = new H3(I18nProperties.getCaption(Captions.deviceDetails));
         title.getStyle().set("margin", "0");
         title.getStyle().set("color", "#2d5a3d");
 
-        Span subtitle = new Span("This page contains all the information of this mobile device.");
+        Span subtitle = new Span(I18nProperties.getCaption(Captions.thisPageContainsAllTheInformationOfThisMobileDevice));
         subtitle.getStyle().set("color", "#666");
         subtitle.getStyle().set("font-size", "14px");
 
@@ -209,7 +209,7 @@ public class DeviceDetailsDialog extends Dialog {
 
 
         
-        H4 title = new H4("Device Overview");
+        H4 title = new H4(I18nProperties.getCaption(Captions.deviceOverview));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -232,7 +232,7 @@ public class DeviceDetailsDialog extends Dialog {
         deviceName.getStyle().set("font-weight", "bold");
         deviceName.getStyle().set("font-size", "16px");
         
-        Span modelInfo = new Span("Model: " +  deviceManagerDto.getDeviceModel());
+        Span modelInfo = new Span(I18nProperties.getCaption(Captions.model) +  deviceManagerDto.getDeviceModel());
         modelInfo.getStyle().set("color", "#666");
         modelInfo.getStyle().set("font-size", "14px");
         
@@ -271,7 +271,7 @@ public class DeviceDetailsDialog extends Dialog {
         section.getStyle().set("gap", "0%");
 
         
-        H4 title = new H4("Storage Information");
+        H4 title = new H4(I18nProperties.getCaption(Captions.storageInformation));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -287,7 +287,7 @@ public class DeviceDetailsDialog extends Dialog {
         VerticalLayout internalStorageLayout = new VerticalLayout();
 
         // Internal Storage
-        H3 iNtitleSpan = new H3("Internal Storage");
+        H3 iNtitleSpan = new H3(I18nProperties.getCaption(Captions.internalStorage));
         iNtitleSpan.getStyle().set("font-size", "12px");
         iNtitleSpan.getStyle().set("color", "#666");
         
@@ -329,7 +329,7 @@ public class DeviceDetailsDialog extends Dialog {
         // External Storage
         VerticalLayout externalStorageLayout = new VerticalLayout();
 
-        H3 eStitleSpan = new H3("External Storage");
+        H3 eStitleSpan = new H3(I18nProperties.getCaption(Captions.externalStorage));
         eStitleSpan.getStyle().set("font-size", "12px");
         eStitleSpan.getStyle().set("color", "#666");
         
@@ -380,7 +380,7 @@ public class DeviceDetailsDialog extends Dialog {
      // CPU Usage 
         VerticalLayout cpuUsageLayout = new VerticalLayout();
 
-        H3 cputitleSpan = new H3("CPU Usage");
+        H3 cputitleSpan = new H3(I18nProperties.getCaption(Captions.cpuUsage));
         cputitleSpan.getStyle().set("font-size", "12px");
         cputitleSpan.getStyle().set("color", "#666");
         
@@ -391,7 +391,7 @@ public class DeviceDetailsDialog extends Dialog {
       
       VerticalLayout ramStorageLayout = new VerticalLayout();
 
-      H3 ramtitleSpan = new H3("RAM Storage");
+      H3 ramtitleSpan = new H3(I18nProperties.getCaption(Captions.ramStorage));
         ramtitleSpan.getStyle().set("font-size", "12px");
         ramtitleSpan.getStyle().set("color", "#666");
         
@@ -495,7 +495,7 @@ public class DeviceDetailsDialog extends Dialog {
         section.getStyle().set("height", "30%");
 
         
-        H4 title = new H4("Network Information");
+        H4 title = new H4(I18nProperties.getCaption(Captions.networkInformation));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -529,7 +529,7 @@ public class DeviceDetailsDialog extends Dialog {
 
 
         
-        H4 title = new H4("Battery Information");
+        H4 title = new H4(I18nProperties.getCaption(Captions.batteryInformation));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -554,14 +554,14 @@ public class DeviceDetailsDialog extends Dialog {
         chargingIcon.setColor("#FF9800");
         
  
-        Span chargingText = new Span("Not Charging");
+        Span chargingText = new Span(I18nProperties.getCaption(Captions.notCharging));
          chargingText.getStyle().set("font-weight", "500");
         
         HorizontalLayout chargingStatusTextLayout = new HorizontalLayout();
         chargingStatus.setAlignItems(FlexComponent.Alignment.CENTER);
         chargingStatus.setWidthFull();
         
-        Span chargingStatusText = new Span("Charging Status");
+        Span chargingStatusText = new Span(I18nProperties.getCaption(Captions.chargingStatus));
         chargingStatusText.getStyle().set("color", "#666");
         
         chargingStatus.add(chargingIcon, chargingText );
@@ -588,7 +588,7 @@ public class DeviceDetailsDialog extends Dialog {
 
 
         
-        H4 title = new H4("System Information");
+        H4 title = new H4(I18nProperties.getCaption(Captions.systemInformation));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -616,7 +616,7 @@ public class DeviceDetailsDialog extends Dialog {
 
 
         
-        H4 title = new H4("System Information");
+        H4 title = new H4(I18nProperties.getCaption(Captions.systemInformation));
         title.getStyle().set("color", "#2d5a3d");
         title.getStyle().set("margin-top", "0");
         title.getStyle().set("font-size", "13px !important");
@@ -654,14 +654,14 @@ public class DeviceDetailsDialog extends Dialog {
         footer.getStyle().set("padding", "0px !important");
 //        footer.setPadding(true);
 
-        Button closeBtn = new Button("Close");
+        Button closeBtn = new Button(I18nProperties.getCaption(Captions.actionClose));
         closeBtn.addThemeVariants(ButtonVariant.LUMO_ERROR);
         closeBtn.addClickListener(e -> close());
 
         HorizontalLayout actionButtons = new HorizontalLayout();
         actionButtons.setSpacing(true);
 
-        Button viewDeviceLogs = new Button("Error Logs", new Icon(VaadinIcon.REFRESH));
+        Button viewDeviceLogs = new Button(I18nProperties.getCaption(Captions.errorLogs), new Icon(VaadinIcon.REFRESH));
         viewDeviceLogs.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         viewDeviceLogs.addClickListener(e -> {
@@ -674,7 +674,7 @@ public class DeviceDetailsDialog extends Dialog {
                 errorGrid = configureLogsGrid(deviceManagerDto);
                 errorLogDialog.add(errorGrid);
 
-                Button closeButton = new Button("Close", ev -> errorLogDialog.close());
+                Button closeButton = new Button(I18nProperties.getCaption(Captions.actionClose), ev -> errorLogDialog.close());
                 closeButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
                 errorLogDialog.getFooter().add(closeButton);
             } else {
@@ -753,7 +753,7 @@ public class DeviceDetailsDialog extends Dialog {
 			            errorLogDialog.add(content);
 			            
 			            // Footer with close button
-			            Button closeButton = new Button("Close", eventx -> errorLogDialog.close());
+			            Button closeButton = new Button(I18nProperties.getCaption(Captions.actionClose), eventx -> errorLogDialog.close());
 			            closeButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 			            errorLogDialog.getFooter().add(closeButton);
 			            

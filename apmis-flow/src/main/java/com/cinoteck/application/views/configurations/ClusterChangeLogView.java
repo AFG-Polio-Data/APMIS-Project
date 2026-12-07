@@ -264,7 +264,7 @@ public class ClusterChangeLogView extends VerticalLayout {
 
         relevanceStatusFilter.setItems(EntityRelevanceStatus.values());
         relevanceStatusFilter.getStyle().set("width", "145px !important");
-        relevanceStatusFilter.setPlaceholder("Active");
+        relevanceStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.active));
 
         relevanceStatusFilter.setItemLabelGenerator(status -> {
             if (status == EntityRelevanceStatus.ARCHIVED) {
@@ -279,7 +279,7 @@ public class ClusterChangeLogView extends VerticalLayout {
 
         floatingStatusFilter.setItems(ClusterFloatStatus.values());
         floatingStatusFilter.getStyle().set("width", "145px !important");
-        floatingStatusFilter.setPlaceholder("Normal");
+        floatingStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.dashboardNormal));
 
         floatingStatusFilter.setItemLabelGenerator(status -> {
             if (status == ClusterFloatStatus.NORMAL) {
@@ -429,7 +429,7 @@ public class ClusterChangeLogView extends VerticalLayout {
                 // Create GridExporter instance
                 GridExporter<CommunityHistoryExtractDto> exporter = GridExporter.createFor(grid);
                 exporter.setAutoAttachExportButtons(false);
-                exporter.setTitle("Cluster Change Log");
+                exporter.setTitle(I18nProperties.getCaption(Captions.clusterChangeLog));
                 exporter.setCsvExportEnabled(true);
        
                 // Set export value providers for all columns
@@ -668,7 +668,7 @@ public class ClusterChangeLogView extends VerticalLayout {
 
          exporter = GridExporter.createFor(grid);
          exporter.setAutoAttachExportButtons(false);
-         exporter.setTitle("Cluster Change Log");
+         exporter.setTitle(I18nProperties.getCaption(Captions.clusterChangeLog));
          exporter.setCsvExportEnabled(true);
          
          // Set export value providers for all columns

@@ -286,7 +286,7 @@ public class DeviceInformationView extends VerticalLayout {
 		countRowItems = new Paragraph();
 		countRowItems.setId("rowCount");
 		if (dataProvider != null) {
-			countRowItems.setText("Rows: " + fetchDevicesInfoData().size());
+			countRowItems.setText(I18nProperties.getCaption(Captions.rows3) + fetchDevicesInfoData().size());
 
 		}
 
@@ -365,7 +365,7 @@ public class DeviceInformationView extends VerticalLayout {
 
 	private void updateRowCount() {
 		if (dataView != null) {
-			countRowItems.setText("Rows: " + dataView.getItemCount());
+			countRowItems.setText(I18nProperties.getCaption(Captions.rows3) + dataView.getItemCount());
 		}
 	}
 

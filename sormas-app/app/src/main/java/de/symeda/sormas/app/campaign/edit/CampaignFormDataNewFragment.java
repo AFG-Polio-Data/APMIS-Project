@@ -131,6 +131,9 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
     private TextView helperText;
     private String country = "Afghanistan";
     private final Map<String, CountryDetails> mapvalue = new HashMap<>();
+
+    List<String> reportCategories = List.of("DISTRICT_READINESS", "TF_REPORT", "EVENING_REVIEW", "MICROPLAN");
+
     List<String> preCampaignsCategories = List.of("FLW", "MODALITY_PRE", "TRAINING", "MONITORING");
     List<String> intraCampaignsCategories = List.of("ICM", "ADMIN", "EAG-ICM", "EAG-ADMIN");
     List<String> postCampaignsCategories = List.of("PCA", "FMS", "LQAS", "EAG-PCA", "EAG-FMS", "EAG-LQAS", "MODALITY_POST", "VALIDATION");
@@ -417,6 +420,8 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
+                                    }else if (reportCategories.contains(campaignFormMeta.getFormCategory())) {
+                                        minDate = campaign.getStartDate();
                                     }
                                     maxDate = expiryDate;
 
@@ -608,10 +613,12 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
 
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
+                                    }else if (reportCategories.contains(campaignFormMeta.getFormCategory())) {
+                                        minDate = campaign.getStartDate();
                                     }
                                     maxDate = expiryDate;
                                     if (minDate != null) {
@@ -779,7 +786,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
 
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())  || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -948,7 +955,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
 
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())  || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1116,7 +1123,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
 
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())  || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1282,7 +1289,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
 
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())  || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1451,7 +1458,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     Date maxDate = null;
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1620,7 +1627,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     Date maxDate = null;
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())  || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1790,7 +1797,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     Date maxDate = null;
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -1960,7 +1967,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     Date maxDate = null;
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory()) ) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -2130,7 +2137,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     Date maxDate = null;
                                     if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPreCampStartDate();
-                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                    }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getStartDate();
                                     }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                         minDate = campaign.getPostCampStartDate();
@@ -2327,7 +2334,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                             addMapValue();
     //                        // Create a label (caption)
                             countryLabel = new TextView(requireContext());
-                            countryLabel.setText("Select Country");
+                            countryLabel.setText(getString(R.string.action_select_country));
                             countryLabel.setTextSize(16);
                             countryLabel.setTextColor(ContextCompat.getColor(requireContext(), android.R.color.black));
                             countryLabel.setPadding(24, 16, 24, 16);  // Add some padding for spacing
@@ -2357,8 +2364,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                             dynamicField = CampaignFormDataFragmentUtils.createControlPhoneField(campaignFormElement, requireContext(), CampaignFormDataFragmentUtils.getUserTranslations(campaignFormMeta), userHints,true, campaignFormElement.isImportant());
 
                             helperText = new TextView(requireContext());
-                            helperText.setText("Mobile number for " + country
-                                    + " must be between " + min + " and " + max + " digits without the country code");
+                            helperText.setText(getString(R.string.label_mobile_number_for, country, min, max));
                             helperText.setTextSize(10);
                             helperText.setTextColor(ContextCompat.getColor(requireContext(), android.R.color.black));
                             dynamicLayout.addView(helperText, new LinearLayout.LayoutParams(
@@ -2372,9 +2378,8 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                     dynamicField.setValue("");
                                     dynamicField.setValue(countryCode);  // Update the EditText with the country code
                                     currentCountryCode = countryCode;
-                                    helperText.setText("Mobile number for " + selectedCountry
-                                            + " must be between " + mapvalue.get(selectedCountry).getMinLength() + " and " +
-                                            mapvalue.get(selectedCountry).getMaxLength() + " digits without the country code");
+                                    helperText.setText(getString(R.string.label_mobile_number_for, selectedCountry,
+                                            mapvalue.get(selectedCountry).getMinLength(), mapvalue.get(selectedCountry).getMaxLength()));
                                 }
 
                                 @Override
@@ -2399,7 +2404,7 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                                 Date maxDate = null;
                                 if (preCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                     minDate = campaign.getPreCampStartDate();
-                                }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
+                                }else if (intraCampaignsCategories.contains(campaignFormMeta.getFormCategory()) || reportCategories.contains(campaignFormMeta.getFormCategory())) {
                                     minDate = campaign.getStartDate();
                                 }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                                     minDate = campaign.getPostCampStartDate();
@@ -3124,6 +3129,8 @@ public class CampaignFormDataNewFragment extends BaseEditFragment<FragmentCampai
                     minDate = campaign.getStartDate();
                 }else if (postCampaignsCategories.contains(campaignFormMeta.getFormCategory())) {
                     minDate = campaign.getPostCampStartDate();
+                }else if (reportCategories.contains(campaignFormMeta.getFormCategory())) {
+                    minDate = campaign.getStartDate();
                 }
                 maxDate = expiryDate;
 

@@ -191,7 +191,7 @@ public class UserForm extends FormLayout {
 
 	@SuppressWarnings("unchecked")
 	public void configureFields(UserDto user) {
-		JurisdictionLevel currentJurisdiction = UserRole.getJurisdictionLevel(userProvider.getUser().getUserRoles());
+		
 
 		
 
@@ -218,7 +218,7 @@ public class UserForm extends FormLayout {
 				.bind(userx -> userx.getUserName(), (userx, userOrganisation) -> userx.setUserName(userOrganisation));
 
 		this.setColspan(activeCheck, 2);
-		activeCheck.setLabel("Active ?");
+		activeCheck.setLabel(I18nProperties.getCaption(Captions.active3));
 		activeCheck.setValue(active);
 
 		this.binder.forField(this.activeCheck).bind(userx -> userx.isActive(),
@@ -247,12 +247,28 @@ public class UserForm extends FormLayout {
 
 		this.binder.forField(this.district).bind(userx -> userx.getDistrict(),
 				(userx, userOrganisation) -> userx.setDistrict(userOrganisation));
+		
+		
 
-		this.binder.forField(this.districtMulti);
-		binder.bind(districtMulti, userx -> userx.getDistricts(),
-				(userx, userOrganisation) -> userx.setDistricts(userOrganisation));
+		this.binder.forField(this.districtMulti).bind( userx -> ((UserDto) userx).getDistricts(),
+				(userx, userOrganisation) -> ((UserDto) userx).setDistricts((Set<DistrictReferenceDto>) userOrganisation));
 
 		districtMulti.setVisible(false);
+		
+		
+		districtMulti.addValueChangeListener(event -> {
+		    @SuppressWarnings("unchecked")
+		    Set<DistrictReferenceDto> selected =
+		            (Set<DistrictReferenceDto>) event.getValue();
+
+		    if (selected != null && !selected.isEmpty()) {
+		        user.setDistricts(new HashSet<>(selected));
+		    } else {
+		        user.setDistricts(new HashSet<>());
+		    }
+		});
+		
+		
 
 		this.binder.forField(this.clusterNo);
 		binder.bind(clusterNo, userx -> userx.getCommunity(),
@@ -382,7 +398,7 @@ public class UserForm extends FormLayout {
 							closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 							closeButton.getElement().setAttribute("aria-label", "Close");
 							closeButton.addClickListener(event -> notification.close());
-							Paragraph text = new Paragraph("District cannot be empty, please contact support");
+							Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.districtCannotBeEmptyPleaseContactSupport));
 							HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 							layout.setAlignItems(Alignment.CENTER);
 							notification.add(layout);
@@ -612,7 +628,7 @@ public class UserForm extends FormLayout {
 	}
 
 	public void updatePasswordDialog() {
-		_dialog.setHeader("Update Password");
+		_dialog.setHeader(I18nProperties.getCaption(Captions.updatePassword));
 		_dialog.setCloseOnEsc(false);
 		_dialog.setCancelable(true);
 		_dialog.addCancelListener(e -> _dialog.close());
@@ -633,7 +649,7 @@ public class UserForm extends FormLayout {
 		newUserPop.setClassName("passwordsDialog");
 		VerticalLayout infoLayout = new VerticalLayout();
 
-		Paragraph infoText = new Paragraph("Please , copy this password, it is shown only once.");
+		Paragraph infoText = new Paragraph(I18nProperties.getCaption(Captions.pleaseCopyThisPasswordItIsShownOnlyOnce));
 		newUserPop.setHeaderTitle("Password Updated");
 
 		H3 username = new H3(I18nProperties.getCaption(Captions.Login_username) + " : " + userName);
@@ -731,6 +747,11 @@ public class UserForm extends FormLayout {
 
 	public void validateAndSaveEdit(UserDto originalUser, String preceedingUsername) {
 		List<FormAccess> formAccesses = new ArrayList<>(binder.getBean().getFormAccess());
+		
+		System.out.println("originalUseroriginalUseroriginalUser " + originalUser.getDistricts());
+		
+		System.out.println("originalUseroriginalUseroriginalUse22222222222r " + originalUser.getDistrict());
+
 
 		if (formAccesses.size() == 0 || formAccesses.size() < 1) {
 			Notification notification = new Notification();
@@ -742,7 +763,7 @@ public class UserForm extends FormLayout {
 			closeButton.addClickListener(eventx -> {
 				notification.close();
 			});
-			Paragraph text = new Paragraph("Error : Form Access is Required, Please Fill Out a FormAccess to proceed.");
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorFormAccessIsRequiredPleaseFillOutAFormaccessToProceed));
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
 			notification.add(layout);
@@ -773,7 +794,7 @@ public class UserForm extends FormLayout {
 							closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 							closeButton.getElement().setAttribute("aria-label", "Close");
 							closeButton.addClickListener(event -> notification.close());
-							Paragraph text = new Paragraph("Error : Email already in the system.");
+							Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorEmailAlreadyInTheSystem));
 							HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 							layout.setAlignItems(Alignment.CENTER);
 							notification.add(layout);
@@ -791,7 +812,7 @@ public class UserForm extends FormLayout {
 					closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 					closeButton.getElement().setAttribute("aria-label", "Close");
 					closeButton.addClickListener(event -> notification.close());
-					Paragraph text = new Paragraph("Error : Username cannot contain white space");
+					Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorUsernameCannotContainWhiteSpace));
 					HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 					layout.setAlignItems(Alignment.CENTER);
 					notification.add(layout);
@@ -830,7 +851,7 @@ public class UserForm extends FormLayout {
 									closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 									closeButton.getElement().setAttribute("aria-label", "Close");
 									closeButton.addClickListener(event -> notification.close());
-									Paragraph text = new Paragraph("Error : Username not unique");
+									Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorUsernameNotUnique));
 									HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 									layout.setAlignItems(Alignment.CENTER);
 									notification.add(layout);
@@ -847,7 +868,7 @@ public class UserForm extends FormLayout {
 								closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 								closeButton.getElement().setAttribute("aria-label", "Close");
 								closeButton.addClickListener(event -> notification.close());
-								Paragraph text = new Paragraph("Error : Username not unique");
+								Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorUsernameNotUnique));
 								HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 								layout.setAlignItems(Alignment.CENTER);
 								notification.add(layout);
@@ -877,7 +898,7 @@ public class UserForm extends FormLayout {
 				closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 				closeButton.getElement().setAttribute("aria-label", "Close");
 				closeButton.addClickListener(event -> notification.close());
-				Paragraph text = new Paragraph("Validation Error(s): " + errorMessages.toString());
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.validationErrorS) + errorMessages.toString());
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
 				notification.add(layout);
@@ -927,7 +948,7 @@ public class UserForm extends FormLayout {
 								closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 								closeButton.getElement().setAttribute("aria-label", "Close");
 								closeButton.addClickListener(event -> notification.close());
-								Paragraph text = new Paragraph("Error : Email already in the system...");
+								Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorEmailAlreadyInTheSystem2));
 								HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 								layout.setAlignItems(Alignment.CENTER);
 								notification.add(layout);
@@ -946,7 +967,7 @@ public class UserForm extends FormLayout {
 						closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 						closeButton.getElement().setAttribute("aria-label", "Close");
 						closeButton.addClickListener(event -> notification.close());
-						Paragraph text = new Paragraph("Error : Username not unique");
+						Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorUsernameNotUnique));
 						HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 						layout.setAlignItems(Alignment.CENTER);
 						notification.add(layout);
@@ -961,7 +982,7 @@ public class UserForm extends FormLayout {
 						closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 						closeButton.getElement().setAttribute("aria-label", "Close");
 						closeButton.addClickListener(event -> notification.close());
-						Paragraph text = new Paragraph("Error : Username cannot contain white space");
+						Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.errorUsernameCannotContainWhiteSpace));
 						HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 						layout.setAlignItems(Alignment.CENTER);
 						notification.add(layout);
@@ -1001,7 +1022,7 @@ public class UserForm extends FormLayout {
 			closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 			closeButton.getElement().setAttribute("aria-label", "Close");
 			closeButton.addClickListener(event -> notification.close());
-			Paragraph text = new Paragraph("Validation Error(s): " + errorMessages.toString());
+			Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.validationErrorS) + errorMessages.toString());
 			HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 			layout.setAlignItems(Alignment.CENTER);
 			notification.add(layout);
@@ -1165,6 +1186,12 @@ public class UserForm extends FormLayout {
 			return;
 		}
 
+		// CheckboxGroup#setItems resets (clears) the current selection, so remember it
+		// and re-apply the clusters that still belong to the populated district.
+		@SuppressWarnings("unchecked")
+		Set<CommunityReferenceDto> previouslySelectedClusters = new HashSet<>(
+				(Set<CommunityReferenceDto>) clusterNo.getValue());
+
 		clusterNo.setVisible(true);
 		this.setColspan(clusterNo, 2);
 		communities = FacadeProvider.getCommunityFacade().getAllActiveByDistrict(districtDto.getUuid());
@@ -1182,7 +1209,7 @@ public class UserForm extends FormLayout {
 				closeButton.getElement().setAttribute("aria-label", "Close");
 				closeButton.addClickListener(event -> notification.close());
 
-				Paragraph text = new Paragraph("Cluster Number cannot be empty, please contact support");
+				Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.clusterNumberCannotBeEmptyPleaseContactSupport));
 				HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 				layout.setAlignItems(Alignment.CENTER);
 				notification.add(layout);
@@ -1194,6 +1221,7 @@ public class UserForm extends FormLayout {
 		Collections.sort(items, CommunityReferenceDto.clusternumber);
 
 		clusterNo.setItems(items);
+		restoreGroupSelection(clusterNo, previouslySelectedClusters, items);
 		clusterNo.getChildren().forEach(checkbox -> {
 			checkbox.getElement().getClassList().add("custom-checkbox-class");
 		});
@@ -1236,8 +1264,22 @@ public class UserForm extends FormLayout {
 	        clusterNo.setReadOnly(false);
 	    }
 
+	    // ComboBox#setItems internally resets the value to null and
+	    // CheckboxGroup#setItems clears the selection. Because the binder writes
+	    // through, those resets would also empty the edited user's district
+	    // assignments (and be persisted on save). Keep the current selections and
+	    // restore them once the items have been re-populated.
+	    final DistrictReferenceDto previousDistrict = district.getValue();
+	    @SuppressWarnings("unchecked")
+	    final Set<DistrictReferenceDto> previousDistricts = new HashSet<>(
+	            (Set<DistrictReferenceDto>) districtMulti.getValue());
+
 	    /* ---------- 3. Original visibility logic ---------- */
 	    final JurisdictionLevel jurisdictionLevel = UserRole.getJurisdictionLevel(userRoles);
+
+	    // Admin is a top-level role with national scope; no geographic assignment is needed.
+	    // Short-circuit the switch so no geo field is shown (or kept) for admins.
+	    final boolean isAdmin = userRoles.contains(UserRole.ADMIN);
 
 	    boolean showRegion = false;
 	    boolean showProvince = false;
@@ -1245,28 +1287,32 @@ public class UserForm extends FormLayout {
 	    boolean showDistrictMulti = false;
 	    boolean showCluster = false;
 
-	    switch (jurisdictionLevel) {
-	        case COMMUNITY:
-	            showRegion = true; showProvince = true;
-	            showDistrict = true; showCluster = true;
-	            break;
-	        case DISTRICT:
-	            showRegion = true; showProvince = true;
-	            if (userRoles.contains(UserRole.SURVEILLANCE_OFFICER)) {
-	                showDistrictMulti = true;
-	            } else {
-	                showDistrict = true;
-	            }
-	            break;
-	        case REGION:
-	            showRegion = true; showProvince = true;
-	            break;
-	        case AREA:
-	        case NATION:
-	            showRegion = true;
-	            break;
-	        default:
-	            break;
+	    if (!isAdmin) {
+	        switch (jurisdictionLevel) {
+	            case COMMUNITY:
+	                showRegion = true; showProvince = true;
+	                showDistrict = true; showCluster = true;
+	                break;
+	            case DISTRICT:
+	                showRegion = true; showProvince = true;
+	                if (userRoles.contains(UserRole.SURVEILLANCE_OFFICER)) {
+	                    showDistrictMulti = true;
+	                } else {
+	                    showDistrict = true;
+	                }
+	                break;
+	            case REGION:
+	                showRegion = true; showProvince = true;
+	                break;
+	            case AREA:
+	                showRegion = true;
+	                break;
+	            case NATION:
+//	                showRegion = false;
+	                break;
+	            default:
+	                break;
+	        }
 	    }
 
 	    region.setVisible(showRegion);           if (!showRegion)        region.clear();
@@ -1278,8 +1324,16 @@ public class UserForm extends FormLayout {
 	    if (province.getValue() != null) {
 	        List<DistrictReferenceDto> districtOptions = FacadeProvider.getDistrictFacade()
 	                .getAllActiveByRegion(province.getValue().getUuid());
-	        if (showDistrict)      district.setItems(districtOptions);
-	        if (showDistrictMulti) districtMulti.setItems(districtOptions);
+	        if (showDistrict) {
+	            district.setItems(districtOptions);
+	            if (previousDistrict != null && districtOptions.contains(previousDistrict)) {
+	                district.setValue(previousDistrict);
+	            }
+	        }
+	        if (showDistrictMulti) {
+	            districtMulti.setItems(districtOptions);
+	            restoreGroupSelection(districtMulti, previousDistricts, districtOptions);
+	        }
 	    }
 
 	    if (showCluster && district.getValue() != null) {
@@ -1450,6 +1504,29 @@ public class UserForm extends FormLayout {
 		}
 		select.setValue(value);
 		select.setReadOnly(readOnly);
+	}
+
+	/**
+	 * Re-selects the items that are both in the previous selection and in the
+	 * freshly populated item list. {@link CheckboxGroup#setItems} clears the
+	 * current selection, so this restores it without keeping stale items that no
+	 * longer belong to the new item list (e.g. clusters of another district).
+	 */
+	private static <T> void restoreGroupSelection(CheckboxGroup<T> group, Collection<T> previousSelection,
+			Collection<T> items) {
+		if (previousSelection == null || previousSelection.isEmpty() || items == null) {
+			return;
+		}
+
+		Set<T> retained = new HashSet<>();
+		for (T item : previousSelection) {
+			if (items.contains(item)) {
+				retained.add(item);
+			}
+		}
+		if (!retained.isEmpty()) {
+			group.setValue(retained);
+		}
 	}
 
 	public static Set<UserRole> getAssignableRoles(Set<UserRole> assignedUserRoles) {
@@ -1652,6 +1729,9 @@ public class UserForm extends FormLayout {
 	            Set<DistrictReferenceDto> selectedMulti = (Set<DistrictReferenceDto>) districtMulti.getValue();
 	            if (selectedMulti == null || selectedMulti.isEmpty()) {
 	                districtMulti.setValue(current.getDistricts());
+	            }else {
+	                districtMulti.setValue(current.getDistricts());
+
 	            }
 	        }
 	    } else if (jurisdiction == JurisdictionLevel.COMMUNITY && current.getCommunity() != null

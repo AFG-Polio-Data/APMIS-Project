@@ -313,10 +313,10 @@ public class ClusterView extends VerticalLayout {
 		.setResizable(true).setSortable(true).setAutoWidth(true)
 		.setTooltipGenerator(e -> I18nProperties.getCaption("Population 4-59M"));
 
-		grid.addColumn(CommunityDto::getModality).setHeader("Modality").setSortable(true).setResizable(true)
+		grid.addColumn(CommunityDto::getModality).setHeader(I18nProperties.getCaption(Captions.modality)).setSortable(true).setResizable(true)
 				.setTooltipGenerator(e -> "Modality");
 
-		grid.addColumn(CommunityDto::getStatus).setHeader("Status").setSortable(true).setResizable(true)
+		grid.addColumn(CommunityDto::getStatus).setHeader(I18nProperties.getCaption(Captions.LabMessage_status)).setSortable(true).setResizable(true)
 				.setTooltipGenerator(e -> "Status");
 
 		grid.setVisible(true);
@@ -509,7 +509,7 @@ public class ClusterView extends VerticalLayout {
 
 		relevanceStatusFilter.setItems(EntityRelevanceStatus.values());
 		relevanceStatusFilter.getStyle().set("width", "145px !important");
-		relevanceStatusFilter.setPlaceholder("Active");
+		relevanceStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.active));
 
 		relevanceStatusFilter.setItemLabelGenerator(status -> {
 			if (status == EntityRelevanceStatus.ARCHIVED) {
@@ -525,7 +525,7 @@ public class ClusterView extends VerticalLayout {
 
 		floatingStatusFilter.setItems(ClusterFloatStatus.values());
 		floatingStatusFilter.getStyle().set("width", "145px !important");
-		floatingStatusFilter.setPlaceholder("Normal");
+		floatingStatusFilter.setPlaceholder(I18nProperties.getCaption(Captions.dashboardNormal));
 
 		floatingStatusFilter.setItemLabelGenerator(status -> {
 			if (status == ClusterFloatStatus.NORMAL) {
@@ -1245,7 +1245,7 @@ public class ClusterView extends VerticalLayout {
 										notification.close();
 									});
 
-									Paragraph text = new Paragraph("Cluster number taken, choose another");
+									Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.clusterNumberTakenChooseAnother));
 
 									HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 									layout.setAlignItems(Alignment.CENTER);
@@ -1416,7 +1416,7 @@ public class ClusterView extends VerticalLayout {
 										notification.close();
 									});
 
-									Paragraph text = new Paragraph("Cluster number taken, choose another");
+									Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.clusterNumberTakenChooseAnother));
 
 									HorizontalLayout layout = new HorizontalLayout(text, closeButton);
 									layout.setAlignItems(Alignment.CENTER);

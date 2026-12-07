@@ -101,12 +101,12 @@ public class SettingsFragment extends BaseLandingFragment {
 		binding.syncCaseLbds.setOnClickListener(v -> LbdsIntentSender.sendNewCasesLbds(getContext()));
 		binding.settingsLbdsDebugUrl.setValue(ConfigProvider.getServerLbdsDebugUrl());
 
-		binding.apmisAppVersion.setText("APMIS APP Version: " + ConfigProvider.APPVERSIONNUMBER);
+		binding.apmisAppVersion.setText(getString(R.string.label_app_version) + ConfigProvider.APPVERSIONNUMBER);
 		if(HoldVersions.getServerVersionFromURL() == null) {
 		//	binding.apmisEngineVersion.setText("APMIS REST Engine Version: " + HoldVersions.getServerVersionFromURL());
 		}
-		binding.apmisReleaseDate.setText("Release Date: " + ConfigProvider.APPRELEASEDATE);
-		binding.sormasVersion.setText("APMIS Server Version: 4.2.0");// + InfoProvider.InfoProvider_apmis());//HoldVersions
+		binding.apmisReleaseDate.setText(getString(R.string.label_release_date) + ConfigProvider.APPRELEASEDATE);
+		binding.sormasVersion.setText(getString(R.string.label_server_version));// + InfoProvider.InfoProvider_apmis());//HoldVersions
 		binding.sormasVersion.setOnClickListener(v -> {
 			versionClickedCount++;
 			if (isShowDevOptions()) {

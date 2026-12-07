@@ -557,10 +557,10 @@ public class CampaignsView extends VerticalLayout {
 
 				Span warningText = new Span(
 						"You have unsaved changes in Associate Campaign. Leave to discard changes or stay to save them first.");
-				Button stayButton = new Button("Stay", click -> confirmLeaveDialog.close());
+				Button stayButton = new Button(I18nProperties.getCaption(Captions.stay), click -> confirmLeaveDialog.close());
 				stayButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
-				Button leaveButton = new Button("Leave", click -> {
+				Button leaveButton = new Button(I18nProperties.getCaption(Captions.leave), click -> {
 					confirmLeaveDialog.close();
 					associateCampaignHolder[0].discardUnsavedChangesForNavigation();
 					if (pendingTargetTab[0] != null) {
@@ -661,7 +661,7 @@ public class CampaignsView extends VerticalLayout {
 
 		if (isArchived) {
 //			formLayout.archiveDearchive.setText("De-archive");
-			dialog.setHeader("De-Archive Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.deArchiveCampaign));
 			dialog.setText(
 					"Are you sure you want to de-archive this campaign? This will make it appear in the active campaign directory again.");
 			dialog.addConfirmListener(e -> {
@@ -670,9 +670,9 @@ public class CampaignsView extends VerticalLayout {
 			});
 
 		} else {
-//			formLayout.archiveDearchive.setText("Archive");
+//			formLayout.archiveDearchive.setText(I18nProperties.getCaption(Captions.archive));
 
-			dialog.setHeader("Archive Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.archiveCampaign));
 			dialog.setText(
 					"Are you sure you want to Archive this campaign? This will make it not appear in the normal campaign directory again.");
 			dialog.addConfirmListener(e -> {
@@ -698,7 +698,7 @@ public class CampaignsView extends VerticalLayout {
 
 		if (isPublished) {
 
-			dialog.setHeader("Publish Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.publishCampaign));
 			dialog.setText(
 					"Are you sure you want to Publish Report from this campaign? This will make the Report Available in Aggregate Reports.");
 			dialog.addConfirmListener(e -> {
@@ -707,7 +707,7 @@ public class CampaignsView extends VerticalLayout {
 			});
 
 		} else {
-			dialog.setHeader("Un-Publish Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.unPublishCampaign));
 			dialog.setText(
 					"Are you sure you want to Un-Publish Report from this campaign? This will make the Report Un-Available in Aggregate Reports.");
 			dialog.addConfirmListener(e -> {
@@ -736,9 +736,9 @@ public class CampaignsView extends VerticalLayout {
 		grid.setItems(FacadeProvider.getCampaignFacade()
 				.getAuditLog(FacadeProvider.getCampaignFacade().getReferenceByUuid(event.getCampaign().getUuid())));
 //	        grid.setSelectionMode(Grid.SelectionMode.MULTI);
-		grid.addColumn(CampaignLogDto::getCreatingUser_string).setHeader("User").setAutoWidth(true);
-		grid.addColumn(CampaignLogDto::getAction).setHeader("Action").setAutoWidth(true);
-		grid.addColumn(CampaignLogDto::getActionDate).setHeader("Timestamp").setAutoWidth(true);
+		grid.addColumn(CampaignLogDto::getCreatingUser_string).setHeader(I18nProperties.getCaption(Captions.User)).setAutoWidth(true);
+		grid.addColumn(CampaignLogDto::getAction).setHeader(I18nProperties.getCaption(Captions.Action)).setAutoWidth(true);
+		grid.addColumn(CampaignLogDto::getActionDate).setHeader(I18nProperties.getCaption(Captions.timestamp)).setAutoWidth(true);
 		grid.setWidthFull();
 
  
@@ -762,7 +762,7 @@ public class CampaignsView extends VerticalLayout {
 
 		if (isOpened) {
 
-			dialog.setHeader("Open Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.openCampaign));
 			dialog.setText(
 					"Are you sure you want to Open this campaign? This will make this campaign status Open, and lost any unsaved changes");
 			dialog.addConfirmListener(e -> {
@@ -772,7 +772,7 @@ public class CampaignsView extends VerticalLayout {
 			});
 
 		} else {
-			dialog.setHeader("Close Campaign");
+			dialog.setHeader(I18nProperties.getCaption(Captions.closeCampaign));
 			dialog.setText(
 					"Are you sure you want to Close this campaign?  This will make this campaign status Closed, and lost any unsaved changes");
 			dialog.addConfirmListener(e -> {
@@ -796,7 +796,7 @@ public class CampaignsView extends VerticalLayout {
 		dialog.open();
 //		CampaignForm formLayout = (CampaignForm) event.getSource();
 //	    boolean isOpened = FacadeProvider.getCampaignFacade().isClosedd(event.getCampaign().getUuid());
-		dialog.setHeader("Delete Campaign");
+		dialog.setHeader(I18nProperties.getCaption(Captions.deleteCampaign));
 		dialog.setText(
 				"Are you sure you want to Delete this campaign? This will make it Un-Available in the normal campaign directory again.");
 		dialog.addConfirmListener(e -> {
@@ -818,8 +818,8 @@ public class CampaignsView extends VerticalLayout {
 		dialog.open();
 //		CampaignForm formLayout = (CampaignForm) event.getSource();
 //	    boolean isOpened = FacadeProvider.getCampaignFacade().isClosedd(event.getCampaign().getUuid());
-		dialog.setHeader("Duplicate Campaign");
-		dialog.setText("Are you sure you want to Clone this campaign? .");
+		dialog.setHeader(I18nProperties.getCaption(Captions.duplicateCampaign));
+		dialog.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToCloneThisCampaign));
 		dialog.addConfirmListener(e -> {
 			FacadeProvider.getCampaignFacade().cloneCampaign(event.getCampaign().getUuid(),
 					usr.getUser().getUserName());

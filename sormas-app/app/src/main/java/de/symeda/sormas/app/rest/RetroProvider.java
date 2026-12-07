@@ -331,10 +331,9 @@ System.out.println(isConnected() + "connecting +++++++++"+connecting);
 		if (RetroProvider.isConnected()) {
 //			Toast.makeText(context, "Connection already established...",
 //					Toast.LENGTH_LONG).show();
+			// A reconnect request is not an error: drop the stale connection and
+			// continue establishing a new one.
 			disconnect();
-			throw new IllegalStateException("Connection already established... Now disconnecting...");
-		}else{
-			ErrorReportingHelper.logAndStoreDeviceError("Connection Issue " , new Exception("Exception Thrown "));
 		}
 //		if (connecting) {
 ////			Toast.makeText(context, "Connection already established... now disconnecting...",

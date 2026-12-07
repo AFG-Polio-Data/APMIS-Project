@@ -324,7 +324,12 @@ public class SynchronizeDataAsync extends AsyncTask<Void, Void, Void> {
 
 
 
-			repullData();
+			// A full re-pull downloads and re-imports every campaign form data record on
+			// the device. The incremental pullAndPushEntities() calls above already keep
+			// the device up to date, so only do the full re-pull for an explicit resync.
+			if (resyncDataRepull) {
+				repullData();
+			}
 		}
 	}
 
@@ -349,7 +354,9 @@ public class SynchronizeDataAsync extends AsyncTask<Void, Void, Void> {
 
 			campaignDtoHelper.repullEntities();
 			campaignFormMetaDtoHelper.repullEntities();
-			campaignFormDataDtoHelper.repullEntities();
+			if (resyncDataRepull || ConfigProvider.isInitialSyncRequired()) {
+				campaignFormDataDtoHelper.repullEntities();
+			}
 			campaignFormMetaWithExpDtoHelper.repullEntities();
 			deviceInfoDtoHelper.repullEntities();
 			deviceErrorLogDtoHelper.repullEntities();

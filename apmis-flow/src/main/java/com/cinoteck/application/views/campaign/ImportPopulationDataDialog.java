@@ -172,7 +172,7 @@ public class ImportPopulationDataDialog extends Dialog {
 			overWrite = e.getValue();
 		});
 
-		Label sd = new Label("Upload");
+		Label sd = new Label(I18nProperties.getCaption(Captions.upload));
 
 //		MemoryBuffer memoryBuffer = new MemoryBuffer();
 
@@ -342,7 +342,7 @@ public class ImportPopulationDataDialog extends Dialog {
 				step1, lblImportTemplateInfo, downloadClusterLevelImportTemplate, step2, lblImportCsvFile, overWriteExistingData,
 				upload, startDryRunImport, startDataImport, step3, lblDnldErrorReport, donloadErrorReport, anchorSpan);
 
-		Button doneButton = new Button("Done", e -> {
+		Button doneButton = new Button(I18nProperties.getCaption(Captions.done), e -> {
 			close();
 			stopIntervalCallback();
 			campaignForm.treeGrid.getDataProvider().refreshAll();

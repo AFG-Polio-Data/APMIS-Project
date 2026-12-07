@@ -102,9 +102,9 @@ public class CampaignDataEditActivityView extends VerticalLayout implements Rout
 	
 	 private void setupUIComponents() {
 	        searchField = new TextField("Search");
-	        searchField.setLabel("Search");
+	        searchField.setLabel(I18nProperties.getCaption(Captions.actionSearch));
 			searchField.addClassName("searchField");
-			searchField.setPlaceholder("Search Username");
+			searchField.setPlaceholder(I18nProperties.getCaption(Captions.searchUsername));
 			searchField.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
 			searchField.setClearButtonVisible(true);
 			searchField.setWidth("145px");
@@ -112,17 +112,17 @@ public class CampaignDataEditActivityView extends VerticalLayout implements Rout
 			
 	        startDatePicker = new DatePicker("Start Date");
 	    	// DatePickers for range filter
-			startDatePicker.setLabel("From Date");
+			startDatePicker.setLabel(I18nProperties.getCaption(Captions.fromDate));
 
-			startDatePicker.setPlaceholder("Start Date");
+			startDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_startDate));
 			startDatePicker.setClearButtonVisible(true);
 
 			
 	        endDatePicker = new DatePicker("End Date");
 
-			endDatePicker.setLabel("To Date");
+			endDatePicker.setLabel(I18nProperties.getCaption(Captions.toDate));
 
-			endDatePicker.setPlaceholder("End Date");
+			endDatePicker.setPlaceholder(I18nProperties.getCaption(Captions.Campaign_endDate));
 			endDatePicker.setClearButtonVisible(true);
 			
 			

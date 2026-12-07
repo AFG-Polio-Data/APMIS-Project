@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 //package com.cinoteck.application.views.admin;
 //
 //
@@ -20,7 +22,7 @@
 //
 //
 //        Select<String> campaign = new Select<>();
-//        campaign.setLabel("Campaign");
+//        campaign.setLabel(I18nProperties.getCaption(Captions.Campaign));
 //        campaign.setId("jgcjgcjgcj");
 //        campaign.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
@@ -28,31 +30,31 @@
 //
 //
 //        Select<String> region = new Select<>();
-//        region.setLabel("Region");
+//        region.setLabel(I18nProperties.getCaption(Captions.area));
 //        region.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
 //        region.setValue("");
 //
 //        Select<String> province = new Select<>();
-//        province.setLabel("Province");
+//        province.setLabel(I18nProperties.getCaption(Captions.region));
 //        province.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
 //        province.setValue("");
 //
 //        Select<String> district = new Select<>();
-//        district.setLabel("District");
+//        district.setLabel(I18nProperties.getCaption(Captions.district));
 //        district.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
 //        district.setValue("");
 //
 //        Select<String> groupby = new Select<>();
-//        groupby.setLabel("Group By");
+//        groupby.setLabel(I18nProperties.getCaption(Captions.campaignDiagramGroupBy));
 //        groupby.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
 //        groupby.setValue("");
 //
 //        Select<String> campaignPhase = new Select<>();
-//        campaignPhase.setLabel("Campaign Phase");
+//        campaignPhase.setLabel(I18nProperties.getCaption(Captions.campaignPhase));
 //        campaignPhase.setItems("Most recent first", "Rating: high to low", "Rating: low to high", "Price: high to low",
 //                "Price: low to high");
 //        campaignPhase.setValue("");

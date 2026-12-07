@@ -95,18 +95,18 @@ public class AboutView extends VerticalLayout {
 	}
 
 	public void configureActionButtonVisibility() {
-		grid.addColumn(JsonDictionaryReportModelDto::getFormid).setHeader("Id");
-		grid.addColumn(JsonDictionaryReportModelDto::getId).setHeader("Form Id ");
-		grid.addColumn(JsonDictionaryReportModelDto::getCaption).setHeader("Caption");
-		grid.addColumn(JsonDictionaryReportModelDto::getFormtype).setHeader("Form Type");
-		grid.addColumn(JsonDictionaryReportModelDto::getModality).setHeader("Campaign Modality");
-		grid.addColumn(JsonDictionaryReportModelDto::getDatatype).setHeader("Data Type");
+		grid.addColumn(JsonDictionaryReportModelDto::getFormid).setHeader(I18nProperties.getCaption(Captions.id));
+		grid.addColumn(JsonDictionaryReportModelDto::getId).setHeader(I18nProperties.getCaption(Captions.formId));
+		grid.addColumn(JsonDictionaryReportModelDto::getCaption).setHeader(I18nProperties.getCaption(Captions.caption));
+		grid.addColumn(JsonDictionaryReportModelDto::getFormtype).setHeader(I18nProperties.getCaption(Captions.formType));
+		grid.addColumn(JsonDictionaryReportModelDto::getModality).setHeader(I18nProperties.getCaption(Captions.campaignModality));
+		grid.addColumn(JsonDictionaryReportModelDto::getDatatype).setHeader(I18nProperties.getCaption(Captions.dataType));
 
 		dataView = grid.setItems(analysis);
 		add(grid);
 		grid.setVisible(false);
 
-		Button displayActionButtons = new Button("Show Action Buttons");
+		Button displayActionButtons = new Button(I18nProperties.getCaption(Captions.showActionButtons));
 		displayActionButtons.setIcon(new Icon(VaadinIcon.SLIDERS));
 
 		Button getUserGuide =  new Button(I18nProperties.getCaption(Captions.aboutuserguides));
@@ -247,7 +247,7 @@ public class AboutView extends VerticalLayout {
 	    textLayout.setSpacing(false);
 	    textLayout.setWidthFull();
 
-	    H3 title = new H3("Get the APMIS mobile app");
+	    H3 title = new H3(I18nProperties.getCaption(Captions.getTheApmisMobileApp));
 
 	    title.getStyle()
 	            .set("margin", "0")
@@ -266,7 +266,7 @@ public class AboutView extends VerticalLayout {
 	    /*
 	     * Download Button
 	     */
-	    Button downloadMobileApp = new Button("Download APMIS Mobile App");
+	    Button downloadMobileApp = new Button(I18nProperties.getCaption(Captions.downloadApmisMobileApp));
 
 	    downloadMobileApp.setIcon(VaadinIcon.DOWNLOAD.create());
 

@@ -494,19 +494,19 @@ public class AdminCompletionAnalysisView extends VerticalLayout {
 			grid_.addColumn(CampaignFormDataIndexDto::getCommunity)
 					.setHeader(I18nProperties.getCaption(Captions.community)).setSortProperty("cluster")
 					.setSortable(true).setResizable(true);
-			grid_.addColumn(day1Renderer).setHeader("Day 1").setSortProperty("dayOne").setSortable(true)
+			grid_.addColumn(day1Renderer).setHeader(I18nProperties.getCaption(Captions.day1)).setSortProperty("dayOne").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmSupervisorMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day2Renderer).setHeader("Day 2").setSortProperty("dayTwo").setSortable(true)
+			grid_.addColumn(day2Renderer).setHeader(I18nProperties.getCaption(Captions.day2)).setSortProperty("dayTwo").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(day3Renderer).setHeader("Day 3").setSortProperty("dayThree").setSortable(true)
+			grid_.addColumn(day3Renderer).setHeader(I18nProperties.getCaption(Captions.day3)).setSortProperty("dayThree").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day4Renderer).setHeader("Day 4").setSortProperty("dayFour").setSortable(true)
+			grid_.addColumn(day4Renderer).setHeader(I18nProperties.getCaption(Captions.day4)).setSortProperty("dayFour").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day5Renderer).setHeader("Day 5").setSortProperty("dayFive").setSortable(true)
+			grid_.addColumn(day5Renderer).setHeader(I18nProperties.getCaption(Captions.day5)).setSortProperty("dayFive").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(day6Renderer).setHeader("Day 6").setSortProperty("daySix").setSortable(true)
+			grid_.addColumn(day6Renderer).setHeader(I18nProperties.getCaption(Captions.day6)).setSortProperty("daySix").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day7Renderer).setHeader("Day 7").setSortProperty("daySeven").setSortable(true)
+			grid_.addColumn(day7Renderer).setHeader(I18nProperties.getCaption(Captions.day7)).setSortProperty("daySeven").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
 
 		} else if (userProvider.getUser().getLanguage().toString().equals("Dari")) {
@@ -524,19 +524,19 @@ public class AdminCompletionAnalysisView extends VerticalLayout {
 			grid_.addColumn(CampaignFormDataIndexDto::getCommunity)
 					.setHeader(I18nProperties.getCaption(Captions.community)).setSortProperty("cluster")
 					.setSortable(true).setResizable(true);
-			grid_.addColumn(day1Renderer).setHeader("Day 1").setSortProperty("dayOne").setSortable(true)
+			grid_.addColumn(day1Renderer).setHeader(I18nProperties.getCaption(Captions.day1)).setSortProperty("dayOne").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmSupervisorMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day2Renderer).setHeader("Day 2").setSortProperty("dayTwo").setSortable(true)
+			grid_.addColumn(day2Renderer).setHeader(I18nProperties.getCaption(Captions.day2)).setSortProperty("dayTwo").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(day3Renderer).setHeader("Day 3").setSortProperty("dayThree").setSortable(true)
+			grid_.addColumn(day3Renderer).setHeader(I18nProperties.getCaption(Captions.day3)).setSortProperty("dayThree").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day4Renderer).setHeader("Day 4").setSortProperty("dayFour").setSortable(true)
+			grid_.addColumn(day4Renderer).setHeader(I18nProperties.getCaption(Captions.day4)).setSortProperty("dayFour").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day5Renderer).setHeader("Day 5").setSortProperty("dayFive").setSortable(true)
+			grid_.addColumn(day5Renderer).setHeader(I18nProperties.getCaption(Captions.day5)).setSortProperty("dayFive").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(day6Renderer).setHeader("Day 6").setSortProperty("daySix").setSortable(true)
+			grid_.addColumn(day6Renderer).setHeader(I18nProperties.getCaption(Captions.day6)).setSortProperty("daySix").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(day7Renderer).setHeader("Day 7").setSortProperty("daySeven").setSortable(true)
+			grid_.addColumn(day7Renderer).setHeader(I18nProperties.getCaption(Captions.day7)).setSortProperty("daySeven").setSortable(true)
 					.setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
 
 		} else {
@@ -556,19 +556,19 @@ public class AdminCompletionAnalysisView extends VerticalLayout {
 			grid_.addColumn(CampaignFormDataIndexDto::getCommunity)
 					.setHeader(I18nProperties.getCaption(Captions.community)).setSortProperty("cluster")
 					.setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_a_).setHeader("Day 1").setSortProperty("dayOne")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_a_).setHeader(I18nProperties.getCaption(Captions.day1)).setSortProperty("dayOne")
 					.setKey("dayOne").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmSupervisorMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_b_).setHeader("Day 2").setSortProperty("dayTwo")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_b_).setHeader(I18nProperties.getCaption(Captions.day2)).setSortProperty("dayTwo")
 					.setKey("dayTwo").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_c_).setHeader("Day 3").setSortProperty("dayThree")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_c_).setHeader(I18nProperties.getCaption(Captions.day3)).setSortProperty("dayThree")
 					.setKey("dayThree").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_d_).setHeader("Day 4").setSortProperty("dayFour")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_d_).setHeader(I18nProperties.getCaption(Captions.day4)).setSortProperty("dayFour")
 					.setKey("dayFour").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_e_).setHeader("Day 5").setSortProperty("dayFive")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_e_).setHeader(I18nProperties.getCaption(Captions.day5)).setSortProperty("dayFive")
 					.setKey("dayFive").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmRevisits)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_f_).setHeader("Day 6").setSortProperty("daySix")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_f_).setHeader(I18nProperties.getCaption(Captions.day6)).setSortProperty("daySix")
 					.setKey("daySix").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmHouseholdMonitoring)).setSortable(true).setResizable(true);
-			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_g_).setHeader("Day 7").setSortProperty("daySeven")
+			grid_.addColumn(CampaignFormDataIndexDto::getAnalysis_g_).setHeader(I18nProperties.getCaption(Captions.day7)).setSortProperty("daySeven")
 					.setKey("daySeven").setSortable(true).setResizable(true);// I18nProperties.getCaption(Captions.icmTeamMonitoring)).setSortable(true).setResizable(true);
 
 		}

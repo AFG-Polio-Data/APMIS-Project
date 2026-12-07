@@ -1,3 +1,5 @@
+//import de.symeda.sormas.api.i18n.Captions;
+//import de.symeda.sormas.api.i18n.I18nProperties;
 //package com.cinoteck.application.views.utils.controllers;
 //
 //import com.vaadin.flow.component.UI;
@@ -18,7 +20,7 @@
 //    public ErrorView(CSVImporter csvImporter) {
 //        this.csvImporter = csvImporter;
 //
-//        Button downloadButton = new Button("Download Errors");
+//        Button downloadButton = new Button(I18nProperties.getCaption(Captions.downloadErrors));
 //        downloadButton.addClickListener(event -> {
 //            StreamResource errorResource = csvImporter.importCSV("your_csv_file.csv");
 //            Anchor anchor = new Anchor(errorResource, "errors.txt");

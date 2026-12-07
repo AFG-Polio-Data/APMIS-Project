@@ -69,7 +69,7 @@ public class LogoutView extends VerticalLayout implements BeforeEnterObserver {
 
 		Div aboutText = new Div();
 		
-//		Paragraph text = new Paragraph("You are attempting to log out of APMIS");
+//		Paragraph text = new Paragraph(I18nProperties.getCaption(Captions.youAreAttemptingToLogOutOfApmis));
 		Paragraph text = new Paragraph(I18nProperties.getString(Strings.areSureYouWantToLogout));
 		
 		

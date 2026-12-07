@@ -124,7 +124,7 @@ public class AssociateCampaign extends VerticalLayout {
 	private Set<String> pendingSelectedClusters = new HashSet<>();
 	private Set<String> pendingDeselectedClusters = new HashSet<>();
 	boolean hasPendingChanges = false;
-	private final Span selectedClusterCountLabel = new Span("Selected clusters: 0");
+	private final Span selectedClusterCountLabel = new Span(I18nProperties.getCaption(Captions.selectedClusters0));
 
 	
 	private boolean hasUnsavedChanges = false;
@@ -585,14 +585,14 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 		updateFooterTotals();
 
 		// Enhanced Refresh button with confirmation and pending changes commit
-		Button refreshTreeGridBtn = new Button("Refresh Tree Grid", new Icon(VaadinIcon.REFRESH));
+		Button refreshTreeGridBtn = new Button(I18nProperties.getCaption(Captions.refreshTreeGrid), new Icon(VaadinIcon.REFRESH));
 		refreshTreeGridBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 		refreshTreeGridBtn.addClickListener(e -> {
 			refreshWithConfirmation();
 		});
 
 		// Add Save Changes button for explicit save
-		Button saveChangesBtn = new Button("Save Changes", new Icon(VaadinIcon.CHECK));
+		Button saveChangesBtn = new Button(I18nProperties.getCaption(Captions.actionSaveChanges), new Icon(VaadinIcon.CHECK));
 //        saveChangesBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
 		saveChangesBtn.getElement().getStyle().set("color", "white");
 		saveChangesBtn.getElement().getStyle().set("background", "#0D6938");
@@ -601,7 +601,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 		});
 
 		// Add button to show pending changes
-		Button showPendingBtn = new Button("Show Pending", new Icon(VaadinIcon.INFO));
+		Button showPendingBtn = new Button(I18nProperties.getCaption(Captions.showPending), new Icon(VaadinIcon.INFO));
 //        showPendingBtn.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
 		showPendingBtn.getElement().getStyle().set("color", "white");
 		showPendingBtn.getElement().getStyle().set("background", "#F08F3E");
@@ -1058,7 +1058,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 		// Column indices:
 		// 0 - selection checkbox, 1 - hierarchy name, 2 - target 0-59, 3 - target
 		// 60-120, 4 - target 4-23, 5 - target 4-59, 6 - modality, 7 - status, 8 - delete checkbox
-		footerRow.getCell(columns.get(1)).setText("National Target Total");
+		footerRow.getCell(columns.get(1)).setText(I18nProperties.getCaption(Captions.nationalTargetTotal));
 		footerRow.getCell(columns.get(2)).setText(format.format(total0_59));
 		footerRow.getCell(columns.get(3)).setText(format.format(total5_10));
 		footerRow.getCell(columns.get(4)).setText(format.format(total4_23M));
@@ -1081,7 +1081,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 					: "✗ " + clusterCount + " clusters pending deselection");
 			message.getStyle().set("color", "var(--lumo-primary-color)");
 
-			Button saveBtn = new Button("Save Now", click -> {
+			Button saveBtn = new Button(I18nProperties.getCaption(Captions.saveNow), click -> {
 				notification.close();
 				commitPendingChanges();
 			});
@@ -1111,7 +1111,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 
 		VerticalLayout content = new VerticalLayout();
 
-		Span title = new Span("The following changes are pending:");
+		Span title = new Span(I18nProperties.getCaption(Captions.theFollowingChangesArePending));
 		title.getStyle().set("font-weight", "bold");
 
 		VerticalLayout changesLayout = new VerticalLayout();
@@ -1130,14 +1130,14 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 
 		content.add(title, changesLayout);
 
-		Button saveButton = new Button("Save All Changes", VaadinIcon.CHECK.create());
+		Button saveButton = new Button(I18nProperties.getCaption(Captions.saveAllChanges), VaadinIcon.CHECK.create());
 		saveButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SUCCESS);
 		saveButton.addClickListener(e -> {
 			commitPendingChanges();
 			dialog.close();
 		});
 
-		Button cancelButton = new Button("Cancel", VaadinIcon.CLOSE.create(), e -> dialog.close());
+		Button cancelButton = new Button(I18nProperties.getCaption(Captions.actionCancel), VaadinIcon.CLOSE.create(), e -> dialog.close());
 
 		dialog.getFooter().add(cancelButton, saveButton);
 		dialog.add(content);
@@ -1154,7 +1154,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 		}
 
 		ConfirmDialog confirmDialog = new ConfirmDialog();
-		confirmDialog.setHeader("Save Changes");
+		confirmDialog.setHeader(I18nProperties.getCaption(Captions.actionSaveChanges));
 
 		StringBuilder message = new StringBuilder("Are you sure you want to save the following changes?\n\n");
 		if (!pendingSelectedClusters.isEmpty()) {
@@ -1224,8 +1224,8 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 	private void refreshWithConfirmation() {
 		if (hasPendingChanges) {
 			ConfirmDialog confirmDialog = new ConfirmDialog();
-			confirmDialog.setHeader("Unsaved Changes");
-			confirmDialog.setText("You have unsaved changes. Do you want to save them before refreshing?");
+			confirmDialog.setHeader(I18nProperties.getCaption(Captions.unsavedChanges));
+			confirmDialog.setText(I18nProperties.getCaption(Captions.youHaveUnsavedChangesDoYouWantToSaveThemBeforeRefreshing));
 			confirmDialog.setConfirmText("Save and Refresh");
 			confirmDialog.setCancelText("Refresh Without Saving");
 			confirmDialog.setRejectText("Cancel");
@@ -1934,8 +1934,8 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 		            .count();
 		        
 		        ConfirmDialog confirmationDialog = new ConfirmDialog();
-		        confirmationDialog.setHeader("Delete Population Data");
-		        confirmationDialog.setText("Are you sure you want to delete the population data for " + 
+		        confirmationDialog.setHeader(I18nProperties.getCaption(Captions.deletePopulationData));
+		        confirmationDialog.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToDeleteThePopulationDataFor) + 
 		            distinctCount + " selected clusters?");
 		        confirmationDialog.setCancelable(true);
 		        confirmationDialog.setRejectable(false);
@@ -2290,10 +2290,10 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 
 				});
 
-				confirmationDialog.setText("Are you sure you want to add the population data for the District "
+				confirmationDialog.setText(I18nProperties.getCaption(Captions.areYouSureYouWantToAddThePopulationDataForTheDistrict)
 						+ districtFilter.getValue() + "  ?. \n"
 						+ " Please note that the added population data would only be available after reloading Campaign Form");
-				confirmationDialog.setHeader("Add Population Data");
+				confirmationDialog.setHeader(I18nProperties.getCaption(Captions.addPopulationData));
 				confirmationDialog.open();
 
 			} else {
@@ -2546,7 +2546,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 
 					confirmationDialog.setText(
 							"Are you sure you want to update the population data for the District " + name_ + "  ?");
-					confirmationDialog.setHeader("Update Population Data");
+					confirmationDialog.setHeader(I18nProperties.getCaption(Captions.updatePopulationData));
 					confirmationDialog.open();
 
 				} else {
@@ -2806,7 +2806,7 @@ private CampaignTreeGridDto findParentDistrictRobust(CampaignTreeGridDto cluster
 	}
 
 	private void refreshSelectedClusterCountLabel() {
-	    selectedClusterCountLabel.setText("Selected clusters: " + getEffectiveSelectedClusterCount());
+	    selectedClusterCountLabel.setText(I18nProperties.getCaption(Captions.selectedClusters) + getEffectiveSelectedClusterCount());
 	}
 	
 	

@@ -195,8 +195,8 @@ public class FlwErrorAnalysisView extends VerticalLayout  {
 		
 		configureFiltersByUserRoles();
 		
-		errorFilter.setLabel("Error Status");
-		errorFilter.setPlaceholder("Error Status");
+		errorFilter.setLabel(I18nProperties.getCaption(Captions.errorStatus));
+		errorFilter.setPlaceholder(I18nProperties.getCaption(Captions.errorStatus));
 		errorFilter.setItems("Error Report", "None Error Report");
 		errorFilter.addValueChangeListener(e -> {
 //			DistrictReferenceDto selectedDistrict = e.getValue();
@@ -292,7 +292,7 @@ public class FlwErrorAnalysisView extends VerticalLayout  {
 		grid.addColumn(CampaignFormDataIndexDto::getCreatingUser)
 				.setHeader(I18nProperties.getCaption(Captions.Action_title)).setSortProperty("title").setSortable(true).setResizable(true);
 		
-		grid.addColumn(CampaignFormDataIndexDto::getPersonTitle).setHeader("Tazkira No.").setSortProperty("source").setSortable(true)
+		grid.addColumn(CampaignFormDataIndexDto::getPersonTitle).setHeader(I18nProperties.getCaption(Captions.tazkiraNo)).setSortProperty("source").setSortable(true)
 				.setResizable(true);
 		
 		grid.addColumn(CampaignFormDataIndexDto::getError_status).setHeader(I18nProperties.getCaption("Error Status")).setResizable(true);
