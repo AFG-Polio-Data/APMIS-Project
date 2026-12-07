@@ -1277,34 +1277,42 @@ public class UserForm extends FormLayout {
 	    /* ---------- 3. Original visibility logic ---------- */
 	    final JurisdictionLevel jurisdictionLevel = UserRole.getJurisdictionLevel(userRoles);
 
+	    // Admin is a top-level role with national scope; no geographic assignment is needed.
+	    // Short-circuit the switch so no geo field is shown (or kept) for admins.
+	    final boolean isAdmin = userRoles.contains(UserRole.ADMIN);
+
 	    boolean showRegion = false;
 	    boolean showProvince = false;
 	    boolean showDistrict = false;
 	    boolean showDistrictMulti = false;
 	    boolean showCluster = false;
 
-	    switch (jurisdictionLevel) {
-	        case COMMUNITY:
-	            showRegion = true; showProvince = true;
-	            showDistrict = true; showCluster = true;
-	            break;
-	        case DISTRICT:
-	            showRegion = true; showProvince = true;
-	            if (userRoles.contains(UserRole.SURVEILLANCE_OFFICER)) {
-	                showDistrictMulti = true;
-	            } else {
-	                showDistrict = true;
-	            }
-	            break;
-	        case REGION:
-	            showRegion = true; showProvince = true;
-	            break;
-	        case AREA:
-	        case NATION:
-	            showRegion = true;
-	            break;
-	        default:
-	            break;
+	    if (!isAdmin) {
+	        switch (jurisdictionLevel) {
+	            case COMMUNITY:
+	                showRegion = true; showProvince = true;
+	                showDistrict = true; showCluster = true;
+	                break;
+	            case DISTRICT:
+	                showRegion = true; showProvince = true;
+	                if (userRoles.contains(UserRole.SURVEILLANCE_OFFICER)) {
+	                    showDistrictMulti = true;
+	                } else {
+	                    showDistrict = true;
+	                }
+	                break;
+	            case REGION:
+	                showRegion = true; showProvince = true;
+	                break;
+	            case AREA:
+	                showRegion = true;
+	                break;
+	            case NATION:
+//	                showRegion = false;
+	                break;
+	            default:
+	                break;
+	        }
 	    }
 
 	    region.setVisible(showRegion);           if (!showRegion)        region.clear();

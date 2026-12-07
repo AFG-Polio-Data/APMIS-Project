@@ -57,6 +57,8 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.joda.time.LocalDateTime;
 import org.postgresql.util.PGobject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -141,6 +143,8 @@ import de.symeda.sormas.backend.util.QueryHelper;
 
 @Stateless(name = "CampaignFormDataFacade")
 public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
+
+	private static final Logger logger = LoggerFactory.getLogger(CampaignFormDataFacadeEjb.class);
 
 	private static final ObjectMapper IMAGE_VALUE_OBJECT_MAPPER = new ObjectMapper();
 
@@ -274,7 +278,7 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 		target.setIsverified(source.isIsverified());
 		target.setIsvalidated(source.isValidated());
 		target.setRecordversion(source.getRecordversion());
-		enrichImagePreviewUrls(target);
+		enrichImagePreviewUrls(target, source);
 
 		return target;
 	}
@@ -304,7 +308,7 @@ public class CampaignFormDataFacadeEjb implements CampaignFormDataFacade {
 
 //		target.setRecordgroupuuid(source.getRecordgroupuuid());
 		target.setRecordversion(source.getRecordversion());
-		enrichImagePreviewUrls(target);
+		enrichImagePreviewUrls(target, source);
 
 		return target;
 	}
@@ -2802,15 +2806,17 @@ if(criteria.getUserLanguage() != null) {
 
 	@Override
 	public List<CampaignFormDataDto> getAllActiveAfter(Date date) {
-		if (userService.getCurrentUser() == null) {
+		final long start = System.currentTimeMillis();
+		User currentUser = userService.getCurrentUser();
+		if (currentUser == null) {
 			return Collections.emptyList();
 		}
 		
-		 List<CampaignFormMeta> allAfter = campaignFormMetaService.getAllAfter(new Date(0), userService.getCurrentUser());
+		 List<CampaignFormMeta> allAfter = campaignFormMetaService.getAllAfter(new Date(0), currentUser);
 			List<CampaignFormMeta> filtered = new ArrayList<>();
 			allAfter.removeIf(e -> e.getFormCategory() == null);
 			
-			for (FormAccess n : userService.getCurrentUser().getFormAccess()) {
+			for (FormAccess n : currentUser.getFormAccess()) {
 				boolean yn = allAfter.stream().filter(e -> !e.getFormCategory().equals(null))
 						.filter(ee -> ee.getFormCategory().equals(n)).collect(Collectors.toList()).size() > 0;
 				if (yn) {
@@ -2825,25 +2831,29 @@ if(criteria.getUserLanguage() != null) {
 			}
 			
 			List<Long> commIdList = new ArrayList<>();
-			if(userService.getCurrentUser().getCommunity().size() > 0) {
-				for (Community commm : userService.getCurrentUser().getCommunity()) {
+			if(currentUser.getCommunity().size() > 0) {
+				for (Community commm : currentUser.getCommunity()) {
 					commIdList.add(commm.getId());
 				}
 			}
 			
 			List<Long> distrIdList = new ArrayList<>();
-			if(userService.getCurrentUser().getDistricts().size() > 0) {
-				for (District distr : userService.getCurrentUser().getDistricts()) {
+			if(currentUser.getDistricts().size() > 0) {
+				for (District distr : currentUser.getDistricts()) {
 				
 					distrIdList.add(distr.getId());
 					}
 			}
 			
 			List<CampaignFormData> newDataList = campaignFormDataService.getAllActiveAfter(date, formMetaIdList, commIdList, distrIdList);
-			newDataList.removeIf(ee -> ee.getCampaign().isOpenandclose() == false);
+			final long queriedAt = System.currentTimeMillis();
+			newDataList.removeIf(ee -> ee.getCampaign() == null || !ee.getCampaign().isOpenandclose());
 			
-		return newDataList.stream().map(c -> convertToDto(c))
+		List<CampaignFormDataDto> result = newDataList.stream().map(c -> convertToDto(c))
 				.collect(Collectors.toList());
+		logger.info("getAllActiveAfter since={} returned {} rows (query {} ms, dto mapping {} ms)", date,
+				result.size(), queriedAt - start, System.currentTimeMillis() - queriedAt);
+		return result;
 	}
 
 	@Override
@@ -5221,42 +5231,45 @@ resultData.addAll(resultList.stream()
 	
 	
 	@SuppressWarnings("unchecked")
-	private void enrichImagePreviewUrls(CampaignFormDataDto dto) {
-	    if (dto == null || CollectionUtils.isEmpty(dto.getFormValues())   || dto.getCampaignFormMeta() == null) {
+	private void enrichImagePreviewUrls(CampaignFormDataDto dto, CampaignFormData source) {
+	    if (dto == null || source == null || CollectionUtils.isEmpty(dto.getFormValues()) || dto.getCampaignFormMeta() == null) {
 	        return;
 	    }
 
-	    CampaignFormMeta formMeta = campaignFormMetaService.getByUuid(dto.getCampaignFormMeta().getUuid());
-	    if (formMeta == null || CollectionUtils.isEmpty(formMeta.getCampaignFormElements())) {
-	        return;
-	    }
-
-	    Map<String, CampaignFormElement> imageElementsById = new HashMap<>();
-	    for (CampaignFormElement element : formMeta.getCampaignFormElements()) {
-	        if (StringUtils.equals(element.getType(), CampaignFormElementType.IMAGE.toString())) {
-	            imageElementsById.put(element.getId(), element);
+	    try {
+	        // The form meta belongs to the same persistence context as the source entity,
+	        // so resolving it through the entity avoids a nested EJB call (and a
+	        // database round-trip) for every form data row during a sync request.
+	        CampaignFormMeta formMeta = source.getCampaignFormMeta();
+	        if (formMeta == null || CollectionUtils.isEmpty(formMeta.getCampaignFormElements())) {
+	            return;
 	        }
-	    }
 
-	    for (CampaignFormDataEntry entry : dto.getFormValues()) {
-	        if (entry == null || StringUtils.isBlank(entry.getId()) ||!imageElementsById.containsKey(entry.getId())) {
-	            continue;
+	        Map<String, CampaignFormElement> imageElementsById = new HashMap<>();
+	        for (CampaignFormElement element : formMeta.getCampaignFormElements()) {
+	            if (StringUtils.equals(element.getType(), CampaignFormElementType.IMAGE.toString())) {
+	                imageElementsById.put(element.getId(), element);
+	            }
 	        }
-//	        CampaignFormElement imageElement = imageElementsById.get(entry.getId());
-//	        if (imageElement == null) {
-//	            continue;
-//	        }
 
-	        Object value = entry.getValue();
-	        if (value instanceof Map<?, ?>) {
-	            enrichSingleImageMap((Map<String, Object>) value);
-	        } else if (value instanceof List<?>) {
-	            for (Object item : (List<?>) value) {
-	                if (item instanceof Map<?, ?>) {
-	                    enrichSingleImageMap((Map<String, Object>) item);
+	        for (CampaignFormDataEntry entry : dto.getFormValues()) {
+	            if (entry == null || StringUtils.isBlank(entry.getId()) || !imageElementsById.containsKey(entry.getId())) {
+	                continue;
+	            }
+
+	            Object value = entry.getValue();
+	            if (value instanceof Map<?, ?>) {
+	                enrichSingleImageMap((Map<String, Object>) value);
+	            } else if (value instanceof List<?>) {
+	                for (Object item : (List<?>) value) {
+	                    if (item instanceof Map<?, ?>) {
+	                        enrichSingleImageMap((Map<String, Object>) item);
+	                    }
 	                }
 	            }
 	        }
+	    } catch (RuntimeException e) {
+	        logger.warn("Could not enrich image preview urls for campaign form data {}", dto.getUuid(), e);
 	    }
 	}
 
